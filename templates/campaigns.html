@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<h2>Send an email to families</h2><div class="grid"><label>Audience<select name="grade"><option value="">All guardians ({{ all_count }})</option>{% for g, n in grades %}<option value="{{ g }}">Class {{ g }} ({{ n }})</option>{% endfor %}</select></label>
+  <label>Subject<input name="subject" required maxlength="150"></label></div>
+  <label>Message (use {guardian} for the parent's name)<textarea name="body" rows="6" required maxlength="5000"></textarea></label>
+  <label class="inline"><input type="checkbox" name="confirm" value="1"> I checked the message and want to send it now.</label>
+  <p><button>Send</button> <span class="muted">Uses the email settings from Settings. Only guardians with an email address receive it. While email mode is "log", nothing is really sent.</span></p></form>
+<div class="card wide"><h2>Sent campaigns</h2><table><thead><tr><th>Date</th><th>Subject</th><th>Audience</th><th>Sent</th><th>Failed</th><th>By</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.created_at|d('d M Y H:i') }}</td><td>{{ r.subject }}</td><td>{{ r.grade or 'All' }}</td><td>{{ r.sent_count }}</td><td>{{ r.failed_count }}</td><td>{{ r.created_by }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing sent yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

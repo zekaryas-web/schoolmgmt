@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}{% block content %}
+{% if z.status != 'Published' %}<p class="flash err">This quiz is not published.</p>{% else %}
+<p><a href="/quizzes?id={{ z.id }}">&larr; Back</a></p>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="submit"><input type="hidden" name="quiz" value="{{ z.id }}">
+<label>Student ID<input name="code" required placeholder="STU-1001"></label>
+{% for r in qs %}<fieldset><legend><strong>{{ loop.index }}. {{ r.question }}</strong></legend>
+  {% for L in ['A', 'B', 'C', 'D'] %}{% set t = r['opt_' ~ L|lower] %}{% if t %}<label class="inline"><input type="radio" name="a[{{ r.id }}]" value="{{ L }}"> {{ L }}. {{ t }}</label><br>{% endif %}{% endfor %}</fieldset>
+{% endfor %}<p><button>Submit and mark</button></p></form>{% endif %}
+{% endblock %}

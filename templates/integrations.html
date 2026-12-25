@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% block content %}
+<p class="muted">One panel for every external service. Save the credentials, press the test button, and the system makes a real call to the other platform. Every attempt (yours and every class creation) is logged below. Credentials are stored server-side in <code>storage/settings.json</code> (permissions 600) and are never shown again after saving.</p>
+
+<div class="grid3">
+<div class="card"><h2>BigBlueButton</h2>
+<p class="muted">{{ 'Configured' if configured['BigBlueButton'] else 'Not configured' }}{% if last['BigBlueButton'] %} &middot; last test: {{ 'passed' if last['BigBlueButton'].ok else 'FAILED' }} ({{ last['BigBlueButton'].created_at }}){% endif %}</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_bbb">
+<label>Server URL<input name="url" value="{{ bbb.url or '' }}" placeholder="https://bbb.school.edu"></label>
+<label>Shared secret<input type="password" name="secret" autocomplete="new-password" placeholder="{{ 'saved (leave empty to keep)' if bbb.secret else 'not set' }}"></label>
+<button>Save</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="test_BigBlueButton"><button class="ghost">Test connection</button></form>
+<p class="muted">Test = signed <code>getMeetings</code> API call. Live class builder creates real rooms.</p></div>
+
+<div class="card"><h2>Zoom</h2>
+<p class="muted">{{ 'Configured' if configured['Zoom'] else 'Not configured' }}{% if last['Zoom'] %} &middot; last test: {{ 'passed' if last['Zoom'].ok else 'FAILED' }} ({{ last['Zoom'].created_at }}){% endif %}</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_zoom">
+<label>Account ID<input name="account_id" value="{{ zoom.account_id or '' }}"></label>
+<label>Client ID<input name="client_id" value="{{ zoom.client_id or '' }}"></label>
+<label>Client secret<input type="password" name="client_secret" autocomplete="new-password" placeholder="{{ 'saved (leave empty to keep)' if zoom.client_secret else 'not set' }}"></label>
+<label class="inline"><input type="checkbox" name="jbh" value="1"{{ ' checked' if zoom.join_before_host }}> Students can join before the teacher</label>
+<button>Save</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="test_Zoom"><button class="ghost">Test connection</button></form>
+<p class="muted">Server-to-Server OAuth app (scopes: <code>meeting:write:admin</code>, <code>user:read:admin</code>).</p></div>
+
+<div class="card"><h2>WhatsApp Business Cloud</h2>
+<p class="muted">{{ 'Configured' if configured['WhatsApp'] else 'Not configured' }}{% if last['WhatsApp'] %} &middot; last test: {{ 'passed' if last['WhatsApp'].ok else 'FAILED' }} ({{ last['WhatsApp'].created_at }}){% endif %}</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_wa">
+<label>Permanent access token<input type="password" name="token" autocomplete="new-password" placeholder="{{ 'saved (leave empty to keep)' if wa.token else 'not set' }}"></label>
+<label>Phone number ID<input name="phone_id" value="{{ wa.phone_id or '' }}"></label>
+<button>Save</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="test_WhatsApp"><button class="ghost">Test connection</button></form>
+<p class="muted">The WhatsApp page still makes click-to-chat links without any credentials.</p></div>
+
+<div class="card"><h2>Moodle</h2>
+<p class="muted">{{ 'Configured' if configured['Moodle'] else 'Not configured' }}{% if last['Moodle'] %} &middot; last test: {{ 'passed' if last['Moodle'].ok else 'FAILED' }} ({{ last['Moodle'].created_at }}){% endif %}</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_moodle">
+<label>Site URL<input name="url" value="{{ mood.url or '' }}" placeholder="https://moodle.school.edu"></label>
+<label>Web service token<input type="password" name="token" autocomplete="new-password" placeholder="{{ 'saved (leave empty to keep)' if mood.token else 'not set' }}"></label>
+<button>Save</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="test_Moodle"><button class="ghost">Test connection</button></form>
+<p class="muted">The Moodle page exports users / courses / enrolments as CSV for upload.</p></div>
+
+<div class="card"><h2>Payment gateway</h2>
+<p class="muted">{{ 'Configured' if configured['Payment gateway'] else 'Not configured' }}{% if last['Payment gateway'] %} &middot; last test: {{ 'passed' if last['Payment gateway'].ok else 'FAILED' }} ({{ last['Payment gateway'].created_at }}){% endif %}</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_pay">
+<label>Provider<input name="provider" value="{{ pay.provider or 'Chapa' }}" placeholder="Chapa"></label>
+<label>API base URL<input name="base_url" value="{{ pay.base_url or 'https://api.chapa.co' }}"></label>
+<label>Secret key<input type="password" name="secret" autocomplete="new-password" placeholder="{{ 'saved (leave empty to keep)' if pay.secret else 'not set' }}"></label>
+<button>Save</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="test_Payment gateway"><button class="ghost">Test connection</button></form>
+<p class="muted">The test calls the provider's bank-list endpoint with your key. Collecting the money itself happens on the provider's site (link or mobile app); the school records the payment on the Fees or Store pages. The system does not pretend to move money by itself.</p></div>
+
+<div class="card"><h2>Google Meet &amp; Microsoft Teams</h2>
+<p class="muted">Link-based (no credentials needed): paste the meeting link in the Live class builder and it is validated, listed on the teacher schedule and shown in the student portal. OAuth meeting creation for these two needs a verified cloud app per school, so a paste-the-link flow keeps the setup honest and working.</p>
+</div>
+
+<div class="card"><h2>Email &amp; SMS</h2>
+<p class="muted">Configured on the <a href="/settings">Settings</a> page, with test buttons for both.</p>
+</div>
+</div>
+
+<div class="card"><h2>Activity log</h2>
+{% if logs %}<table><thead><tr><th>When</th><th>Service</th><th>Action</th><th>Result</th><th>Detail</th></tr></thead><tbody>
+{% for r in logs %}<tr><td>{{ r.created_at }}</td><td>{{ r.name }}</td><td>{{ r.action }}</td><td>{{ 'OK' if r.ok else '<b class="bad">FAILED</b>' | safe }}</td><td class="muted">{{ r.detail }}</td></tr>{% endfor %}
+</tbody></table>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="clear_log"><button class="ghost danger">Clear the log</button></form>
+{% else %}<p class="muted">No connection attempts yet.</p>{% endif %}</div>
+{% endblock %}

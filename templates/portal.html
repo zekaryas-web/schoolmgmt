@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student portal</title>
+<link rel="stylesheet" href="/assets/style.css?v=26.1">
+<style>
+:root{--nav-bg:#fff;--nav-bd:#d8dee6;--nav-ink:#0f172a;--nav-hi:#eff6ff;--nav-accent:#1d4ed8}
+*{box-sizing:border-box}
+.portal{max-width:960px;margin:auto;padding:16px}
+.portal .card{margin:0 0 16px;min-width:0}
+.portal h2{margin:0 0 10px;font-size:1.1rem}
+.portal-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.portal-hdr form{margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.portal-nav{position:sticky;top:8px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;background:var(--nav-bg);color:var(--nav-ink);border:1px solid var(--nav-bd);border-radius:10px;padding:8px}
+.portal-nav details{position:relative;margin:0}
+.portal-nav summary{cursor:pointer;font-weight:600;padding:7px 12px;border-radius:8px;list-style:none;border:1px solid var(--nav-bd)}
+.portal-nav summary::-webkit-details-marker{display:none}
+.portal-nav summary::after{content:" ▾"}
+.portal-nav details[open] summary{background:var(--nav-ink);color:#fff}
+.menu-panel{position:absolute;left:0;top:calc(100% + 6px);min-width:200px;padding:6px;background:var(--nav-bg);border:1px solid var(--nav-bd);border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.16)}
+.menu-panel a{display:block;padding:8px 10px;border-radius:7px;text-decoration:none;color:var(--nav-ink)}
+.menu-panel a:hover,.menu-panel a:focus-visible{background:var(--nav-hi);color:var(--nav-accent)}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.portal-grid>.card{margin:0}
+.wide{grid-column:1/-1}
+.scroll{overflow-x:auto}
+.scroll table{width:100%;border-collapse:collapse}
+.scroll td{padding:7px 10px;border-bottom:1px solid var(--nav-bd);text-align:left;vertical-align:top}
+.shop-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0;padding:8px 0;border-bottom:1px solid var(--nav-bd)}
+.shop-row input[type=number]{width:70px}
+.portal-section,#top{scroll-margin-top:72px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tiles a{display:block;padding:12px;border:1px solid var(--nav-bd);border-radius:10px;text-decoration:none;color:inherit}
+.tiles strong{display:block;font-size:1.35rem}
+.search{width:100%;padding:10px;margin-bottom:16px;border:1px solid var(--nav-bd);border-radius:8px}
+@media print{.portal-nav,.tiles,.search,#School-shop,.portal-hdr form{display:none}}
+@media (max-width:640px){
+  .portal{padding:10px}
+  .portal-grid{grid-template-columns:minmax(0,1fr)}
+  .portal-nav details{position:static;flex:1 1 40%}
+  .portal-nav summary{width:100%}
+  .menu-panel{left:8px;right:8px;top:100%}
+}
+/* Portal theme */
+:root{--nav-bd:#d5dde5;--nav-ink:#14324a;--nav-hi:#e6f2f0;--nav-accent:#0f6b63}
+body{margin:0;background:#f3f6f8;color:#1b2a36;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.portal h1{margin:0 0 16px;padding:18px 20px;border-radius:14px;background:var(--nav-ink);color:#fff;font-size:1.6rem;border-bottom:5px solid #e0a526}
+.portal .card{background:#fff;color:#1b2a36;border:1px solid var(--nav-bd);border-radius:12px;padding:16px;box-shadow:none}
+.portal .portal-nav{padding:8px}
+.portal h2{color:var(--nav-ink)}
+.portal button{background:var(--nav-accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.portal button:disabled{opacity:.55;cursor:default}
+.portal input:not([type=radio]),.portal select,.portal textarea{font:inherit;padding:8px 10px;border:1px solid #aebbc7;border-radius:8px;background:#fff;color:#1b2a36}
+.portal :focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+.portal .tiles a{background:#fff;color:#1b2a36;border-left:5px solid var(--nav-accent)}
+.portal .tiles a:hover{background:var(--nav-hi)}
+.portal .scroll tr:nth-child(even){background:#f6f9fa}
+.portal fieldset{border:1px solid var(--nav-bd);border-radius:10px;margin:0 0 12px;padding:12px}
+.portal #exam>p:first-of-type{position:sticky;top:0;z-index:5;background:var(--nav-hi);padding:10px 12px;border-radius:8px}
+.portal form.card:not(#exam):not(.answer){max-width:380px;margin-inline:auto}
+.portal form.card:not(#exam) input{width:100%;box-sizing:border-box}
+.task{border-top:1px solid var(--nav-bd);padding:10px 0}
+.task summary{cursor:pointer}
+.state{font-weight:600;color:var(--nav-accent)}
+.task.late .state{color:#b42318}
+.portal .filters button[aria-pressed=false]{background:var(--nav-hi);color:var(--nav-ink)}
+:root[data-theme=dark]{--nav-bg:#17232e;--nav-bd:#324655;--nav-ink:#cfe4f5;--nav-hi:#1f3440;--nav-accent:#4fc3b5}
+[data-theme=dark] body{background:#0f1820;color:#e3ebf1}
+[data-theme=dark] .portal .card,[data-theme=dark] .portal .tiles a,[data-theme=dark] .portal input,[data-theme=dark] .portal select,[data-theme=dark] .portal textarea{background:#17232e;color:#e3ebf1}
+[data-theme=dark] .portal h1{background:#1f3a52}
+[data-theme=dark] .portal .scroll tr:nth-child(even){background:#1c2b37}
+[data-theme=dark] .portal button{color:#06201d}
+[data-theme=dark] .portal-nav details[open] summary{color:#0f1820}
+.tools{float:right;font-size:.85rem;margin-left:8px}
+#attention:empty{display:none}
+#attention{margin-bottom:16px;padding:12px 16px;border-radius:10px;background:var(--nav-hi);border-left:5px solid #e0a526}
+</style>
+</head>
+<body>
+<main id="top" class="portal">
+<h1>Student portal</h1>
+{% if msg %}<div class="card" role="status">{{ msg }}</div>{% endif %}
+
+{% if not me %}
+<form method="post" class="card">{{ csrf_field() }}
+  <input type="hidden" name="action" value="login">
+  <p><label>Student ID<br><input name="code" autocomplete="username" required></label></p>
+  <p><label>PIN<br><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label></p>
+  <button>Sign in</button>
+</form>
+
+{% elif sess %}
+<form method="post" id="exam" class="card">{{ csrf_field() }}
+  <input type="hidden" name="action" value="submit">
+  <input type="hidden" name="quiz" value="{{ take }}">
+  <h2>{{ quiz.title }}</h2>
+  <p><b id="clock"></b>. <span id="progress"></span>. Do not leave this page: each exit is recorded, and the third one submits the quiz.</p>
+  {% for q in qs %}
+  <fieldset><legend>{{ loop.index }}. {{ q.question }}</legend>
+    {% for k in ['A','B','C','D'] %}{% set t = q['opt_' ~ k|lower] %}{% if t %}
+    <label style="display:block;padding:4px 0"><input type="radio" name="a[{{ q.id }}]" value="{{ k }}"> {{ t }}</label>
+    {% endif %}{% endfor %}
+  </fieldset>
+  {% endfor %}
+  {% for w in wq %}
+  <p><label>{{ w.question }} ({{ w.points }} points)<br><textarea name="w[{{ w.id }}]" rows="3" maxlength="5000" style="width:100%"></textarea></label></p>
+  {% endfor %}
+  <button>Submit answers</button>
+</form>
+<script>
+const f = document.getElementById('exam');
+let left = {{ left }}, out = {{ sess.violations }}, done = false;
+const end = Date.now() + left * 1000;
+const key = 'quiz-{{ me.id }}-{{ take }}';
+const fields = [...f.querySelectorAll('input[type=radio], textarea')];
+const names = [...new Set(fields.map(x => x.name))];
+const unanswered = () => names.filter(n => !fields.some(x => x.name === n && (x.type === 'radio' ? x.checked : x.value.trim()))).length;
+const progress = () => document.getElementById('progress').textContent = (names.length - unanswered()) + ' of ' + names.length + ' answered';
+try {
+  const saved = JSON.parse(sessionStorage.getItem(key) || '{}');
+  fields.forEach(x => {
+    if (x.type === 'radio') x.checked = saved[x.name] === x.value;
+    else x.value = saved[x.name] || '';
+  });
+} catch (e) {}
+f.addEventListener('input', () => {
+  progress();
+  try { sessionStorage.setItem(key, JSON.stringify(Object.fromEntries(fields.filter(x => x.type !== 'radio' || x.checked).map(x => [x.name, x.value])))); } catch (e) {}
+});
+progress();
+const send = () => { if (!done) { done = true; f.submit(); } };
+f.addEventListener('submit', ev => {
+  const n = unanswered();
+  if (done || (n && left > 0 && !confirm(n + ' unanswered. Submit anyway?'))) { ev.preventDefault(); return; }
+  done = true;
+});
+const tick = () => {
+  left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+  const t = left;
+  document.getElementById('clock').textContent = 'Time left ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  if (left <= 0) send();
+};
+tick(); setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || done) return;
+  const d = new FormData();
+  d.append('csrf', f.csrf.value); d.append('action', 'flag'); d.append('quiz', '{{ take }}');
+  navigator.sendBeacon('/portal', d);
+  if (++out >= 3) send();
+});
+['copy', 'paste', 'contextmenu'].forEach(n => f.addEventListener(n, ev => ev.preventDefault()));
+</script>
+
+{% else %}
+{% set target = active_child if active_child else me %}
+<div class="card portal-hdr">
+  <div>
+    <strong>{{ me.full_name }}</strong>{% if me.code %} ({{ me.code }}){% endif %}
+    {% if target.id != me.id %}<div>Viewing linked child: {{ target.full_name }}</div>{% endif %}
+  </div>
+  {% if children and children|length > 1 %}
+  <form method="get">
+    <select name="child_id" aria-label="Switch linked child" onchange="this.form.submit()">
+      {% for ch in children %}<option value="{{ ch.id }}" {% if ch.id == target.id %}selected{% endif %}>{{ ch.full_name }}</option>{% endfor %}
+    </select>
+  </form>
+  {% endif %}
+  <form method="post">{{ csrf_field() }}<button name="action" value="logout">Sign out</button></form>
+</div>
+
+<nav class="portal-nav card" aria-label="Portal sections">
+  {% set menus = [
+    ('Academics', ['Timetable','My assignments','Assignments','Lessons','Quizzes','Live classes']),
+    ('My records', ['Attendance','Exam results','Fee balance','Marked work','Hostel room']),
+    ('Services', ['School shop'])
+  ] %}
+  {% for menu, labels in menus %}
+  <details>
+    <summary>{{ menu }}</summary>
+    <div class="menu-panel">
+      {% for label in labels %}<a href="#{{ label|replace(' ', '-') }}">{{ label }}</a>{% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</nav>
+
+{% set open_q = namespace(n=0) %}
+{% for q in quizlist %}{% if not q.finished_at and not (q.opens_at and now < q.opens_at) and not (q.closes_at and now >= q.closes_at) %}{% set open_q.n = open_q.n + 1 %}{% endif %}{% endfor %}
+<div class="tiles">
+  <a href="#Fee-balance">Fee balance<strong>{{ money(fee) }}</strong></a>
+  <a href="#Quizzes">Quizzes to take<strong>{{ open_q.n }}</strong></a>
+  <a href="#Live-classes">Live classes<strong>{{ live|length }}</strong></a>
+  <a href="#Marked-work">Marked work<strong>{{ marked|length }}</strong></a>
+</div>
+<div id="attention" role="status"></div>
+<input type="search" class="search" id="search" placeholder="Search your tables" aria-label="Search your tables">
+
+<div class="portal-grid">
+  {% for title, rows in sections %}
+  {% set first = rows|first %}
+  {% set owner = first.get('student_id') if first is mapping else none %}
+  {% if not owner or owner == target.id %}
+  <section class="card portal-section wide" id="{{ title|replace(' ', '-') }}">
+    <h2>{{ title }}</h2>
+    {% if rows %}
+    <div class="scroll"><table>
+      {% for r in rows %}<tr>{% for v in (r.values() if r is mapping else r) %}<td>{{ '' if v is none else v }}</td>{% endfor %}</tr>{% endfor %}
+    </table></div>
+    {% else %}<p>Nothing to show yet.</p>{% endif %}
+  </section>
+  {% endif %}
+  {% endfor %}
+
+  {# assignments: list of dicts with id, title, subject, due (YYYY-MM-DD), instructions, answer, submitted_at, score, feedback #}
+  {% if assignments is defined %}
+  <section class="card portal-section wide" id="My-assignments"><h2>My assignments</h2>
+    <p class="filters">
+      {% for k, label in [('all','All'),('todo','To do'),('late','Overdue'),('done','Submitted')] %}<button type="button" data-filter="{{ k }}" aria-pressed="{{ 'true' if k == 'all' else 'false' }}">{{ label }}</button> {% endfor %}
+    </p>
+    {% for a in assignments %}
+    <details class="task" data-due="{{ a.due or '' }}" data-done="{{ 1 if a.submitted_at else 0 }}">
+      <summary><strong>{{ a.title }}</strong> {{ a.subject or '' }} <span class="state"></span></summary>
+      {% if a.due %}<p>Due {{ a.due }}</p>{% endif %}
+      <p style="white-space:pre-wrap">{{ a.instructions or '' }}</p>
+      {% if a.score is not none and a.score is defined %}<p><strong>Score: {{ a.score }}</strong></p>{% endif %}
+      {% if a.feedback %}<p>Teacher feedback: {{ a.feedback }}</p>{% endif %}
+      {% if a.submitted_at %}
+        <p>Submitted {{ a.submitted_at }}</p><p style="white-space:pre-wrap">{{ a.answer or '' }}</p>
+      {% elif target.id == me.id %}
+        <form method="post" class="answer" data-key="hw-{{ me.id }}-{{ a.id }}">{{ csrf_field() }}
+          <input type="hidden" name="action" value="submit_assignment">
+          <input type="hidden" name="assignment" value="{{ a.id }}">
+          <label>Your answer<br><textarea name="answer" rows="5" maxlength="5000" required style="width:100%"></textarea></label>
+          <button>Submit assignment</button>
+        </form>
+      {% endif %}
+    </details>
+    {% else %}<p>No assignments yet.</p>{% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="card portal-section" id="Quizzes"><h2>Quizzes</h2>
+    {% for q in quizlist %}
+    <p>{{ q.title }}:
+      {% if q.finished_at %}done, score {{ q.score }} / {{ q.total }}
+      {% elif q.opens_at and now < q.opens_at %}opens {{ q.opens_at }}
+      {% elif q.closes_at and now >= q.closes_at %}closed
+      {% else %}<a href="/portal?take={{ q.id }}">Start</a>{% endif %}
+    </p>
+    {% else %}<p>No quizzes yet.</p>{% endfor %}
+  </section>
+
+  <section class="card portal-section" id="Live-classes"><h2>Live classes</h2>
+    {% for c in live %}
+    <p>{{ c.title }} {{ c.class_date or '' }} {{ c.class_time or '' }} <a href="{{ c.url }}" target="_blank" rel="noopener">Join video</a></p>
+    {% else %}<p>No live classes scheduled.</p>{% endfor %}
+  </section>
+
+  <section class="card portal-section" id="Fee-balance"><h2>Fee balance</h2><p>{{ money(fee) }}</p></section>
+
+  <section class="card portal-section" id="Marked-work"><h2>Marked work</h2>
+    {% for a in marked %}
+    <details><summary>{{ a.title }}</summary><img style="max-width:100%" loading="lazy" alt="Marked work: {{ a.title }}" src="{{ a.image }}"></details>
+    {% else %}<p>No marked work yet.</p>{% endfor %}
+  </section>
+
+  <section class="card portal-section wide" id="School-shop"><h2>School shop</h2>
+    {% for p in products %}
+    <form method="post" class="shop-row">{{ csrf_field() }}
+      <input type="hidden" name="action" value="order">
+      <input type="hidden" name="product" value="{{ p.id }}">
+      <span>{{ p.name }}, {{ money(p.price) }}</span>
+      <span><input type="number" name="qty" value="1" min="1" max="20" aria-label="Quantity of {{ p.name }}"> <button>Order</button></span>
+    </form>
+    {% else %}<p>No items in the shop yet.</p>{% endfor %}
+  </section>
+</div>
+{% endif %}
+</main>
+
+<script>
+(() => {
+  const nav = document.querySelector('.portal-nav');
+  if (!nav) return;
+  const d = new Date(), today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const tasks = [...document.querySelectorAll('.task')];
+  tasks.forEach(t => {
+    const state = t.dataset.done === '1' ? 'done' : t.dataset.due && t.dataset.due < today ? 'late' : 'todo';
+    t.dataset.state = state;
+    t.classList.toggle('late', state === 'late');
+    t.querySelector('.state').textContent = { done: 'Submitted', late: 'Overdue', todo: 'To do' }[state];
+  });
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  filters.forEach(b => b.addEventListener('click', () => {
+    filters.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const k = b.dataset.filter;
+    tasks.forEach(t => t.hidden = !(k === 'all' || t.dataset.state === k || (k === 'todo' && t.dataset.state === 'late')));
+  }));
+  document.querySelectorAll('form.answer').forEach(form => {
+    const box = form.elements.answer, key = form.dataset.key;
+    try { box.value = sessionStorage.getItem(key) || ''; } catch (e) {}
+    box.addEventListener('input', () => { try { sessionStorage.setItem(key, box.value); } catch (e) {} });
+    form.addEventListener('submit', e => {
+      if (!confirm('Submit this assignment? Check your answer first.')) e.preventDefault();
+      else form.querySelector('button').disabled = true;
+    });
+  });
+  document.getElementById('search').addEventListener('input', e => {
+    const term = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.scroll tr').forEach(tr => tr.hidden = !tr.textContent.toLowerCase().includes(term));
+  });
+  document.querySelectorAll('.shop-row').forEach(form => form.addEventListener('submit', e => {
+    const item = form.querySelector('span').textContent;
+    const qty = form.elements.qty.value;
+    if (!confirm('Order ' + qty + ' of ' + item + '?')) e.preventDefault();
+    else form.querySelector('button').disabled = true;
+  }));
+  const menus = [...nav.querySelectorAll('details')];
+  const closeAll = except => menus.forEach(d => { if (d !== except) d.open = false; });
+
+  // Hide links to sections that are not on the page, then any empty menu
+  nav.querySelectorAll('.menu-panel a').forEach(a => {
+    if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove();
+    else a.addEventListener('click', () => closeAll());
+  });
+  menus.forEach(d => {
+    if (!d.querySelector('a')) d.remove();
+    d.addEventListener('toggle', () => { if (d.open) closeAll(d); });
+  });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
+<script>
+(() => {
+  const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const root = document.documentElement;
+  const button = (text, run) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.addEventListener('click', run); return b;
+  };
+
+  root.dataset.theme = read('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const nav = document.querySelector('.portal-nav');
+  if (!nav) return;
+  nav.append(button('Light / dark', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; save('theme', root.dataset.theme); }),
+             button('Back to top', () => scrollTo(0, 0)));
+
+  const box = document.getElementById('attention');
+  const notes = [];
+  const quizzes = document.querySelectorAll('#Quizzes a[href*="take="]').length;
+  const late = document.querySelectorAll('.task.late').length;
+  if (quizzes) notes.push(['Quizzes', quizzes + ' quiz(zes) ready to take']);
+  if (late) notes.push(['My-assignments', late + ' overdue assignment(s)']);
+  notes.forEach(([id, text]) => {
+    const a = document.createElement('a');
+    a.href = '#' + id; a.textContent = text; a.style.display = 'block'; box.append(a);
+  });
+
+  document.querySelectorAll('.portal-section').forEach(sec => {
+    const h = sec.querySelector('h2'), key = 'closed-' + sec.id, table = sec.querySelector('.scroll table');
+    const body = () => [...sec.children].filter(c => c !== h);
+    const set = closed => { body().forEach(c => c.hidden = closed); toggle.textContent = closed ? 'Show' : 'Hide'; };
+    const toggle = button('Hide', () => { const closed = toggle.textContent === 'Hide'; set(closed); save(key, closed ? '1' : ''); });
+    toggle.className = 'tools'; h.append(toggle);
+    set(read(key) === '1');
+    if (table) {
+      const csv = button('Download CSV', () => {
+        const cell = c => { let v = c.textContent.trim(); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+        const text = [...table.rows].map(r => [...r.cells].map(cell).join(',')).join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
+        a.download = sec.id + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+      });
+      csv.className = 'tools'; h.append(csv);
+    }
+  });
+})();
+</script>
+</body>
+</html>

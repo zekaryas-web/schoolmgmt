@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Chart of accounts</h2>
+<p class="muted">Every payment, fee, purchase and sale is booked against one of these accounts. The trial balance page totals them.</p>
+{% if is_admin and seeded == 0 %}
+<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="seed"><button>Load the standard chart of accounts</button></form>
+{% endif %}
+<table><thead><tr><th>Code</th><th>Account</th><th>Type</th><th>Posted balance</th><th></th></tr></thead><tbody>
+{% for a in accts %}<tr><td><code>{{ a.code }}</code></td><td>{{ a.name }}{% if not a.active %} <span class="pill out">inactive</span>{% endif %}</td>
+  <td>{{ a.acct_type }}</td><td>{{ a.balance|money }}</td>
+  <td>{% if is_admin %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ a.id }}"><button class="ghost">{{ 'Hide' if a.active else 'Show' }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No accounts yet.</td></tr>{% endfor %}</tbody></table></div>
+{% if is_admin %}
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="add"><h2>Add an account</h2>
+  <label>Code<input name="code" required maxlength="20" placeholder="4050"></label>
+  <label>Name<input name="name" required maxlength="120"></label>
+  <label>Type<select name="acct_type">{% for t in types %}<option>{{ t }}</option>{% endfor %}</select></label>
+  <p><button>Add account</button></p></form>
+</div>
+{% endif %}
+{% endblock %}

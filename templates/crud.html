@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}{% block content %}
+{% if top %}{{ top }}{% endif %}
+<form method="post" class="card">{{ csrf_field() }}<h2>{{ m.get('add', 'Add') }}</h2><div class="grid">
+{% for k, d, opts in fields %}{% set req = ' required' if d.get('req') else '' %}
+  <label>{{ d.label }}
+  {% if d.type == 'textarea' %}<textarea name="{{ k }}" rows="3" maxlength="3000"{{ req }}></textarea>
+  {% elif d.type == 'student' %}<select name="{{ k }}"><option value="">Choose student</option>{% for val, lab in opts %}<option value="{{ val }}">{{ lab }}</option>{% endfor %}</select>
+  {% elif d.type == 'select' %}<select name="{{ k }}">{% for o in opts %}<option value="{{ o }}">{{ 'All classes' if o == '' else o }}</option>{% endfor %}</select>
+  {% elif d.type == 'number' %}<input type="number" step="{{ '0.01' if d.get('money') else '1' }}" min="0" name="{{ k }}" value="{{ d.get('def', '') }}"{{ req }}>
+  {% else %}<input type="{{ 'date' if d.type == 'date' else ('time' if d.type == 'time' else 'text') }}" name="{{ k }}" maxlength="{{ d.get('max', 200) }}" value="{{ today if d.type == 'date' and d.get('today') else '' }}"{{ req }}>
+  {% endif %}</label>
+{% endfor %}</div><p><button>Save</button> <a class="btn ghost" href="{{ self_url }}?export=1">Export CSV</a></p></form>
+<div class="card wide"><table><thead><tr>
+{% for h in heads %}<th>{{ h }}</th>{% endfor %}{% for h in calc_heads %}<th>{{ h }}</th>{% endfor %}{% if m.get('flag') %}<th>Alert</th>{% endif %}{% if m.get('status') %}<th>Status</th>{% endif %}{% if m.get('adjust') %}<th>Adjust stock</th>{% endif %}<th></th></tr></thead><tbody>
+{% for row in table %}{% set r = row.r %}<tr>
+  {% for c in row.cells %}<td>{{ c }}</td>{% endfor %}
+  {% for c in row.calc %}<td>{{ c }}</td>{% endfor %}
+  {% if m.get('flag') %}<td>{% if row.flag %}<span class="pill out">{{ row.flag }}</span>{% endif %}</td>{% endif %}
+  {% if m.get('status') %}<td>{% if not m.get('status_admin') or is_admin %}
+    <form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="status"><input type="hidden" name="id" value="{{ r.id }}">
+    <select name="status">{% for s in m.status %}<option{{ ' selected' if r[m.status_col] == s }}>{{ s }}</option>{% endfor %}</select>
+    {% if m.get('note_col') %}<input name="note" maxlength="500" placeholder="Reply / note" value="{{ r[m.note_col] or '' }}">{% endif %}<button class="ghost">Set</button></form>
+    {% else %}{{ r[m.status_col] }}{% endif %}</td>{% endif %}
+  {% if m.get('adjust') %}<td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="adjust"><input type="hidden" name="id" value="{{ r.id }}"><input type="number" name="delta" value="1" style="width:5rem"><button class="ghost">Add / remove</button></form></td>{% endif %}
+  <td>{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this entry?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="9" class="muted">Nothing here yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

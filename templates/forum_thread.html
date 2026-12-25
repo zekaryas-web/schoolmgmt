@@ -1,0 +1,8 @@
+{% extends 'layout.html' %}{% block content %}
+<p><a href="/forum">&larr; All discussions</a> · <span class="pill">{{ th.kind }}</span> {{ th.course }} {% if th.locked %}<span class="pill out">locked</span>{% endif %}</p>
+{% for p in posts %}<div class="card"><p><strong>{{ p.created_by }}</strong> <span class="muted">{{ p.created_at|d('d M Y H:i') }}</span></p><p>{{ p.body|nl2br }}</p>
+  {% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this message?')">{{ csrf_field() }}<input type="hidden" name="id" value="{{ th.id }}"><input type="hidden" name="action" value="delete_post"><input type="hidden" name="post" value="{{ p.id }}"><button class="ghost">Remove</button></form>{% endif %}</div>{% endfor %}
+{% if not th.locked %}<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="id" value="{{ th.id }}"><input type="hidden" name="action" value="reply"><h2>Reply</h2><label>Message<textarea name="body" rows="4" maxlength="5000" required></textarea></label><p><button>Post reply</button></p></form>{% endif %}
+{% if is_admin %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="id" value="{{ th.id }}"><input type="hidden" name="action" value="lock"><button class="ghost">{{ 'Unlock' if th.locked else 'Lock' }}</button></form>
+<form method="post" class="inline" onsubmit="return confirm('Remove this whole discussion?')">{{ csrf_field() }}<input type="hidden" name="id" value="{{ th.id }}"><input type="hidden" name="action" value="delete_thread"><button class="ghost">Delete discussion</button></form>{% endif %}
+{% endblock %}

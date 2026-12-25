@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<p class="muted">This is the full {{ groups|length }}-menu specification of the system. Each submenu opens the real
+page that provides that function (related functions may live in one module — the mapping is shown openly).
+<b>{{ allowed }} of {{ total }}</b> submenus are open to your current role; restricted ones stay enforced by the
+permission system on every link. Access a submenu directly here or through the sidebar menu.</p>
+
+{% for name, rows in groups %}
+<div class="card">
+<h2>{{ loop.index }}. {{ name }} <span class="muted">({{ rows|length }} submenus)</span></h2>
+<table><tr><th>Submenu</th><th>Opens</th><th>Access</th></tr>
+{% for label, key, ok in rows %}
+<tr><td>{{ label }}</td><td><a href="{{ url_for(key[:-4]) if ok else '#' }}">{{ key }}</a></td>
+<td>{% if ok %}<b>open</b>{% else %}<span class="muted">restricted for your role</span>{% endif %}</td></tr>
+{% endfor %}</table>
+</div>
+{% endfor %}
+{% endblock %}

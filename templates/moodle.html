@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card"><h2>Moodle export</h2>
+<p class="muted">Downloads CSV files in the format Moodle's <em>Upload users</em>, <em>Upload courses</em> and bulk enrolment tools accept. Import them from <em>Site admin → Users / Courses</em>. Student usernames are their School Gate IDs, so grades sync by the same code.</p>
+<p class="muted">{{ n_users }} staff user(s), {{ n_students }} student(s) in {{ n_grades }} grade(s).</p>
+<p>
+<a class="btn" href="/moodle?export=users">Download users.csv</a>
+<a class="btn" href="/moodle?export=courses">Download courses.csv</a>
+<a class="btn" href="/moodle?export=enrol">Download enrolments.csv</a>
+</p>
+<p class="muted">One grade = one Moodle course (short name = the grade). Teachers get the Moodle <code>teacher</code> role, admins <code>manager</code>. For live classes, keep using the Online classes page with your Zoom / Meet / Teams links.</p>
+</div>
+{% endblock %}

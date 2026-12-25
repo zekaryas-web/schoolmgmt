@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}{% block content %}
+{% if report %}<div class="card"><h2>Result</h2><p><strong>{{ report.ok }}</strong> students imported. <strong>{{ report.skip|length }}</strong> rows skipped.</p>
+  {% if report.skip %}<ul class="plain">{% for m in report.skip[:30] %}<li>{{ m }}</li>{% endfor %}</ul>{% if report.skip|length > 30 %}<p class="muted">…and {{ report.skip|length - 30 }} more.</p>{% endif %}{% endif %}
+  <p class="muted">No messages are sent to families during an import.</p></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card">{{ csrf_field() }}
+  <h2>Upload a CSV file</h2>
+  <label>CSV file (up to 2000 rows)<input type="file" name="csv" accept=".csv,text/csv" required></label>
+  <button>Import</button> <a class="btn ghost" href="/students">Back</a>
+</form>
+<div class="card"><h2>Format</h2>
+  <p class="muted">First row = column names. Only <code>full_name</code> is required. If <code>code</code> is empty one is created. <code>channel</code> is sms, email or both. Save from Excel as “CSV UTF-8”.</p>
+  <pre style="overflow:auto">code,full_name,grade,guardian_name,guardian_phone,guardian_email,channel
+STU-2001,Hana Alemu,Grade 3,Alemu Bekele,0911223344,alemu@example.com,both
+,Dawit Kebede,Grade 4,Kebede Tadesse,0922334455,,sms</pre></div>
+{% endblock %}

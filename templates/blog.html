@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News – {{ school }}</title><link rel="stylesheet" href="/assets/style.css?v=26.1"></head><body>
+<header class="top"><strong>{{ school }}</strong><nav><a href="/blog"{% if kind == '' %} class="on"{% endif %}>All</a><a href="/blog?kind=News"{% if kind == 'News' %} class="on"{% endif %}>News</a><a href="/blog?kind=Blog"{% if kind == 'Blog' %} class="on"{% endif %}>Blog</a></nav></header>
+<main class="narrow"><h1>News and blog</h1>
+{% for p in rows %}<div class="card"><h2>{{ p.title }}</h2><p class="muted">{{ p.kind }} · {{ p.created_at|d('d M Y') }}</p><p>{{ p.body|nl2br }}</p>
+<p class="muted">Share:
+ <a href="https://wa.me/?text={{ (p.title ~ ' – ' ~ school)|urlencode }}" target="_blank">WhatsApp</a> ·
+ <a href="https://t.me/share/url?url={{ ('http://' ~ request.host ~ '/blog')|urlencode }}&text={{ (p.title ~ ' – ' ~ school)|urlencode }}" target="_blank">Telegram</a> ·
+ <a href="https://www.facebook.com/sharer/sharer.php?u={{ ('http://' ~ request.host ~ '/blog')|urlencode }}" target="_blank">Facebook</a> ·
+ <a href="https://twitter.com/intent/tweet?text={{ (p.title ~ ' – ' ~ school)|urlencode }}" target="_blank">X</a></p></div>
+{% else %}<p class="muted">Nothing published yet.</p>{% endfor %}</main></body></html>

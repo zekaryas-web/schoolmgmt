@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card row">{{ csrf_field() }}<input type="hidden" name="action" value="create">
+<label>Title<input name="title" required maxlength="120" placeholder="Semester 1 Mathematics"></label>
+<label>Grade<input name="grade" placeholder="Grade 5 (optional)"></label>
+<label>Questions<input name="num_questions" type="number" min="5" max="60" value="30"></label>
+<label>Choices<select name="choices">{% for n in [2,3,4,5,6] %}<option value="{{ n }}">{{ 'ABCDEF'[:n] }}</option>{% endfor %}</select></label>
+<label>Answer key<input name="answer_key" required placeholder="{{ 'ABCDAB…' }} (one letter per question)"></label>
+<button>Create sheet</button></form>
+
+<div class="card wide"><h2>Sheets</h2><table><thead><tr><th>Title</th><th>Grade</th><th>Questions</th><th>Key</th><th>Scored</th><th>Average</th><th></th></tr></thead><tbody>
+{% for s in sheets %}<tr><td><strong>{{ s.title }}</strong></td><td>{{ s.grade or '—' }}</td><td>{{ s.num_questions }}</td><td><code>{{ s.answer_key|cut(24) }}</code></td>
+<td>{{ s.n_results }}</td><td>{{ '%.1f'|format(s.avg_correct|float) }}</td>
+<td><a class="btn ghost" href="/omr?print={{ s.id }}">Print blank sheets</a> <a class="btn ghost" href="/omr?score={{ s.id }}">Enter responses</a>
+{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Delete this sheet and all scores?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ s.id }}"><button class="danger">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No sheets yet. Create the first one above.</td></tr>{% endfor %}
+</tbody></table>
+<p class="muted">Print one blank sheet per student (each sheet carries the student's ID). After the exam, type the bubbles the students marked into <em>Enter responses</em> — the score is computed against the answer key. Sheets print from the browser (Ctrl+P).</p></div>
+
+{% if sheet %}<div class="card wide" id="score"><h2>Enter responses – {{ sheet.title }}</h2>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="score"><input type="hidden" name="id" value="{{ sheet.id }}">
+<label>Student ID<input name="code" required placeholder="STU-1001"></label>
+<label>Responses ({{ sheet.num_questions }} letters, A-{{ 'ABCDEF'[sheet.choices - 1] }})<input name="responses" required placeholder="{{ 'ABCD' * (sheet.num_questions // 4) }}" autocomplete="off"></label>
+<button>Score</button></form>
+<div class="wide"><table><thead><tr><th>Student</th><th>ID</th><th>Score</th><th>Entered</th><th></th></tr></thead><tbody>
+{% for r in results %}{% if r.sheet_id == sheet.id %}<tr><td>{{ r.student_name or '—' }}</td><td>{{ r.student_code }}</td>
+<td><strong>{{ r.correct }} / {{ r.total }}</strong> ({{ '%.0f'|format(100 * r.correct / r.total if r.total else 0) }}%)</td>
+<td>{{ r.created_at|d('d M, h:i A') }}</td>
+<td>{% if is_admin %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="delete_result"><input type="hidden" name="rid" value="{{ r.id }}"><button class="danger ghost">Remove</button></form>{% endif %}</td></tr>{% endif %}
+{% endfor %}</tbody></table></div></div>{% endif %}
+
+<div class="card wide"><h2>Recent results (all sheets)</h2><table><thead><tr><th>Sheet</th><th>Student</th><th>ID</th><th>Score</th><th>By</th><th>Time</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ r.title }}</td><td>{{ r.student_name or '—' }}</td><td>{{ r.student_code }}</td><td><strong>{{ r.correct }}/{{ r.total }}</strong></td><td>{{ r.entered_by }}</td><td>{{ r.created_at|d('d M, h:i A') }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing scored yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

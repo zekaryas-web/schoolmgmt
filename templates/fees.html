@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}{% block content %}
+{% macro student_opts() %}{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.code }})</option>{% endfor %}{% endmacro %}
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="pay"><h2>Record a payment</h2>
+  <label>Student<select name="student" required>{{ student_opts() }}</select></label>
+  <label>Amount ({{ currency }})<input name="amount" inputmode="decimal" required></label>
+  <label>Method<select name="method"><option value="cash">Cash</option><option value="bank">Bank transfer</option><option value="mobile">Mobile money</option><option value="other">Other</option></select></label>
+  <label>Reference (receipt or transaction number)<input name="reference" maxlength="60"></label>
+  <label>Note<input name="note" maxlength="200"></label><button>Save and print receipt</button></form>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="structure"><h2>New fee for a class</h2>
+  <label>Name (for example Term 1 tuition)<input name="name" required maxlength="120"></label>
+  <label>Amount<input name="amount" inputmode="decimal" required></label>
+  <label>Class<select name="grade"><option value="">All classes</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+  <label>Due date<input type="date" name="due"></label><button>Create fee</button></form>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="invoice"><h2>Charge one student</h2>
+  <label>Student<select name="student" required>{{ student_opts() }}</select></label>
+  <label>For<input name="title" required maxlength="120" placeholder="Uniform, trip, late fine…"></label>
+  <label>Amount<input name="amount" inputmode="decimal" required></label>
+  <label>Due date<input type="date" name="due"></label><button>Add charge</button></form>
+</div>
+{% if structs %}<div class="card wide"><h2>Fees</h2><table><thead><tr><th>Fee</th><th>Amount</th><th>Class</th><th>Due</th><th></th></tr></thead><tbody>
+{% for f in structs %}<tr><td>{{ f.name }}</td><td>{{ f.amount|money }}</td><td>{{ f.grade or 'All' }}</td><td>{{ f.due_date or '' }}</td>
+<td>{% for a, l in [('bill', 'Bill students'), ('delete_structure', 'Remove')] %}<form method="post" class="inline"{% if a == 'bill' %} onsubmit="return confirm('Add this fee to every matching student?')"{% endif %}>{{ csrf_field() }}<input type="hidden" name="action" value="{{ a }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="{{ '' if a == 'bill' else 'ghost' }}">{{ l }}</button></form> {% endfor %}</td></tr>
+{% endfor %}</tbody></table></div>{% endif %}
+<div class="card wide"><h2>Balances</h2>
+  <form method="get" class="row noprint"><label>Class<select name="grade"><option value="">All</option>{% for g in grades %}<option{{ ' selected' if g == gf }}>{{ g }}</option>{% endfor %}</select></label>
+    <label class="inline"><input type="checkbox" name="owing" value="1"{{ ' checked' if only }}> Only students who owe</label><button>Show</button> <button name="csv" value="1" class="ghost">Export for Excel</button></form>
+  <p>Charged <strong>{{ tc|money }}</strong> · Paid <strong>{{ tp|money }}</strong> · Outstanding <strong class="{{ 'bad' if tc - tp > 0 else '' }}">{{ (tc - tp)|money }}</strong></p>
+  <table><thead><tr><th>Student</th><th>Class</th><th>Charged</th><th>Paid</th><th>Balance</th><th></th></tr></thead><tbody>
+  {% for r in bal %}<tr><td><a href="/student?id={{ r.id }}">{{ r.full_name }}</a> <code>{{ r.code }}</code></td><td>{{ r.grade }}</td><td>{{ r.charged|money }}</td><td>{{ r.paid|money }}</td>
+  <td class="{{ 'bad' if r.balance > 0 else '' }}">{{ r.balance|money }}</td>
+  <td>{% if r.balance > 0 %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="remind"><input type="hidden" name="student" value="{{ r.id }}"><button class="ghost">Send reminder</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No students match.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card wide"><h2>Latest payments</h2><table><tbody>
+{% for p in pays %}<tr><td>{{ p.paid_at|d('d M Y, h:i A') }}</td><td>{{ p.full_name }}</td><td>{{ p.amount|money }}</td><td class="muted">{{ p.method }} {{ p.reference }}</td>
+<td><a class="btn ghost" href="/receipt?id={{ p.id }}">Receipt</a>
+<form method="post" class="inline" onsubmit="return confirm('Remove this payment? The balance goes back up.')">{{ csrf_field() }}<input type="hidden" name="action" value="void"><input type="hidden" name="id" value="{{ p.id }}"><button class="ghost">Void</button></form></td></tr>
+{% else %}<tr><td class="muted">No payments yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

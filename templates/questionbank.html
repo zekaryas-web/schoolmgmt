@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+<p class="muted">Store questions once, reuse them in any online quiz. Questions carry a <b>kind</b> (MCQ, true/false, essay, matching) and a
+<b>difficulty</b> (auto-estimated heuristically, editable). Exact duplicates are refused and near-duplicates are flagged.
+Only <b>Approved</b> questions can be copied into a quiz. Export the whole bank as CSV.</p>
+
+{% if pending %}
+<div class="card" style="border:1px solid #b8860b"><h2>Pending approval ({{ pending|length }}) — AI drafts need a teacher</h2>
+<p class="muted">These questions were drafted by the AI provider from learning material. They are <b>not</b> usable in quizzes until a teacher approves them.</p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="approve">
+<table><thead><tr><th></th><th>#</th><th>Subject</th><th>Difficulty</th><th>Question</th></tr></thead><tbody>
+{% for p in pending %}<tr><td><input type="checkbox" name="id[{{ p.id }}]" value="1"></td><td>{{ p.id }}</td><td>{{ p.subject }}</td><td>{{ p.difficulty }}</td><td>{{ p.question[:140] }}</td></tr>{% endfor %}
+</tbody></table><p><button>Approve ticked questions</button></p></form></div>
+{% endif %}
+
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="save">
+<h2>Add a question</h2>
+<div class="grid">
+<label>Grade<select name="grade"><option value="">All grades</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+<label>Subject<input name="subject" maxlength="60" placeholder="Mathematics"></label>
+<label>Kind<select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label>
+<label>Difficulty<select name="difficulty"><option value="">auto</option>{% for d in diffs %}<option>{{ d }}</option>{% endfor %}</select></label>
+<label>Points<input type="number" name="points" value="1" min="1" max="20"></label>
+<label>Correct answer<select name="correct">{% for c in ['A', 'B', 'C', 'D'] %}<option>{{ c }}</option>{% endfor %}</select></label>
+</div>
+<label>Question<textarea name="question" rows="2" maxlength="500" required></textarea></label>
+<div class="grid">
+<label>Option A<input name="opt_a" maxlength="200"></label>
+<label>Option B<input name="opt_b" maxlength="200"></label>
+<label>Option C<input name="opt_c" maxlength="200"></label>
+<label>Option D<input name="opt_d" maxlength="200"></label></div>
+<p><button>Save to bank</button></p></form>
+
+<div class="card"><h2>AI question drafting</h2>
+{% if ready %}
+<p class="muted">Paste learning material (a lesson, chapter or approved course content). The configured provider drafts multiple-choice questions
+with answer keys, saved as <b>Pending</b>. Difficulty is estimated heuristically. <b>Nothing is published without teacher approval.</b></p>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="ai_draft">
+<div class="grid">
+<label>Grade<select name="grade"><option value="">All grades</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+<label>Subject<input name="subject" maxlength="60"></label>
+<label>Target difficulty<select name="difficulty">{% for d in diffs %}<option>{{ d }}</option>{% endfor %}</select></label>
+<label>How many<select name="count">{% for n in [3, 5, 8, 10] %}<option>{{ n }}</option>{% endfor %}</select></label>
+</div>
+<label>Learning material<textarea name="material" rows="5" maxlength="8000" required></textarea></label>
+<p><button>Draft questions</button></p></form>
+{% else %}
+<p class="muted">No AI provider is configured (AI assistant page). Question drafting needs one — nothing is faked. You can still add questions manually above.</p>
+{% endif %}</div>
+
+<div class="card row"><form method="get"><button class="ghost">Export bank as CSV</button></form></div>
+
+<div class="card"><h2>Bank ({{ rows | length }})</h2>
+<form method="get" class="row"><label>Grade<select name="grade"><option value="">All</option>{% for g in grades %}<option{{ ' selected' if gr == g }}>{{ g }}</option>{% endfor %}</select></label>
+<label>Subject contains<input name="subject" value="{{ su }}"></label><button>Filter</button></form>
+{% if rows %}<form method="post">{{ csrf_field() }}<h2>Copy ticked questions into a quiz</h2>
+<div class="row"><label>Quiz<select name="quiz">{% for qz in quizzes %}<option value="{{ qz.id }}">#{{ qz.id }} {{ qz.title }} ({{ qz.status }})</option>{% endfor %}</select></label>
+<button name="action" value="import_quiz">Copy into quiz</button></div>
+<table><thead><tr><th></th><th>Grade</th><th>Subject</th><th>Kind</th><th>Difficulty</th><th>Status</th><th>Question</th><th>Answer</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><input type="checkbox" name="use[{{ r.id }}]" value="1"></td>
+<td>{{ r.grade or 'All' }}</td><td>{{ r.subject }}</td><td>{{ r.kind or 'mcq' }}</td><td>{{ r.difficulty or 'medium' }}</td>
+<td>{{ r.status or 'Approved' }}</td><td>{{ r.question[:100] }}</td><td>{{ r.correct }}</td>
+<td><form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost danger">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></form>{% else %}<p class="muted">No questions match.</p>{% endif %}</div>
+{% endblock %}

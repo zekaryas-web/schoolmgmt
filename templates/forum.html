@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="thread"><h2>Start a discussion</h2><div class="grid">
+  <label>Type<select name="kind"><option value="Community">Community</option><option value="Course">Course discussion</option></select></label>
+  <label>Course (for course discussions)<input name="course" maxlength="120"></label><label>Title<input name="title" required maxlength="150"></label></div>
+  <label>First message<textarea name="body" rows="3" maxlength="5000" required></textarea></label><p><button>Start</button></p></form>
+<div class="card wide"><table><thead><tr><th>Discussion</th><th>Type</th><th>Replies</th><th>Last activity</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/forum?id={{ r.id }}">{{ r.title }}</a> {% if r.locked %}<span class="pill out">locked</span>{% endif %}</td><td>{{ r.kind }} {{ r.course }}</td><td>{{ [r.n - 1, 0]|max }}</td><td>{{ r.last_post_at|d('d M Y H:i') }} · {{ r.created_by }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No discussions yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

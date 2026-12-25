@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Export center</h2>
+<p class="muted">Every download is generated live from the database as CSV (opens in Excel). The page also respects the Reports page, which builds the formatted school reports, and each list page has its own CSV button where you see it.</p>
+<table><thead><tr><th>Dataset</th><th></th></tr></thead><tbody>
+{% for k, name in datasets.items() %}<tr><td>{{ name }}</td>
+  <td><a class="ghost" href="/export_center?dataset={{ k }}&go=1">Download CSV</a></td></tr>
+{% endfor %}</tbody></table></div>
+<div class="card wide"><h2>Other formats</h2>
+<table><tbody>
+<tr><td>Formatted reports (term results, fee statements, attendance summaries)</td><td><a href="/reports">Reports page</a></td></tr>
+<tr><td>Trial balance &amp; statements</td><td><a href="/trialbalance?csv=1">Accounting CSV</a></td></tr>
+<tr><td>Import students from Excel/CSV</td><td><a href="/import">Import page</a></td></tr>
+</tbody></table></div>
+{% endblock %}

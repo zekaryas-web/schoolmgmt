@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="kpi4">
+  <div class="kpi"><small>Students</small><b>{{ '{:,}'.format(total) }}</b><span>Total</span></div>
+  <div class="kpi"><small>Teachers</small><b>{{ '{:,}'.format(teachers) }}</b><span>Total</span></div>
+  <div class="kpi"><small>Revenue</small><b>{{ currency }} {{ '{:,.0f}'.format(revenue) }}</b><span>Finance</span></div>
+  <div class="kpi"><small>Attendance</small><b>{{ '{:,}'.format(arrived) }}</b><span>Today</span></div>
+</div>
+<div class="card qaccess"><h2>Quick access</h2><p class="muted">Recent activities, reports, schedules and notifications.</p>
+  <div class="qlinks">
+    <a href="/reports">Reports</a><a href="/approvals">My tasks</a><a href="/notices">Notices</a><a href="/timetable">Schedules</a><a href="/notifications">Notifications</a><a href="/insights">Academic insights</a>
+  </div>
+</div>
+<div class="stats">
+  <div><b>{{ inside }}</b><span>inside school now</span></div>
+  <div><b>{{ arrived }}</b><span>arrived today (of {{ total }})</span></div>
+  <div><b>{{ absent if arrived > 0 else '–' }}</b><span>{{ 'not arrived, no leave' if arrived > 0 else 'absent (no scans yet today)' }}</span></div>
+  <div><b>{{ leave_today }}</b><span>on approved leave</span></div>
+  {% if reqs %}<div><a href="/leave"><b>{{ reqs }}</b><span>leave requests to review</span></a></div>{% endif %}
+  {% if is_admin %}<div><a href="/fees"><b class="{{ 'bad' if owed > 0 else '' }}">{{ '{:,.0f}'.format(owed) }}</b><span>fees outstanding ({{ currency }})</span></a></div>{% endif %}
+  <div><b>{{ pend }}</b><span>messages waiting</span></div>
+  <div><b class="{{ 'bad' if fail else '' }}">{{ fail }}</b><span>messages failed</span></div>
+</div>
+{% if notices %}<div class="card"><h2>Notices</h2>{% for n in notices %}<p><strong>{{ n.title }}</strong> <small class="muted">{{ n.created_at|d('d M') }}</small><br>{{ (n.body|cut(220))|nl2br }}</p>{% endfor %}<a href="/notices">All notices</a></div>{% endif %}
+<div class="grid">
+<div class="card"><h2>Arrivals, last 7 days</h2>
+  <div class="bars" role="img" aria-label="Students arriving each day for the last 7 days">
+  {% for day, n in trend.items() %}<div class="bar"><span class="v">{{ n }}</span><i style="height:{{ (n / peak * 100)|round|int }}%"></i><span class="l">{{ day|d('D') }}</span></div>{% endfor %}</div></div>
+<div class="card"><h2>Classes today</h2>
+  {% for g in by_grade %}{% set pct = ((g.arrived or 0) / g.total * 100)|round|int if g.total else 0 %}
+  <p class="hb"><span>{{ g.g }}</span><progress max="100" value="{{ pct }}"></progress><small>{{ g.arrived|int }}/{{ g.total|int }}</small></p>
+  {% else %}<p class="muted">No students yet.</p>{% endfor %}</div>
+</div>
+{% if missing %}<details class="card"><summary><strong>Not arrived yet ({{ missing|length }}{{ '+' if missing|length == 40 else '' }})</strong></summary>
+  <table><tbody>{% for m in missing %}<tr><td><a href="/student?id={{ m.id }}">{{ m.full_name }}</a></td><td class="muted">{{ m.grade }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
+<div class="card wide"><h2>Latest scans</h2>
+<table><thead><tr><th>Time</th><th>Student</th><th>Event</th></tr></thead><tbody>
+{% for r in recent %}
+<tr><td>{{ r.scanned_at|d('d M, h:i A') }}</td><td>{{ r.full_name }} <code>{{ r.code }}</code></td>
+<td><span class="pill {{ r.event_type }}">{{ 'Entered' if r.event_type == 'in' else 'Left' }}</span></td></tr>
+{% else %}<tr><td colspan="3" class="muted">No scans yet. Open the Gate page to start.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

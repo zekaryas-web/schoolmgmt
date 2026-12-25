@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card narrow">
+<h2>Forgot your password?</h2>
+<p class="muted">Enter your username. We send a single-use link to the email the school has on file; the link works for 30 minutes.</p>
+{% if err %}<p class="flash err">{{ err }}</p>{% endif %}
+{% if sent %}<p class="flash">If that account has an email on file, the reset link was sent. Check your inbox.</p>
+{% if test_link %}<p class="muted">Email mode is <code>log</code> (test), so here is the link that would have been emailed:<br><a href="{{ test_link }}">{{ test_link }}</a></p>{% endif %}
+{% else %}
+<form method="post">{{ csrf_field() }}<label>Username<input name="username" required autofocus></label><button>Send reset link</button></form>
+{% endif %}
+<p class="muted"><a href="/login">Back to sign in</a></p>
+</div>
+{% endblock %}

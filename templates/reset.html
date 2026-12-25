@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card narrow">
+<h2>Choose a new password</h2>
+{% if err %}<p class="flash err">{{ err }}</p>{% endif %}
+{% if done %}<p class="flash">The password was changed. <a href="/login">Sign in</a> with the new password.</p>
+{% elif ok %}
+<form method="post">{{ csrf_field() }}<input type="hidden" name="t" value="{{ tok }}">
+<label>New password (8+ characters)<input name="password" type="password" required minlength="8" autofocus></label>
+<label>Repeat the new password<input name="password2" type="password" required minlength="8"></label>
+<button>Save password</button></form>
+{% else %}
+<p class="flash err">This link is invalid or has expired. <a href="/forgot">Request a new link</a>.</p>
+{% endif %}
+</div>
+{% endblock %}

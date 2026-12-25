@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ top | safe }}
+<h1>Live class builder</h1>
+<p class="muted">Create a session on Zoom or BigBlueButton with one click (the system calls their real APIs), or paste a Google Meet / Teams link. Every session appears in the teacher schedule and in the student portal.</p>
+
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="create">
+<div class="grid">
+<label>Title<input name="title" required maxlength="150"></label>
+<label>Platform<select name="platform">{% for p in ['Zoom', 'BigBlueButton', 'Google Meet', 'Microsoft Teams', 'Other'] %}<option>{{ p }}</option>{% endfor %}</select></label>
+<label>Date<input type="date" name="class_date"></label>
+<label>Start time (HH:MM)<input name="class_time" placeholder="14:30"></label>
+<label>Duration (minutes)<input type="number" name="duration" value="60" min="5" max="1440"></label>
+<label>Grade (empty = all)<select name="grade"><option value="">All grades</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+<label>Meeting link (Meet / Teams / Other)<input name="link" placeholder="https://meet.google.com/abc-defg-hij"></label>
+</div>
+<p><button>Create session</button></p>
+<p class="muted">Zoom and BigBlueButton ignore the link field and create a real meeting, returning the join URL. Meet, Teams and Other validate and store the link you paste.</p>
+</form>
+
+<div class="card"><h2>Sessions</h2>
+{% if rows %}<table><thead><tr><th>Title</th><th>Platform</th><th>When</th><th>Grade</th><th>Teacher</th><th>Link</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.platform }}</td>
+<td>{{ r.class_date or '' }} {{ r.class_time or '' }}</td><td>{{ r.grade or 'All' }}</td><td>{{ r.teacher }}</td>
+<td>{% if r.meeting_url %}<a href="{{ r.meeting_url }}" target="_blank" rel="noopener">join</a>{% else %}&mdash;{% endif %}</td>
+<td><form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost danger">Remove</button></form></td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No sessions yet.</p>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="get" class="row"><select name="status"><option value="">All</option>
+{% for s in ['pending','sent','failed'] %}<option{{ ' selected' if s == status }}>{{ s }}</option>{% endfor %}</select><button>Filter</button></form>
+<form method="post" class="row">{{ csrf_field() }}<button>Retry failed messages</button></form>
+<fieldset class="card"><legend>Broadcast to a whole grade (v16)</legend>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="broadcast">
+<div class="row"><label>Grade<select name="grade"><option value="">All grades</option>
+{% for g in grades %}<option value="{{ g }}">{{ g }}</option>{% endfor %}</select></label>
+<label>Message<textarea name="text" rows="3" maxlength="480" required placeholder="Dear parents, school closes at noon tomorrow."></textarea></label>
+<button>Send to families</button></div>
+<p class="muted">The message goes to every active guardian of that grade by SMS and/or email, as they chose. It joins the retry queue, so it also sends when a provider is down.</p>
+</form></fieldset>
+<div class="card wide"><table><thead><tr><th>Time</th><th>Student</th><th>Channel</th><th>To</th><th>Message</th><th>Status</th></tr></thead><tbody>
+{% for r in rows %}
+<tr><td>{{ r.created_at|d('d M, h:i A') }}</td><td>{{ r.full_name }}</td><td>{{ r.channel }}</td><td>{{ r.destination }}{% if r.channel == 'sms' and r.destination %} <a class="btn ghost" href="https://wa.me/{{ r.destination | replace('+','') | urlencode }}?text={{ r.message | urlencode }}" target="_blank" title="Send this message manually on WhatsApp">WhatsApp</a>{% endif %}</td><td>{{ r.message }}</td>
+<td><span class="pill {{ 'in' if r.status == 'sent' else ('out' if r.status == 'failed' else '') }}">{{ r.status }}</span>{% if r.error %}<br><small class="muted">{{ r.error }}</small>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No messages yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

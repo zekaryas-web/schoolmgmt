@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}{% block content %}
+<p class="noprint"><button onclick="window.print()">Print</button> <a class="btn ghost" href="/exams?exam={{ exam_id }}">Back</a></p>
+{% if not cards %}<p class="muted">No marks found for this student in this exam.</p>{% endif %}
+{% for c in cards %}
+<div class="card report">
+  <h2>{{ school }}</h2><p class="muted">Report card · {{ ex.name }}{% if ex.exam_date %} · {{ ex.exam_date }}{% endif %}</p>
+  <p><strong>{{ c.s.full_name }}</strong> ({{ c.s.code }}) · {{ c.s.grade }}</p>
+  <table><thead><tr><th>Subject</th><th>Mark</th><th>Out of</th><th>%</th><th>Grade</th></tr></thead><tbody>
+  {% for mk in c.marks %}<tr><td>{{ mk.subject }}</td><td>{{ mk.score }}</td><td>{{ mx }}</td><td>{{ mk.pct }}</td><td>{{ mk.letter }}</td></tr>{% endfor %}
+  <tr><th>Total</th><th>{{ c.total }}</th><th>{{ c.outof }}</th><th>{{ c.pct }}</th><th>{{ c.letter }}</th></tr></tbody></table>
+  <p>Position in class: <strong>{{ c.r.rank }} of {{ count }}</strong></p>
+  <p class="muted">Grading: A 90+, B 80+, C 70+, D 60+, E 50+, F below 50.</p>
+  <p style="margin-top:36px">Teacher signature: ____________________ &nbsp; Parent signature: ____________________</p>
+</div>
+{% endfor %}
+{% endblock %}

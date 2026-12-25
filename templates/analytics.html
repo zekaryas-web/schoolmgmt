@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ top | safe }}
+<p class="muted">Live charts drawn from your own data — no external services.</p>
+
+<div class="grid2">
+<div class="card"><h2>Gate scans, last 14 days</h2>{{ charts.scans | safe }}</div>
+<div class="card"><h2>Fees collected, last 6 months</h2>{{ charts.fees | safe }}</div>
+</div>
+
+<div class="card"><h2>Average mark by grade</h2>{{ charts.grades | safe }}</div>
+
+<div class="card"><h2>Top 10 students (all marked work)</h2>
+{% if top_students %}<table><thead><tr><th>#</th><th>Student</th><th>Grade</th><th>Average</th><th>GPA</th></tr></thead><tbody>
+{% for r in top_students %}<tr><td>{{ loop.index }}</td><td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.grade }}</td>
+<td>{{ '%.1f' | format(r.avg | float) }}%</td><td>{{ r.gpa }}</td></tr>{% endfor %}
+</tbody></table><p class="muted">{{ gpa_note }}</p>
+{% else %}<p class="muted">No marks recorded yet — enter exam results and this fills in.</p>{% endif %}</div>
+{% endblock %}

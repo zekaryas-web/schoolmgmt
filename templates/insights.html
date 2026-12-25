@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ top | safe }}
+<p class="muted">A transparent rule model, updated from live data: attendance over the last 30 days, average marks, outstanding fees and recent discipline points. Students with no attendance history are never guessed — they are simply not listed. Every flag shows its reasons so a teacher verifies before acting; the system advises, people decide.</p>
+
+<form method="get" class="row"><button class="ghost">Export the list as CSV</button></form>
+
+<div class="card"><h2>Watchlist</h2>
+{% if rows %}<table><thead><tr><th>Risk</th><th>Student</th><th>Grade</th><th>Attendance</th><th>Avg mark</th><th>Why flagged</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b{% if r.level == 'at risk' %} class="bad"{% endif %}>{{ r.risk }} {{ r.level }}</b></td>
+<td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.grade }}</td>
+<td>{{ r.attendance }}%</td><td>{{ r.avg or '&mdash;' | safe }}</td><td class="muted">{{ r.reasons }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No students currently produce a signal. This needs attendance, marks or fee data to work — once the school scans and records marks, the list fills in.</p>{% endif %}</div>
+
+<div class="card"><h2>How the score is built</h2>
+<table><tbody>
+<tr><td>Attendance below 80%</td><td>20</td></tr><tr><td>Attendance below 60%</td><td>40</td></tr>
+<tr><td>Average mark below 50%</td><td>15</td></tr><tr><td>Average mark below 40%</td><td>30</td></tr>
+<tr><td>Outstanding fees</td><td>15</td></tr>
+<tr><td>8+ discipline points (90 days)</td><td>7</td></tr><tr><td>15+ discipline points</td><td>15</td></tr>
+<tr><td colspan="2">Score &ge; 50 = at risk, 25&ndash;49 = watch, below 25 = ok.</td></tr>
+</tbody></table></div>
+{% endblock %}

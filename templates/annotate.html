@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><form method="post" id="mk">{{ csrf_field() }}<input name="code" placeholder="Student ID" required> <input name="title" placeholder="Assignment title" required> <input type="hidden" name="image">
+<p>Choose a photo of the work, then draw on it: <input type="file" id="pic" accept="image/*"></p><canvas id="c" style="max-width:100%;touch-action:none"></canvas><button>Save</button></form></div>
+<div class="card wide"><h2>Saved</h2>{% for a in saved %}<p><a href="/annotate?view={{ a.id }}">{{ a.code }}: {{ a.title }}</a></p>{% endfor %}
+{% if img %}<img style="max-width:100%" alt="Marked work" src="{{ img }}">{% endif %}</div>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d'), f = document.getElementById('mk'); let down = false, loaded = false;
+document.getElementById('pic').onchange = e => { const i = new Image(); i.onload = () => { const k = Math.min(1, 1200 / i.width); c.width = i.width * k; c.height = i.height * k; x.drawImage(i, 0, 0, c.width, c.height); loaded = true; }; i.src = URL.createObjectURL(e.target.files[0]); };
+const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+c.onpointerdown = e => { down = true; x.strokeStyle = '#d00'; x.lineWidth = 3; x.lineCap = 'round'; x.beginPath(); x.moveTo(...at(e)); };
+c.onpointermove = e => { if (down) { x.lineTo(...at(e)); x.stroke(); } };
+onpointerup = () => down = false;
+f.onsubmit = e => { if (!loaded) return e.preventDefault(); f.image.value = c.toDataURL('image/jpeg', 0.8); };
+</script>
+{% endblock %}

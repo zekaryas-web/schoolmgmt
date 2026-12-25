@@ -1,0 +1,4 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="stats">{% for k in kp %}<div><b>{{ k[1] }}</b><span>{{ k[0] }}{% if k[2] %}<br>{{ k[2] }}{% endif %}</span></div>{% endfor %}</div>
+<p class="muted">Figures are live from the other modules. A module with no data yet shows 0.</p>
+{% endblock %}

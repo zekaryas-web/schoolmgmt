@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}{% block content %}
+{% if view %}<div class="card"><h2>{{ view.title }} <span class="pill {{ 'in' if view.status == 'Signed' else 'out' }}">{{ view.status }}</span></h2><p>{{ view.body|nl2br }}</p>
+{% if view.status == 'Signed' %}<p>Signed by <strong>{{ view.signed_name }}</strong> on {{ view.signed_at }} (IP {{ view.signed_ip }})</p>
+{% if view.sig_ok %}<img alt="Signature" src="{{ view.signature }}" style="max-width:360px;border:1px solid #cbd5e1;background:#fff">{% endif %}
+<p class="muted">Text fingerprint (SHA-256): {{ view.body_hash }}{{ ' – matches the text shown.' if view.hash_ok else ' – DOES NOT MATCH, the text was changed.' }}</p>{% endif %}
+<p><a href="/esign" class="btn ghost">Close</a> <button class="ghost" onclick="window.print()">Print</button></p></div>{% endif %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="create"><h2>Request a signature</h2><div class="grid"><label>Title<input name="title" required maxlength="150" placeholder="Trip consent form"></label>
+  <label>Signer name<input name="signer_name" required maxlength="120"></label><label>Phone or email (to remember who)<input name="signer_contact" maxlength="80"></label></div>
+  <label>Text to be signed<textarea name="body" rows="6" required maxlength="20000"></textarea></label><p><button>Create signing link</button></p></form>
+<div class="card wide"><table><thead><tr><th>Document</th><th>Signer</th><th>Status</th><th>Signing link</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/esign?view={{ r.id }}">{{ r.title }}</a></td><td>{{ r.signer_name }}</td><td>{{ r.status }}{% if r.signed_at %} {{ r.signed_at|d('d M Y') }}{% endif %}</td>
+  <td>{% if r.status == 'Pending' %}<input readonly value="{{ base ~ r.token }}" onclick="this.select()" style="min-width:260px">{% endif %}</td>
+  <td>{% if r.status == 'Pending' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="cancel"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost">Cancel</button></form>{% endif %}
+  {% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this record?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No requests yet.</td></tr>{% endfor %}</tbody></table>
+<p class="muted">A simple electronic signature: a drawn signature, the typed name, the time and the device address, tied to a fingerprint of the text. It is not a certified digital signature; check whether your local law needs one for a given document.</p></div>
+{% endblock %}

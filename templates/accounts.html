@@ -1,0 +1,5 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><form><input type="month" name="month" value="{{ m }}"> <button>Show</button></form><table>
+{% for h, lst in groups.items() %}<tr><th colspan="2">{{ h }}</th></tr>{% for k, v in lst.items() %}<tr><td>{{ k }}</td><td>{{ v|money }}</td></tr>{% endfor %}{% endfor %}
+<tr><th>Net</th><th>{{ net|money }}</th></tr></table></div>
+{% endblock %}

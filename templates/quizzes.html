@@ -1,0 +1,8 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="create"><h2>New quiz</h2><div class="grid"><label>Title<input name="title" required maxlength="150"></label><label>Subject<input name="subject" maxlength="60"></label>
+  <label>Class<select name="grade"><option value="">All classes</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label><label>Pass mark %<input type="number" name="pass_pct" min="0" max="100" value="50"></label></div><p><button>Create and add questions</button></p></form>
+<div class="card wide"><table><thead><tr><th>Quiz</th><th>Class</th><th>Questions</th><th>Attempts</th><th>Status</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/quizzes?id={{ r.id }}">{{ r.title }}</a> <span class="muted">{{ r.subject }}</span></td><td>{{ r.grade }}</td><td>{{ r.nq }}</td><td>{{ r.na }}</td><td>{{ r.status }}</td>
+  <td>{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this quiz and its results?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="quiz" value="{{ r.id }}"><button class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No quizzes yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

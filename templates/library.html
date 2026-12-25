@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="book"><h2>Add a book</h2>
+  <label>Title<input name="title" required maxlength="150"></label><label>Author<input name="author" maxlength="100"></label><label>ISBN<input name="isbn" maxlength="30"></label><label>Copies<input type="number" name="copies" min="1" value="1"></label><p><button>Add book</button></p></form>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="issue"><h2>Issue a book</h2>
+  <label>Student ID<input name="code" required placeholder="STU-1001"></label>
+  <label>Book<select name="book_id">{% for b in books if b.free > 0 %}<option value="{{ b.id }}">{{ b.title }} ({{ b.free }} free)</option>{% endfor %}</select></label>
+  <label>Days<input type="number" name="days" min="1" max="90" value="14"></label><p><button>Issue</button></p></form></div>
+<div class="card wide"><h2>On loan ({{ loans|length }})</h2><table><thead><tr><th>Book</th><th>Student</th><th>Class</th><th>Due</th><th></th></tr></thead><tbody>
+{% for l in loans %}<tr><td>{{ l.title }}</td><td>{{ l.full_name }} <code>{{ l.code }}</code></td><td>{{ l.grade }}</td>
+  <td>{{ l.due_on }} {% if l.late %}<span class="pill out">overdue</span>{% endif %}</td>
+  <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="return"><input type="hidden" name="id" value="{{ l.id }}"><button class="ghost">Mark returned</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No books on loan.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card wide"><h2>Catalogue</h2><table><thead><tr><th>Title</th><th>Author</th><th>ISBN</th><th>Free / copies</th><th></th></tr></thead><tbody>
+{% for b in books %}<tr><td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.isbn }}</td><td>{{ b.free }} / {{ b.copies }}</td>
+  <td>{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this book?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ b.id }}"><button class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No books yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}{% block content %}
+{% if new_key %}<div class="card"><h2>Key for “{{ new_key[0] }}”</h2>
+  <p>Put this in the reader's settings as the <code>X-Device-Key</code> header. It is not shown again.</p>
+  <p><code style="font-size:1rem;word-break:break-all">{{ new_key[1] }}</code></p></div>{% endif %}
+<form method="post" class="card row">{{ csrf_field() }}<input type="hidden" name="action" value="add">
+  <label>Device name<input name="name" required placeholder="main-gate"></label>
+  <label>Type<select name="kind"><option value="fingerprint">Fingerprint reader</option><option value="rfid">RFID reader</option><option value="face">Face terminal</option><option value="qr">QR scanner</option><option value="other">Other</option></select></label>
+  <button>Add device</button></form>
+<div class="card wide"><table><thead><tr><th>Name</th><th>Type</th><th>Last seen</th><th>Status</th><th></th></tr></thead><tbody>
+{% for d in lst %}
+<tr><td>{{ d.name }}</td><td>{{ d.kind }}</td>
+<td>{% if d.last_seen %}{{ d.last_seen|d('d M, h:i A') }} <small class="muted">{{ d.last_ip or '' }}</small>{% else %}<span class="muted">Never</span>{% endif %}</td>
+<td>{% if not d.enabled %}<span class="pill out">Disabled</span>{% else %}<span class="pill {{ 'in' if d.online else '' }}">{{ 'Online' if d.online else 'Idle' }}</span>{% endif %}</td>
+<td>{% for a, l in [('toggle', 'Disable' if d.enabled else 'Enable'), ('rekey', 'New key'), ('delete', 'Remove')] %}
+  <form method="post" class="inline"{% if a == 'delete' %} onsubmit="return confirm('Remove this device?')"{% endif %}>{{ csrf_field() }}<input type="hidden" name="action" value="{{ a }}"><input type="hidden" name="id" value="{{ d.id }}"><button class="ghost">{{ l }}</button></form>
+{% endfor %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No devices yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>How a reader connects</h2>
+  <p class="muted">Each reader gets its own key, so one lost device can be switched off without touching the others. The reader sends the number it knows: a student ID, or a fingerprint or RFID number registered on the student's <a href="/students">Profile</a>.</p>
+  <pre style="overflow:auto">curl -X POST {{ base }} \
+  -H "X-Device-Key: YOUR_DEVICE_KEY" -H "Content-Type: application/json" \
+  -d '{"code":"FP-0042"}'</pre></div>
+
+<h2>API tokens (v18)</h2>
+{% if new_token %}<div class="card"><p>Bearer token — copy it now, it is shown only once:</p><code style="font-size:1rem;word-break:break-all">{{ new_token }}</code></div>{% endif %}
+<form method="post" class="card row">{{ csrf_field() }}<input type="hidden" name="action" value="add_token">
+  <label>Label<input name="label" required placeholder="mobile app"></label>
+  <label>Scopes<select name="scopes"><option value="read">read (data only)</option><option value="gate">gate + read (can record scans)</option></select></label>
+  <button>Create token</button></form>
+<div class="card wide"><table><thead><tr><th>Label</th><th>Scopes</th><th>Created</th><th>Last used</th><th></th></tr></thead><tbody>
+{% for t in tokens %}
+<tr><td>{{ t.label }}</td><td>{{ t.scopes }}</td><td>{{ t.created_at|d('d M Y') }}</td>
+<td>{% if t.last_used %}{{ t.last_used|d('d M, h:i A') }}{% if t.last_ip %} <small class="muted">{{ t.last_ip }}</small>{% endif %}{% else %}<span class="muted">Never</span>{% endif %}</td>
+<td>{% if not t.revoked %}<form method="post" class="inline" onsubmit="return confirm('Revoke this token? Apps using it stop working.')">{{ csrf_field() }}<input type="hidden" name="action" value="revoke_token"><input type="hidden" name="token" value="{{ t.id }}"><button class="ghost">Revoke</button></form>{% else %}<span class="pill out">Revoked</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No API tokens yet.</td></tr>{% endfor %}</tbody></table>
+<p class="muted">Tokens work with <code>/api/v2</code> (see README). They are stored hashed, so a leaked database does not leak keys.</p></div>
+
+<h2>Outgoing webhooks (v18)</h2>
+<form method="post" class="card row">{{ csrf_field() }}<input type="hidden" name="action" value="add_hook">
+  <label>URL to POST each scan to<input name="url" required placeholder="https://billing.example.com/hooks/attendance"></label>
+  <button>Add webhook</button></form>
+<div class="card wide"><table><thead><tr><th>URL</th><th>Event</th><th>Last delivery</th><th></th></tr></thead><tbody>
+{% for h in hooks %}
+<tr><td style="word-break:break-all">{{ h.url }}</td><td>{{ h.event }}</td>
+<td>{% if h.last_at %}{{ h.last_at|d('d M, h:i A') }}<br><small class="muted">{{ h.last_status }}</small>{% else %}<span class="muted">Not tried yet</span>{% endif %}</td>
+<td>{% for a, l in [('toggle_hook', 'Disable' if h.active else 'Enable'), ('delete_hook', 'Remove')] %}
+  <form method="post" class="inline" onsubmit="return confirm('Remove this webhook?')">{{ csrf_field() }}<input type="hidden" name="action" value="{{ a }}"><input type="hidden" name="hook" value="{{ h.id }}"><button class="ghost">{{ l }}</button></form>
+{% endfor %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No webhooks yet. Add one and every gate scan is pushed there in real time.</td></tr>{% endfor %}</tbody></table>
+<p class="muted">Delivery: JSON POST with <code>X-SG-Event</code> and <code>X-SG-Signature</code> (HMAC-SHA256 of the body with the hook's secret — check it before trusting the data).</p></div>
+{% endblock %}

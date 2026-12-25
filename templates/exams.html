@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="create"><h2>New exam</h2>
+  <div class="grid"><label>Name (for example Term 1 final)<input name="name" required maxlength="100"></label>
+  <label>Class<select name="grade"><option value="">All classes</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+  <label>Date<input type="date" name="date"></label><label>Maximum score per subject<input name="max" value="100" inputmode="decimal"></label></div><button>Create exam</button></form>
+{% if lst %}<div class="card wide"><h2>Exams</h2><table><thead><tr><th>Exam</th><th>Class</th><th>Date</th><th>Max</th><th></th></tr></thead><tbody>
+{% for x in lst %}<tr{% if x.id == exam_id %} class="sel"{% endif %}><td>{{ x.name }}</td><td>{{ x.grade or 'All' }}</td><td>{{ x.exam_date or '' }}</td><td>{{ num(x.max_score) }}</td>
+<td><a class="btn ghost" href="/exams?exam={{ x.id }}">Open</a></td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if ex %}
+<div class="card"><h2>{{ ex.name }} · {{ ex.grade or 'All classes' }} · out of {{ mx }}</h2>
+  <form method="get" class="row"><input type="hidden" name="exam" value="{{ exam_id }}"><label>Subject<input name="subject" list="subs" value="{{ subject }}" placeholder="Mathematics" required><datalist id="subs">{% for sb in subs %}<option value="{{ sb }}">{% endfor %}</datalist></label><button>Enter marks</button></form>
+  {% if subject %}
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="marks"><input type="hidden" name="exam" value="{{ exam_id }}"><input type="hidden" name="subject" value="{{ subject }}">
+    <table><thead><tr><th>Student</th><th>Mark for {{ subject }} (0–{{ mx }})</th></tr></thead><tbody>
+    {% for s in students %}<tr><td>{{ s.full_name }} <code>{{ s.code }}</code></td><td><input name="score[{{ s.id }}]" inputmode="decimal" style="max-width:120px" value="{{ have.get(s.id, '') }}"></td></tr>
+    {% else %}<tr><td colspan="2" class="muted">No active students in this class.</td></tr>{% endfor %}</tbody></table>
+    <p class="muted">Leave a box empty for no mark (an existing mark is removed).</p><button>Save marks</button></form>
+  {% endif %}</div>
+<div class="card wide"><h2>Results</h2>
+  <p class="noprint"><a class="btn ghost" href="/reportcard?exam={{ exam_id }}&amp;student=all" target="_blank" rel="noopener">Print all report cards</a>
+  <a class="btn ghost" href="/exams?exam={{ exam_id }}&amp;csv=1">Export for Excel</a></p>
+  <table><thead><tr><th>Rank</th><th>Student</th><th>Subjects</th><th>Total</th><th>Average</th><th>Grade</th><th></th></tr></thead><tbody>
+  {% for sid, r in rank.items() %}<tr><td>{{ r.rank }}</td><td>{{ r.name }} <code>{{ r.code }}</code></td><td>{{ r.n }}</td><td>{{ r.total_s }}</td><td>{{ r.pct|round(1) }}%</td><td>{{ r.letter }}</td>
+  <td><a class="btn ghost" href="/reportcard?exam={{ exam_id }}&amp;student={{ sid }}">Report card</a></td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No marks yet.</td></tr>{% endfor %}</tbody></table></div>
+<form method="post" class="noprint" onsubmit="return confirm('Delete this exam and all its marks?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="exam" value="{{ exam_id }}"><button class="danger">Delete this exam</button></form>
+{% endif %}
+{% endblock %}

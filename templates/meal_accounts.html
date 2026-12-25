@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="stats">
+<div><b>{{ rows|length }}</b><span>meal accounts</span></div>
+<div><b>{{ tot|money }}</b><span>total credit held</span></div></div>
+
+<div class="card wide"><h2>Balances</h2>
+<p class="muted">The canteen charges meals against these balances (see the action on the right, or use it at the counter). Parents hand the money to the office; the office tops the account up here.</p>
+<table><thead><tr><th>Student</th><th>Class</th><th>Balance</th><th>Plan</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.grade }}</td>
+  <td><b class="{{ 'bad' if r.balance <= 0 else '' }}">{{ r.balance|money }}</b></td><td>{{ r.plan or '—' }}</td>
+  <td>
+    <form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="topup"><input type="hidden" name="student" value="{{ r.student_id }}"><input type="number" name="amount" step="0.01" min="0.01" placeholder="Amount" style="width:6em" required><button>Top up</button></form>
+    {% if is_admin %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="plan"><input type="hidden" name="student" value="{{ r.student_id }}"><select name="plan"><option value="">No plan</option><option>Daily</option><option>Weekly</option><option>Monthly</option></select><button class="ghost">Plan</button></form>{% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="5" class="muted">No meal accounts yet — top up the first student below.</td></tr>{% endfor %}</tbody></table>
+<p><a class="ghost" href="/meal_accounts?csv=1">Download CSV</a></p></div>
+
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="topup"><h2>Top up an account</h2>
+  <label>Student<select name="student" required><option value="">Choose student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.code }})</option>{% endfor %}</select></label>
+  <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+  <label>Receipt reference<input name="ref" maxlength="60"></label>
+  <p><button>Top up</button></p></form>
+
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="charge"><h2>Charge a meal (POS)</h2>
+  <label>Student<select name="student" required><option value="">Choose student</option>{% for r in rows %}<option value="{{ r.student_id }}">{{ r.full_name }} — {{ r.balance|money }}</option>{% endfor %}</select></label>
+  <label>What was bought<input name="item" maxlength="100" placeholder="Lunch plate"></label>
+  <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+  <p class="muted">Refused when the balance would go below zero.</p>
+  <p><button>Charge</button></p></form>
+
+{% if is_admin %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="refund"><h2>Refund a balance</h2>
+  <label>Student<select name="student" required><option value="">Choose student</option>{% for r in rows %}<option value="{{ r.student_id }}">{{ r.full_name }} — {{ r.balance|money }}</option>{% endfor %}</select></label>
+  <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+  <p><button>Refund cash</button></p></form>
+{% endif %}
+</div>
+
+<div class="card wide"><h2>Recent transactions</h2>
+<table><thead><tr><th>When</th><th>Student</th><th>Type</th><th>Amount</th><th>Reference</th><th>By</th></tr></thead><tbody>
+{% for t in tx %}<tr><td>{{ t.created_at|d }} {{ t.created_at[11:16] }}</td><td>{{ t.full_name }}</td>
+  <td><span class="pill {{ 'ok' if t.kind == 'topup' else '' }}">{{ t.kind }}</span></td>
+  <td>{{ t.amount|money }}</td><td>{{ t.ref }}</td><td>{{ t.created_by }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

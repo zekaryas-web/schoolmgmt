@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+venv
+.git
+storage/secret.key
+storage/lockout.json
+storage/settings.json
+storage/audit.log
+uploads/*
+!uploads/.gitkeep
+.env

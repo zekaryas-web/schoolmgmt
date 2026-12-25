@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card"><h2>Public application form</h2><p>Share this link with parents (website, social media, QR code). It needs no sign-in:</p><p><code>{{ url }}</code> <a class="btn ghost" href="/apply" target="_blank">Open</a></p></div>
+<form method="get" class="card row"><label>Show<select name="status"><option value="">All</option>{% for s in ['New', 'Enrolled', 'Rejected'] %}<option{{ ' selected' if flt == s }}>{{ s }}</option>{% endfor %}</select></label><button>Filter</button></form>
+<div class="card wide"><table><thead><tr><th>Child</th><th>Class</th><th>Guardian</th><th>Phone</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a.child_name }}<br><span class="muted">{{ ((a.gender or '') ~ ' ' ~ (a.dob or '') ~ ' ' ~ (a.prev_school or ''))|trim }}</span></td><td>{{ a.grade }}</td><td>{{ a.guardian_name }}</td><td>{{ a.phone }}</td><td>{{ a.created_at|d('d M Y') }}</td>
+  <td><span class="pill{{ ' in' if a.status == 'Enrolled' else (' out' if a.status == 'Rejected' else '') }}">{{ a.status }}</span></td>
+  <td>{% if a.status == 'New' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="id" value="{{ a.id }}"><button name="action" value="enroll">Enroll</button> <button name="action" value="reject" class="ghost">Reject</button></form>
+  {% else %}<form method="post" class="inline" onsubmit="return confirm('Remove this application?')">{{ csrf_field() }}<input type="hidden" name="id" value="{{ a.id }}"><button name="action" value="delete" class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No applications yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

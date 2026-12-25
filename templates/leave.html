@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}{% block content %}
+{% if reqs %}<div class="card wide"><h2>Requests from parents ({{ reqs|length }})</h2><table><thead><tr><th>Student</th><th>From</th><th>To</th><th>Reason</th><th>Asked by</th><th></th></tr></thead><tbody>
+{% for r in reqs %}<tr><td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.from_date }}</td><td>{{ r.to_date }}</td><td>{{ r.reason }}</td><td>{{ r.requested_by }}</td>
+<td>{% for a, l in [('approve', 'Approve'), ('reject', 'Reject')] %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="{{ a }}"><input type="hidden" name="id" value="{{ r.id }}"><button class="{{ 'ghost' if a == 'reject' else '' }}">{{ l }}</button></form> {% endfor %}</td></tr>
+{% endfor %}</tbody></table></div>{% endif %}
+<form method="post" class="card">{{ csrf_field() }}
+  <label>Student <select name="student" required>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.code }})</option>{% endfor %}</select></label>
+  <label>From <input type="date" name="from" value="{{ today }}" required></label>
+  <label>To <input type="date" name="to" value="{{ today }}" required></label>
+  <label>Reason <input name="reason" maxlength="200" required></label>
+  <button>Approve leave</button>
+</form>
+<div class="card wide"><table><thead><tr><th>Student</th><th>From</th><th>To</th><th>Reason</th><th>Approved by</th><th></th></tr></thead><tbody>
+{% for l in lst %}<tr><td>{{ l.full_name }} <code>{{ l.code }}</code></td><td>{{ l.from_date }}</td><td>{{ l.to_date }}</td><td>{{ l.reason }}</td><td>{{ l.approved_by }}</td>
+  <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ l.id }}"><button class="ghost">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% if done %}<div class="card wide"><h2>Recent decisions on parent requests</h2><table><tbody>
+{% for r in done %}<tr><td>{{ r.full_name }}</td><td>{{ r.from_date }} to {{ r.to_date }}</td><td><span class="pill {{ 'in' if r.status == 'approved' else 'out' }}">{{ r.status }}</span></td><td class="muted">by {{ r.decided_by or '' }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}

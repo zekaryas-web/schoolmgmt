@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<h2>Post a notice</h2>
+  <label>Title<input name="title" required maxlength="150"></label>
+  <label>Text<textarea name="body" required rows="4" maxlength="5000" style="width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea></label>
+  <div class="grid">
+    <label>Who sees it<select name="audience"><option value="all">Everyone (parents and staff)</option><option value="parents">Parents only</option><option value="staff">Staff only</option></select></label>
+    <label>Class<select name="grade"><option value="">All classes</option>{% for g in grades %}<option>{{ g }}</option>{% endfor %}</select></label>
+    <label>Hide after<input type="date" name="expires"></label>
+  </div>
+  <label class="inline"><input type="checkbox" name="pinned" value="1"> Pin to the top</label>
+  <label class="inline"><input type="checkbox" name="notify" value="1"> Also send by SMS and email to the families (uses your SMS credit)</label>
+  <p><button>Publish</button></p></form>
+{% for n in lst %}
+<div class="card"><h2>{{ '📌 ' if n.pinned }}{{ n.title }}</h2>
+  <p class="muted">{{ n.created_at|d('d M Y') }} · {{ aud.get(n.audience, n.audience) }} · {{ n.grade or 'all classes' }} · by {{ n.created_by }}{% if n.expires_on %} · {{ 'expired ' if n.gone else 'until ' }}{{ n.expires_on }}{% endif %}</p>
+  <p>{{ n.body|nl2br }}</p>
+  <form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="pin"><input type="hidden" name="id" value="{{ n.id }}"><button class="ghost">{{ 'Unpin' if n.pinned else 'Pin' }}</button></form>
+  <form method="post" class="inline" onsubmit="return confirm('Remove this notice?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ n.id }}"><button class="ghost">Remove</button></form></div>
+{% else %}<p class="muted">No notices yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{ school }} – school gate, attendance, finance and communication management."><title>{{ title }} – {{ school }}</title><link rel="stylesheet" href="/assets/style.css?v=26.1"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0e1526"><link rel="apple-touch-icon" href="/assets/icon-192.png"></head><body>
+<div class="shell">
+<aside class="side noprint" id="side">
+  <div class="brand"><a href="/"><img class="logo" src="/logo" alt="" onerror="this.remove()"></a><strong>{{ school }}</strong></div>
+  <div class="mm-label">MAIN MENU</div>
+  <nav class="snav" aria-label="Main menu">
+    <a class="sitem{% if active == 'index.php' %} on{% endif %}" href="/"><i>▦</i><span>Dashboard</span><em class="chev">›</em></a>
+    {% if can('gate.php') %}<a class="sitem{% if active == 'gate.php' %} on{% endif %}" href="/gate"><i>⌂</i><span>Gate</span><em class="chev">›</em></a>{% endif %}
+{% for gl, menus in nav.items() %}{% set gs = namespace(sum=0, on=false) %}{% for mname, items in menus.items() %}{% if active in items %}{% set gs.on = true %}{% endif %}{% for f, l in items.items() %}{% set gs.sum = gs.sum + badges.get(f, 0) %}{% endfor %}{% endfor %}
+    <details class="sgrp{% if gs.on %} open{% endif %}"{% if gs.on %} open{% endif %}{% if gl == last_group %} data-end="1"{% endif %}>
+      <summary class="sitem{% if gs.on %} on{% endif %}"><i>{{ icons[gl] }}</i><span>{{ short[gl] }}{% if gs.sum %} <span class="bdg">{{ gs.sum }}</span>{% endif %}</span><em class="chev">›</em></summary>
+      <div class="ssub">
+      {% for mname, items in menus.items() %}
+        {% if menus|length > 1 %}<details class="smenu"{% if active in items %} open{% endif %}><summary>{{ mname }}</summary>{% endif %}
+        <div class="slinks">{% for f, l in items.items() %}<a href="{{ page_url(f) }}"{% if active == f %} class="on" aria-current="page"{% endif %}><span>{{ l }}</span>{% if badges.get(f) %}<span class="bdg">{{ badges[f] }}</span>{% endif %}</a>{% endfor %}</div>
+        {% if menus|length > 1 %}</details>{% endif %}
+      {% endfor %}
+      </div>
+    </details>
+{% endfor %}
+    <a class="sitem{% if active == 'features.php' %} on{% endif %}" href="/features"><i>★</i><span>Features</span><em class="chev">›</em></a>
+  </nav>
+</aside>
+<div class="cwrap">
+<header class="topbar noprint">
+  <button class="hamb" id="hamb" type="button" aria-label="Toggle menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <input class="jump" list="jl" placeholder="Search pages…" aria-label="Search pages"><datalist id="jl">{% for l, f in jump.items() %}<option value="{{ l }}" data-h="{{ page_url(f) }}">{% endfor %}</datalist>
+  <div class="tb-icons">
+    <a href="/notifications" class="tb-icon" title="Notifications" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>{% if badges.get('notifications.php') %}<span class="bdg">{{ badges['notifications.php'] }}</span>{% endif %}</a>
+    <a href="/sign" class="tb-icon" title="My account" aria-label="My account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+    <button class="thm" id="thm" type="button" title="Switch light/dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a href="/logout" class="tb-icon" title="Sign out" aria-label="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></a>
+  </div>
+</header>
+<a class="skip" href="#main">Skip to content</a><main id="main">
+{% if flash_msg %}<p class="flash{% if flash_err %} err{% endif %}">{{ flash_msg }}</p>{% endif %}
+<h1>{{ title }}</h1>
+{% block content %}{% endblock %}
+</main>
+</div>
+</div>
+<script>var T=document.documentElement,m=document.getElementById("thm");try{var st=localStorage.getItem("sg-theme");if(st)T.setAttribute("data-theme",st)}catch(e){}
+if(m)m.onclick=function(){var cur=T.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=cur==="dark"?"light":"dark";T.setAttribute("data-theme",nx);try{localStorage.setItem("sg-theme",nx)}catch(e){}};
+var cur=document.querySelector(".slinks a.on");if(cur)cur.scrollIntoView({block:"nearest"});
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js")}var j=document.querySelector(".jump");if(j)j.addEventListener("change",function(){var o=document.querySelectorAll("#jl option"),v=j.value.trim().toLowerCase();for(var i=0;i<o.length;i++)if(o[i].value.toLowerCase()===v){location.href=o[i].getAttribute("data-h");return}});
+(function(){var gs=document.querySelectorAll(".sgrp");gs.forEach(function(g){g.querySelector("summary").addEventListener("click",function(){gs.forEach(function(o){if(o!==g)o.removeAttribute("open")})})});var h=document.getElementById("hamb");if(h)h.onclick=function(){var open=document.body.classList.toggle("side-open");if(open){var o=document.createElement("div");o.className="side-overlay";o.onclick=function(){document.body.classList.remove("side-open");o.remove()};document.body.appendChild(o)}else{var o=document.querySelector(".side-overlay");if(o)o.remove()}};})();
+var dp;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();var n=document.querySelector(".tb-icons");if(!n)return;var b=document.createElement("button");b.className="ghost";b.style.color="inherit";b.textContent="Install app";b.onclick=function(){dp.prompt();b.remove()};n.appendChild(b)})</script></body></html>

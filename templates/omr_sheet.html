@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMR sheet – {{ sh.title }}</title><link rel="stylesheet" href="/assets/style.css?v=26.1"><style>
+.sheet{width:190mm;margin:8mm auto;background:#fff;color:#000;padding:10mm;border:1px solid #999}
+.sheet h2{margin:0 0 2px}.sheet .meta{font-size:.9rem;margin-bottom:8px}
+.bub{display:flex;gap:6px;margin:2px 0}.bub b{width:34px;font-weight:600}
+.bub span{width:18px;height:18px;border:1.4px solid #333;border-radius:50%;display:inline-block}
+.qrow{display:flex;flex-wrap:wrap;gap:4px 18px}
+.name{border-bottom:1px solid #333;display:inline-block;min-width:60mm}
+@media print{.top,.noprint,h1{display:none!important}.sheet{border:0;margin:0;width:auto}.sheet+.sheet{page-break-before:always}}
+</style></head><body>
+<header class="top noprint"><strong>{{ school }}</strong><nav><a href="/omr?score={{ sh.id }}">Back to OMR</a><a href="#" onclick="window.print()">Print all sheets</a></nav></header>
+<h1 class="noprint">{{ sh.title }} — one blank sheet per student</h1>
+{% for st in students %}
+<div class="sheet">
+  <h2>{{ sh.title }}</h2>
+  <p class="meta">{{ school }}{% if sh.grade %} · {{ sh.grade }}{% endif %} · ID: <strong>{{ st.code }}</strong> · Name: <span class="name">{{ st.full_name }}</span></p>
+  <p class="meta">Fill one circle per question completely with a black or blue pen.</p>
+  <div class="qrow">
+  {% for i in range(1, sh.num_questions + 1) %}
+    <div class="bub"><b>{{ i }}.</b>{% for c in 'ABCDEF'[:sh.choices] %}<span></span>{% endfor %}</div>
+  {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="sheet"><h2>{{ sh.title }}</h2><p class="meta">ID: <strong>________</strong> Name: <span class="name"></span></p>
+  <div class="qrow">{% for i in range(1, sh.num_questions + 1) %}<div class="bub"><b>{{ i }}.</b>{% for c in 'ABCDEF'[:sh.choices] %}<span></span>{% endfor %}</div>{% endfor %}</div>
+</div>
+{% endfor %}
+</body></html>

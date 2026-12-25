@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="get" class="row card">
+  <label>From<input type="date" name="from" value="{{ frm }}"></label><label>To<input type="date" name="to" value="{{ to }}"></label>
+  <label>Student<input name="q" value="{{ q }}" placeholder="Name or ID"></label>
+  <label>Event<select name="event"><option value="">All</option><option value="in"{{ ' selected' if ev == 'in' }}>Entered</option><option value="out"{{ ' selected' if ev == 'out' }}>Left</option></select></label>
+  <button>Show</button><button name="csv" value="1">Download CSV</button><button name="xlsx" value="1">Download Excel</button>
+</form>
+<div class="card wide"><table><thead><tr><th>Time</th><th>Student</th><th>Grade</th><th>Event</th><th>Device</th></tr></thead><tbody>
+{% for r in rows %}
+<tr><td>{{ r.scanned_at|d('d M Y, h:i A') }}</td><td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.grade }}</td>
+<td><span class="pill {{ r.event_type }}">{{ 'Entered' if r.event_type == 'in' else 'Left' }}</span></td><td>{{ r.device }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No scans match these filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

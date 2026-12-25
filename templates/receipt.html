@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card receipt">
+  <h2>{{ school }}</h2><p class="muted">Fee payment receipt no. {{ no }}</p>
+  <table><tbody>
+    <tr><th>Student</th><td>{{ p.full_name }} ({{ p.code }}){% if p.grade %} · {{ p.grade }}{% endif %}</td></tr>
+    <tr><th>Date</th><td>{{ p.paid_at|d('d M Y, h:i A') }}</td></tr>
+    <tr><th>Amount paid</th><td><strong>{{ p.amount|money }}</strong></td></tr>
+    <tr><th>Method</th><td>{{ p.method }}{% if p.reference %} · ref {{ p.reference }}{% endif %}</td></tr>
+    {% if p.note %}<tr><th>Note</th><td>{{ p.note }}</td></tr>{% endif %}
+    <tr><th>Balance after all payments</th><td>{{ fs.balance|money }}</td></tr>
+    <tr><th>Received by</th><td>{{ p.received_by }}</td></tr>
+  </tbody></table>
+  <p class="noprint"><button onclick="window.print()">Print</button> <a class="btn ghost" href="/fees">Back to fees</a></p>
+</div>
+{% endblock %}

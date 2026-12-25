@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="stats">
+<div><b>{{ beds|selectattr('status','equalto','Occupied')|list|length }}</b><span>beds occupied</span></div>
+<div><b>{{ beds|selectattr('status','equalto','Free')|list|length }}</b><span>beds free</span></div>
+<div><b>{{ rooms|length }}</b><span>rooms (manage on the Hostel page)</span></div></div>
+
+<div class="card wide"><h2>Beds by room</h2>
+<p class="muted">Rooms are created on the Hostel page. Check-in locks the bed to the student and writes the history below; check-out frees it again. Billing charges every resident of the room.</p>
+<table><thead><tr><th>Block</th><th>Room</th><th>Bed</th><th>Resident</th><th>Since</th><th>Fee</th><th></th></tr></thead><tbody>
+{% for b in beds %}<tr><td>{{ b.block }}</td><td>{{ b.room }}</td><td><code>{{ b.bed_no }}</code></td>
+  <td>{% if b.full_name %}{{ b.full_name }} <code>{{ b.code }}</code>{% else %}<span class="muted">free</span>{% endif %}</td>
+  <td>{{ b.checked_in_on or '' }}</td><td>{{ b.fee|money if b.fee else '—' }}</td>
+  <td>
+    {% if is_admin %}
+    {% if b.status == 'Free' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="checkin"><input type="hidden" name="id" value="{{ b.id }}"><select name="student"><option value="">Choose student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.code }})</option>{% endfor %}</select><button>Check in</button></form>
+      <form method="post" class="inline" onsubmit="return confirm('Remove this bed?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete_bed"><input type="hidden" name="id" value="{{ b.id }}"><button class="ghost">×</button></form>
+    {% else %}<form method="post" class="inline" onsubmit="return confirm('Check the resident out?')">{{ csrf_field() }}<input type="hidden" name="action" value="checkout"><input type="hidden" name="id" value="{{ b.id }}"><button class="ghost">Check out</button></form>{% endif %}
+    {% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="7" class="muted">No beds yet.</td></tr>{% endfor %}</tbody></table></div>
+
+{% if is_admin %}
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="add_bed"><h2>Add a bed</h2>
+  <label>Room<select name="room">{% for r in rooms %}<option value="{{ r.id }}">{{ r.block }} — {{ r.room }} (fee {{ r.fee|money }})</option>{% endfor %}</select></label>
+  <label>Bed number<input name="bed_no" required maxlength="10" placeholder="B1"></label>
+  <p><button>Add bed</button></p></form>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="bill"><h2>Bill hostel fees</h2>
+  <label>Room<select name="room">{% for r in rooms %}<option value="{{ r.id }}">{{ r.block }} — {{ r.room }}</option>{% endfor %}</select></label>
+  <p class="muted">Adds the room fee to the account of every resident. Payments are received on the Fees page.</p>
+  <p><button>Bill residents</button></p></form>
+</div>
+{% endif %}
+
+<div class="card wide"><h2>Check-in / check-out history</h2>
+<table><thead><tr><th>When</th><th>Room / bed</th><th>Student</th><th>Action</th><th>By</th></tr></thead><tbody>
+{% for l in log %}<tr><td>{{ l.action_on }}</td><td>{{ l.room }} / {{ l.bed_no }}</td><td>{{ l.full_name }}</td>
+  <td>{{ 'checked in' if l.action == 'in' else 'checked out' }}</td><td>{{ l.by_user }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No movements recorded yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

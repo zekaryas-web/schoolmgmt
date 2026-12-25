@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ top | safe }}
+<p class="muted">Today is {{ weekday }}. The menu below is what is on sale today; record each sale against a student ID so parents see it and the kitchen knows what sold.</p>
+
+<div class="grid2">
+<div class="card"><h2>Menu items</h2>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_item">
+<div class="grid"><label>Item<input name="item" required maxlength="100"></label>
+<label>Price<input type="number" step="0.01" min="0" name="price" required></label>
+<label>Served<select name="serve_day">{% for dd in days %}<option>{{ dd }}</option>{% endfor %}</select></label></div>
+<p><button>Add item</button></p></form>
+{% if items %}<table><thead><tr><th>Item</th><th>Price</th><th>Served</th><th>Status</th><th></th></tr></thead><tbody>
+{% for it in items %}<tr><td>{{ it.item }}</td><td>{{ money(it.price) }}</td><td>{{ it.serve_day }}</td><td>{{ it.status }}</td>
+<td class="row">{% if is_admin %}<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="delete_item"><input type="hidden" name="id" value="{{ it.id }}"><button class="ghost danger">Remove</button></form>{% endif %}
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="item_status"><input type="hidden" name="id" value="{{ it.id }}">
+<select name="status">{% for s in ['On sale', 'Sold out', 'Off'] %}<option{{ ' selected' if it.status == s }}>{{ s }}</option>{% endfor %}</select><button class="ghost">Set</button></form></td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No menu items yet.</p>{% endif %}</div>
+
+<div class="card"><h2>Record a sale</h2>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="order">
+<div class="grid"><label>Student ID<input name="code" required placeholder="SG-0001" style="text-transform:uppercase"></label>
+<label>Item<select name="item" required>{% for it in menu_today %}<option value="{{ it.id }}">{{ it.item }} &mdash; {{ money(it.price) }}</option>{% endfor %}</select></label>
+<label>Qty<input type="number" name="qty" value="1" min="1" max="20"></label></div>
+<p><button>Record order</button></p>
+{% if not menu_today %}<p class="bad">Nothing on sale today &mdash; add a menu item served "Every day" or on {{ weekday }}.</p>{% endif %}</form>
+
+</div>
+
+<div class="card"><h2>Recent orders</h2>
+{% if orders %}<table><thead><tr><th>Day</th><th>Student</th><th>Item</th><th>Qty</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.order_day }}</td><td>{{ o.full_name or o.code or '?' }}</td><td>{{ o.item }}</td><td>{{ o.qty }}</td><td>{{ money(o.amount) }}</td><td>{{ o.status }}</td>
+<td class="row">{% if is_admin %}<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="delete_order"><input type="hidden" name="id" value="{{ o.id }}"><button class="ghost danger">Remove</button></form>{% endif %}
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="order_status"><input type="hidden" name="id" value="{{ o.id }}">
+<select name="status">{% for s in ['Ordered', 'Paid', 'Delivered', 'Cancelled'] %}<option{{ ' selected' if o.status == s }}>{{ s }}</option>{% endfor %}</select><button class="ghost">Set</button></form></td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No orders yet.</p>{% endif %}</div>
+</div>
+{% endblock %}

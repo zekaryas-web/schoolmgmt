@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in</title><link rel="stylesheet" href="/assets/style.css?v=26.1"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0e1526"></head>
+{% set nxt = request.args.get("next", "") %}<body class="login"><form method="post" class="card narrow">
+<h1><img class="logo" src="/logo" alt="" onerror="this.remove()"> {{ school }}</h1>
+{% if need2fa %}
+<p class="muted">Two-factor sign-in for <strong>{{ preuser }}</strong>. Enter the 6-digit code from your authenticator app.</p>
+{% if err %}<p class="flash err">{{ err }}</p>{% endif %}
+{{ csrf_field() }}<input type="hidden" name="step" value="totp">{% if nxt %}<input type="hidden" name="next" value="{{ nxt }}">{% endif %}
+<label>Authentication code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus></label>
+<button>Verify code</button>
+{% else %}
+<p class="muted">Sign in to manage the school gate.</p>
+{% if err %}<p class="flash err">{{ err }}</p>{% endif %}
+{{ csrf_field() }}{% if nxt %}<input type="hidden" name="next" value="{{ nxt }}">{% endif %}
+<label>Username<input name="username" required autofocus></label>
+<label>Password<input name="password" type="password" required></label>
+<button>Sign in</button>
+<p class="muted"><a href="/forgot">Forgot password?</a></p>
+{% endif %}
+</form></body></html>

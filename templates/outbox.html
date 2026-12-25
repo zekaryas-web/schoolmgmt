@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Outgoing message queues</h2>
+<p class="muted">Every attendance alert, fee reminder and parent message passes through these queues. Pending messages are sent automatically; failures keep their error text so you can fix the cause (credits, network, settings).</p>
+<table><thead><tr><th>Channel</th><th>Status</th><th>Count</th></tr></thead><tbody>
+{% for ch, st, n in stats %}<tr><td>{{ ch }}</td><td><span class="pill {{ 'ok' if st=='sent' else ('out' if st=='failed' else '') }}">{{ st }}</span></td><td>{{ n }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No messages yet.</td></tr>{% endfor %}</tbody></table>
+{% if is_admin %}<p><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="retry"><button>Retry failed (up to 3 attempts)</button></form>
+<form method="post" class="inline" onsubmit="return confirm('Clear sent messages older than 30 days?')">{{ csrf_field() }}<input type="hidden" name="action" value="purge"><button class="ghost">Purge sent &gt; 30 days</button></form></p>{% endif %}</div>
+
+<div class="card wide"><h2>Recent messages</h2>
+<table><thead><tr><th>When</th><th>Channel</th><th>To</th><th>Message</th><th>Status</th><th>Error</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{{ r.created_at|d }} {{ r.created_at[11:16] }}</td><td>{{ r.channel }}</td><td>{{ r.destination }}</td>
+  <td>{{ r.message|cut(120) }}</td>
+  <td><span class="pill {{ 'ok' if r.status=='sent' else ('out' if r.status=='failed' else '') }}">{{ r.status }}</span> ×{{ r.attempts }}</td>
+  <td class="muted">{{ r.error|cut(80) }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing sent yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

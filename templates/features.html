@@ -1,0 +1,7 @@
+{% extends 'layout.html' %}{% block content %}
+{% for title, items in groups.items() %}
+<div class="card wide"><h2>{{ title }}</h2><table><tbody>
+{% for n, s in items %}<tr><td>{{ n }}</td><td><span class="pill{{ ' in' if s == 'Built' else (' out' if s == 'Partly' else '') }}">{{ s }}</span></td></tr>{% endfor %}
+</tbody></table></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Journal entries</h2>
+<p class="muted">Double-entry journal. A draft is only visible here; once posted it moves the account balances, and only a reversal can undo it.</p>
+<table><thead><tr><th>Entry</th><th>Date</th><th>Memo</th><th>Lines</th><th>Status</th><th></th></tr></thead><tbody>
+{% for e in rows %}<tr><td><code>{{ e.entry_no }}</code>{% if e.reversed_from %}<br><span class="pill">reverses #{{ e.reversed_from }}</span>{% endif %}</td>
+  <td>{{ e.jdate }}</td><td>{{ e.memo }}</td>
+  <td><table class="inner">{% for l in lines.get(e.id, []) %}<tr><td>{{ l.code }} {{ l.name }}</td><td>{{ l.debit|money if l.debit else '' }}</td><td>{{ l.credit|money if l.credit else '' }}</td></tr>{% endfor %}</table></td>
+  <td>{% if e.posted %}<span class="pill ok">posted {{ e.posted_at|d }}</span>{% else %}<span class="pill">draft</span>{% endif %}</td>
+  <td>
+    {% if is_admin and not e.posted %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="post"><input type="hidden" name="id" value="{{ e.id }}"><button>Post</button></form>
+    <form method="post" class="inline" onsubmit="return confirm('Delete this draft?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ e.id }}"><button class="ghost">Delete</button></form>{% endif %}
+    {% if is_admin and e.posted and not e.reversed_from %}<form method="post" class="inline" onsubmit="return confirm('Post an equal and opposite reversal entry?')">{{ csrf_field() }}<input type="hidden" name="action" value="reverse"><input type="hidden" name="id" value="{{ e.id }}"><button class="ghost">Reverse</button></form>
+    <form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="unpost"><input type="hidden" name="id" value="{{ e.id }}"><button class="ghost">Unpost</button></form>{% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="6" class="muted">No journal entries yet.</td></tr>{% endfor %}</tbody></table></div>
+{% if is_admin or accts %}
+<form method="post" class="card wide">{{ csrf_field() }}<input type="hidden" name="action" value="add"><h2>New journal entry</h2>
+  <label>Date<input type="date" name="jdate" value="{{ today }}"></label>
+  <label>Memo<input name="memo" maxlength="200" placeholder="What this entry is for"></label>
+  <table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+  {% for i in range(1, 7) %}<tr>
+    <td><select name="acct_{{ i }}"><option value=""></option>{% for a in accts %}<option value="{{ a.id }}">{{ a.code }} — {{ a.name }}</option>{% endfor %}</select></td>
+    <td><input type="number" step="0.01" min="0" name="debit_{{ i }}"></td>
+    <td><input type="number" step="0.01" min="0" name="credit_{{ i }}"></td></tr>
+  {% endfor %}</tbody></table>
+  <p class="muted">Debits must equal credits. Up to 6 lines here; use the API or another entry for more.</p>
+  <p><button>Save draft</button></p></form>
+{% endif %}
+{% endblock %}

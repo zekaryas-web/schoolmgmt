@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% block content %}
+<p class="muted">Everything on this page is computed live from the database and filtered by your permissions.
+All outputs are <b>advisory</b> — a human reviews and decides. Nothing is sent to an external AI service unless an
+administrator has configured a provider on the AI assistant page.</p>
+
+{% if personal %}
+<div class="card"><h2>My academic picture</h2>
+{% if personal.avg is not none %}<p>Average over {{ personal.marks|length }} recent mark(s): <b>{{ '%.1f%%'|format(personal.avg) }}</b>.
+{% else %}<p>No marks recorded yet.
+{% endif %}{% if personal.attendance_pct is not none %}Approximate attendance (last 30 days): <b>{{ '%.0f%%'|format(personal.attendance_pct) }}</b>.{% endif %}
+Fee balance: <b>{{ '%.2f'|format(personal.balance) }}</b>.</p>
+{% if personal.marks %}<table><tr><th>Date</th><th>Subject</th><th>Assessment</th><th>Score</th></tr>
+{% for m in personal.marks %}
+<tr><td>{{ m.exam_date }}</td><td>{{ m.subject }}</td><td>{{ m.title }}</td><td>{{ m.score }} / {{ m.max_score }}</td></tr>
+{% endfor %}</table>{% endif %}
+<h3>Personalised recommendations</h3><ul>{% for t in personal.tips %}<li>{{ t }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+{% if ac.subjects or ac.classes %}
+<div class="card"><h2>Academic intelligence</h2>
+<div class="grid2">
+{% if ac.subjects %}<div><h3>Subject comparison</h3><table><tr><th>Subject</th><th>Average</th><th>Marks</th></tr>
+{% for r in ac.subjects %}<tr><td>{{ r.subject }}</td><td>{{ '%.1f%%'|format(r.avg) }}</td><td>{{ r.marks }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if ac.classes %}<div><h3>Class performance</h3><table><tr><th>Class</th><th>Average</th><th>Students</th></tr>
+{% for r in ac.classes %}<tr><td>{{ r.grade }}</td><td>{{ '%.1f%%'|format(r.avg) }}</td><td>{{ r.students }}</td></tr>{% endfor %}</table></div>{% endif %}
+</div>
+{% if ac.trend %}<h3>Academic trend</h3><p>{% for t in ac.trend %}<b>{{ t.ym }}</b>: {{ '%.1f%%'|format(t.avg) }} &nbsp; {% endfor %}</p>{% endif %}
+{% if ac.mine %}<h3>My classes</h3><table><tr><th>Class</th><th>Subject</th><th>Average</th><th>Students</th></tr>
+{% for r in ac.mine %}<tr><td>{{ r.grade }}</td><td>{{ r.subject }}</td><td>{{ '%.1f%%'|format(r.avg) if r.avg is not none else 'no marks' }}</td><td>{{ r.students }}</td></tr>{% endfor %}</table>{% endif %}
+{% if ac.support %}<h3>Students needing support (early warning)</h3><ul>
+{% for r in ac.support %}<li>{{ r.full_name }} — <b>{{ r.level }}</b>: {{ r.reasons }}</li>{% endfor %}</ul>
+<p class="muted">Identified from attendance, marks, fees and discipline data. Follow the school's support process before intervening.</p>{% endif %}
+</div>
+{% endif %}
+
+{% if fin %}
+<div class="card"><h2>Financial intelligence</h2>
+<p>Collection rate: <b>{{ '%.1f%%'|format(fin.collection_rate) if fin.collection_rate is not none else 'no invoices yet' }}</b>.</p>
+<div class="grid2">
+<div><h3>Monthly collections</h3><table><tr><th>Month</th><th>Collected</th></tr>
+{% for r in fin.collections %}<tr><td>{{ r.ym }}</td><td>{{ '%.2f'|format(r.total) }}</td></tr>{% endfor %}</table>
+{% if fin.prediction %}<p class="muted">Trend (least squares on {{ fin.prediction.based_on }} months) is <b>{{ fin.prediction.direction }}</b>;
+next-month estimate ≈ <b>{{ '%.2f'|format(fin.prediction.prediction) }}</b>. Statistical extrapolation — advisory only.</p>
+{% else %}<p class="muted">Not enough monthly history for a trend prediction yet.</p>{% endif %}</div>
+<div><h3>Expenses by category (6 months)</h3>
+{% if fin.expenses %}<table><tr><th>Category</th><th>Total</th><th>Entries</th></tr>
+{% for r in fin.expenses %}<tr><td>{{ r.category }}</td><td>{{ '%.2f'|format(r.total) }}</td><td>{{ r.count }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No expenses recorded.</p>{% endif %}
+{% if fin.budgets %}<h3>Budget vs actual</h3><table><tr><th>Budget</th><th>Budget</th><th>Spent</th><th>State</th></tr>
+{% for r in fin.budgets %}<tr><td>{{ r.name }}</td><td>{{ '%.2f'|format(r.budget) }}</td><td>{{ '%.2f'|format(r.spent) }}</td><td>{{ 'OVER BUDGET' if r.over else '%.2f left'|format(r.remaining) }}</td></tr>{% endfor %}</table>{% endif %}</div>
+</div>
+<h3>Unusual transactions (statistical outliers)</h3>
+<p class="muted">{{ fin.unusual_note }}</p>
+{% if fin.unusual %}<table><tr><th>ID</th><th>Student</th><th>Amount</th><th>Method</th><th>Date</th></tr>
+{% for r in fin.unusual %}<tr><td>{{ r.id }}</td><td>{{ r.full_name }}</td><td>{{ '%.2f'|format(r.amount) }}</td><td>{{ r.method }}</td><td>{{ r.paid_at }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No outliers flagged.</p>{% endif %}
+{% if fin.aging %}<h3>Outstanding fees aging</h3><table><tr><th>Bucket</th><th>Amount</th><th>Invoices</th></tr>
+{% for r in fin.aging %}<tr><td>{{ r.bucket }}</td><td>{{ '%.2f'|format(r.total) }}</td><td>{{ r.count }}</td></tr>{% endfor %}</table>{% endif %}
+</div>
+{% endif %}
+
+{% if docinfo %}
+<div class="card"><h2>Document intelligence</h2>
+<p>{{ docinfo.total }} document(s); categories: {% for c, n in docinfo.categories.items() %}{{ c }} ({{ n }}) &nbsp;{% endfor %}</p>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="doc_search">
+<label>Search documents<input name="query" maxlength="100" required></label><button>Search</button></form>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="policy_search">
+<label>Policy / regulation search<input name="query" maxlength="100" required></label><button>Search policies</button></form>
+{% if search_results is not none %}
+<table><tr><th>#</th><th>Title</th><th>Category</th><th>Snippet</th></tr>
+{% for r in search_results %}<tr><td>{{ r.id }}</td><td>{{ r.title }}</td><td>{{ r.category or '—' }}</td><td class="muted">{{ (r.snippet or '')[:120] }}</td></tr>
+{% else %}<tr><td colspan="4">No match.</td></tr>{% endfor %}</table>
+{% endif %}
+{% if docinfo.unclassified %}<h3>Auto-classification suggestions</h3><p class="muted">These documents have no category. Suggested labels from their titles/content type:</p>
+<table><tr><th>#</th><th>Title</th><th>Suggested category</th></tr>
+{% for d in docinfo.unclassified %}<tr><td>{{ d.id }}</td><td>{{ d.title }}</td><td>{{ 'policy' if 'policy' in (d.title|lower) else 'general' }}</td></tr>{% endfor %}</table>{% endif %}
+</div>
+{% endif %}
+
+{% if priorities %}
+<div class="card"><h2>Administrative automation</h2>
+<h3>Task prioritisation (open tickets by age)</h3>
+<table><tr><th>#</th><th>Subject</th><th>Status</th><th>Age (days)</th><th>Suggested priority</th><th></th></tr>
+{% for r in priorities %}<tr><td>{{ r.id }}</td><td>{{ r.subject }}</td><td>{{ r.status }}</td><td>{{ r.age }}</td>
+<td><b>{{ r.suggested_priority }}</b></td>
+<td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="ticket_reply"><input type="hidden" name="ticket_id" value="{{ r.id }}"><button class="ghost">Draft reply</button></form></td></tr>
+{% endfor %}</table>
+<p class="muted">Priorities are derived from ticket age only — a human confirms the real urgency.</p>
+{% if notice %}<div style="white-space:pre-wrap;background:var(--card,#f5f7fa);padding:10px;border-radius:8px">{{ notice }}</div>{% endif %}
+{% if report_draft %}
+<h3>Automated report preparation</h3>
+<div style="white-space:pre-wrap;background:var(--card,#f5f7fa);padding:10px;border-radius:8px">{{ report_draft }}</div>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="draft_report"><button>Regenerate draft</button></form>
+{% endif %}
+{% if is_admin %}
+<h3>Draft a notice</h3>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="draft_notice">
+<label>Kind<select name="kind"><option>general</option><option>holiday</option><option>exam</option><option>fee</option><option>safety</option></select></label>
+<button>Generate draft</button></form>
+{% if notice and notice.startswith('DRAFT NOTICE') %}<div style="white-space:pre-wrap;background:var(--card,#f5f7fa);padding:10px;border-radius:8px">{{ notice }}</div>
+<p class="muted">Copy this into Notices and edit before publishing. Nothing is sent automatically.</p>{% endif %}
+{% endif %}
+</div>
+{% elif is_admin %}
+<div class="card"><h2>Administrative automation</h2>
+<h3>Automated report preparation</h3>
+<div style="white-space:pre-wrap;background:var(--card,#f5f7fa);padding:10px;border-radius:8px">{{ report_draft }}</div>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="draft_report"><button>Regenerate draft</button></form>
+<h3>Draft a notice</h3>
+<form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="draft_notice">
+<label>Kind<select name="kind"><option>general</option><option>holiday</option><option>exam</option><option>fee</option><option>safety</option></select></label>
+<button>Generate draft</button></form>
+{% if notice %}<div style="white-space:pre-wrap;background:var(--card,#f5f7fa);padding:10px;border-radius:8px">{{ notice }}</div>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{"level":"info","ts":1798186436.9169135,"msg":"maxprocs: Leaving GOMAXPROCS=8: CPU quota undefined"}
+{"level":"info","ts":1798186436.918072,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":7503305932,"previous":9223372036854775807}
+{"level":"info","ts":1798186436.918072,"msg":"using config from file","file":".\\Caddyfile"}
+{"level":"info","ts":1798186436.918072,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"info","ts":1798186436.947623,"logger":"admin","msg":"admin endpoint started","address":"localhost:2019","enforce_origin":false,"origins":["//localhost:2019","//[::1]:2019","//127.0.0.1:2019"]}
+{"level":"info","ts":1798186436.9487462,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x13aeb83d3900"}
+{"level":"info","ts":1798186436.9540563,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+{"level":"info","ts":1798186436.956177,"logger":"http","msg":"enabling HTTP/3 listener","addr":":8443"}
+{"level":"info","ts":1798186436.9589195,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"warn","ts":1798186436.9594562,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+{"level":"warn","ts":1798186436.9594562,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+{"level":"info","ts":1798186436.9594562,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1798186436.9622183,"msg":"autosaved config (load with --resume flag)","file":"C:\\Users\\zekaryast\\AppData\\Roaming\\Caddy\\autosave.json"}
+{"level":"info","ts":1798186436.9622183,"msg":"serving initial configuration"}
+{"level":"info","ts":1798186436.964331,"logger":"tls","msg":"storage cleaning happened too recently; skipping for now","storage":"FileStorage:C:\\Users\\zekaryast\\AppData\\Roaming\\Caddy","instance":"ea4251d0-a1b6-430d-b91e-f52556cc83a3","try_again":1798272836.964331,"try_again_in":86400}
+{"level":"info","ts":1798186436.9648514,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"error","ts":1798186438.8644679,"logger":"http.log.error","msg":"dial tcp 127.0.0.1:8000: connectex: No connection could be made because the target machine actively refused it.","request":{"remote_ip":"10.39.30.210","remote_port":"55618","client_ip":"10.39.30.210","proto":"HTTP/1.1","method":"HEAD","host":"10.39.30.210:8443","uri":"/","headers":{"Accept":["*/*"],"User-Agent":["curl/8.18.0"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"http/1.1","server_name":"","ech":false}},"duration":0.0068203,"status":502,"err_id":"jj4tritk3","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}

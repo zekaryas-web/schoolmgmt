@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card">
+  <label>Student <select id="who">{% for s in students %}
+    <option value="{{ s.code }}">{{ s.full_name }} ({{ s.code }}){{ ' ✓' if s.code in have }}</option>{% endfor %}</select></label>
+  <label class="inline"><input type="checkbox" id="consent"> The parent or guardian has given written consent</label>
+  <video id="cam" playsinline muted></video>
+  <p><button type="button" id="reg">Register face</button> <button type="button" id="del" class="danger">Delete face data</button></p>
+  <p id="msg" role="status">Only one person should be in front of the camera.</p>
+</div>
+<script src="/assets/face.js"></script>
+<script>
+const CSRF = {{ csrf_token()|tojson }}, $ = id => document.getElementById(id);
+const say = t => $('msg').textContent = t, wait = ms => new Promise(r => setTimeout(r, ms));
+async function send(body){
+  try {
+    const d = await (await fetch('/face', {method:'POST', headers:{'Content-Type':'application/json','X-CSRF-Token':CSRF}, body:JSON.stringify(body)})).json();
+    say(d.ok ? (body.samples ? 'Face registered.' : 'Face data deleted.') : d.error);
+  } catch (e) { say('Could not save. Check the server.'); }
+}
+$('del').onclick = () => send({code: $('who').value});
+$('reg').onclick = async () => {
+  if (!$('consent').checked) return say('Tick the consent box first.');
+  const cam = $('cam'), code = $('who').value, samples = [];
+  $('reg').disabled = $('who').disabled = true;
+  try {
+    say('Loading face recognition…'); await loadFace();
+    cam.srcObject = await navigator.mediaDevices.getUserMedia({video:true}); await cam.play();
+    for (let i = 0; i < 40 && samples.length < 3; i++) {
+      await wait(700);
+      const f = await readFaces(cam);
+      if (f.length === 1) samples.push(Array.from(f[0].descriptor));
+      say(f.length > 1 ? 'Only one person, please.' : 'Look at the camera. Samples: ' + samples.length + ' of 3');
+    }
+    if (samples.length === 3) await send({code, consent: true, samples}); else say('No clear face found. Improve the light and try again.');
+  } catch (e) { say('Camera or face files did not load. Use HTTPS or localhost and check the internet.'); }
+  if (cam.srcObject) cam.srcObject.getTracks().forEach(t => t.stop());
+  $('consent').checked = false; $('reg').disabled = $('who').disabled = false;
+};
+</script>
+{% endblock %}

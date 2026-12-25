@@ -1,0 +1,41 @@
+# School Gate v24 — one command brings up the app + MariaDB:
+#   docker compose up -d --build
+# then:  docker compose exec app python manage.py create-admin admin 'a-long-password'
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${SG_DB_PASS:-change_me_root}
+      MARIADB_DATABASE: school_gate
+      MARIADB_USER: school_gate
+      MARIADB_PASSWORD: ${SG_DB_PASS:-change_me_root}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      SG_DB_HOST: db
+      SG_DB_NAME: school_gate
+      SG_DB_USER: school_gate
+      SG_DB_PASS: ${SG_DB_PASS:-change_me_root}
+      SG_LOG_JSON: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - appstorage:/app/storage
+      - appuploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
+  appstorage:
+  appuploads:

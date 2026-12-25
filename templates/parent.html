@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parent Portal</title><link rel="stylesheet" href="/assets/style.css?v=26.1"><link rel="manifest" href="/manifest-parent.webmanifest"><meta name="theme-color" content="#14213d"><link rel="apple-touch-icon" href="/assets/icon-192.png">
+<style>
+body.app{margin:0;padding:0;display:block;background:#eef1f6;color:#14213d}
+.app main.pp{max-width:760px;margin:0 auto;padding:0 14px calc(92px + env(safe-area-inset-bottom));background:none;box-shadow:none;border:0}
+.pp header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#14213d;color:#fff;margin:0 -14px;padding:14px}
+.pp header h1{font-size:1.15rem;margin:0;color:inherit}
+.pp header button{width:auto;margin:0;background:none;border:1px solid #ffffff66;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer}
+.pp .kids{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#eef1f6;z-index:10;scrollbar-width:thin}
+.pp .kids a{white-space:nowrap;padding:8px 16px;border-radius:99px;background:#fff;color:inherit;text-decoration:none;border:1px solid #ccd3e0;font-weight:500}
+.pp .kids a.on{background:#14213d;color:#fff;border-color:#14213d}
+.pp .desk-nav{display:none;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.pp .desk-nav a{padding:6px 12px;border-radius:8px;background:#fff;border:1px solid #ccd3e0;color:#14213d;text-decoration:none;font-size:.88rem}
+.pp .desk-nav a.on{background:#14213d;color:#fff;border-color:#14213d;font-weight:600}
+.pp .view{background:#fff;border-radius:12px;padding:14px;margin:10px 0;overflow-x:auto;box-shadow:0 1px 3px rgba(20,33,61,.06)}
+.pp .view h3{margin-top:0}
+.pp table{width:100%;border-collapse:collapse}
+.pp td{padding:7px 6px;border-bottom:1px solid #eef1f6}
+.pp .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pp .stats a{display:block;background:#f4f6fa;border-radius:10px;padding:12px;color:inherit;text-decoration:none}
+.pp .stats a:hover{background:#e9eef7}
+.pp .stats b{display:block;font-size:1.15rem;margin-top:4px}
+.pp .bar{height:7px;background:#e3e7ef;border-radius:9px;overflow:hidden;min-width:70px;margin:6px 0}
+.pp .bar i{display:block;height:100%;background:#2f7d5b;max-width:100%}
+.pp .today{border-left:4px solid #e09f1f;padding-left:10px}
+.pp .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#fff;border-top:1px solid #ccd3e0;padding-bottom:env(safe-area-inset-bottom);z-index:12}
+.pp .tabs a{flex:1;max-width:120px;text-align:center;padding:13px 2px;font-size:.8rem;color:#5a6478;text-decoration:none;border-top:3px solid transparent}
+.pp .tabs a.on{color:#14213d;font-weight:700;border-top-color:#e09f1f}
+@media (min-width:768px){
+  .app main.pp{padding-bottom:32px}
+  .pp .desk-nav{display:flex}
+  .pp .tabs{display:none}
+}
+.pp [hidden]{display:none!important}
+</style></head>
+<body class="{{ 'app' if parent else 'login' }}">
+{% if not parent %}
+<main class="card narrow"><h1>{{ school }}</h1><p class="muted">Parent Portal</p>
+  {% if msg %}<p class="flash" role="status">{{ msg }}</p>{% endif %}
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="send">
+    <label>Your phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="0911 000 000" value="{{ otp_phone or '' }}"></label><button>{{ 'Send a new code' if otp_phone else 'Send me a code' }}</button></form>
+  {% if otp_phone %}
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="verify">
+    <label>Code from SMS<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required autofocus></label><button>Sign in</button></form>
+  {% endif %}
+</main>
+{% else %}
+<main class="pp">
+<header><h1>{{ school }}</h1>
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="logout"><button>Sign out</button></form></header>
+{% if msg %}<p class="flash" role="status">{{ msg }}</p>{% endif %}
+
+{% if cards|length > 1 %}<nav class="kids" aria-label="Children">{% for c in cards %}<a href="#home-{{ c.sid }}" data-kid="{{ c.sid }}">{{ c.k.full_name }}</a>{% endfor %}</nav>{% endif %}
+
+{% if cards %}<nav class="desk-nav" aria-label="Sections">
+  <a data-v="home">Overview</a><a data-v="att">Attendance</a><a data-v="fee">Fees</a><a data-v="res">Results</a><a data-v="tt">Timetable</a><a data-v="lv">Leave</a><a data-v="bus">Bus</a><a data-v="tch">Teachers</a>
+</nav>{% endif %}
+
+{% for c in cards %}{% set k = c.k %}{% set sid = c.sid %}{% set fee = c.fee %}
+<div class="child" data-sid="{{ sid }}">
+  <section class="view" id="home-{{ sid }}">
+    <h2>{{ k.full_name }}</h2>
+    <p>{{ k.grade }} · <span class="pill {{ 'in' if k.is_inside else 'out' }}">{{ 'At school' if k.is_inside else 'Not at school' }}</span>
+     {% if fee.balance > 0 %} · <span class="pill out">Fees due: {{ fee.balance|money }}</span>{% endif %}</p>
+    <div class="stats">
+      <a href="#att-{{ sid }}">Latest scan<b>{% if c.att %}{% set a = c.att|sort(attribute='scanned_at')|last %}{{ 'Arrived' if a.event_type == 'in' else 'Left' }} {{ a.scanned_at|d('d M, h:i A') }}{% else %}No scans yet{% endif %}</b></a>
+      <a href="#fee-{{ sid }}">Fee balance<b>{{ fee.balance|money }}</b></a>
+      <a href="#res-{{ sid }}">Exams published<b>{{ c.exs|length }}</b></a>
+      <a href="#lv-{{ sid }}">Leave<b>Send a request</b></a>
+    </div>
+    {% if notices %}<h3>Notices</h3>
+      {% for n in notices %}<details{{ ' open' if n.pinned else '' }}><summary><strong>{{ n.title }}</strong> <small class="muted">{{ n.created_at|d('d M') }}</small></summary><p>{{ n.body|nl2br }}</p></details>{% endfor %}{% endif %}
+  </section>
+
+  <section class="view" id="att-{{ sid }}"><h3>Attendance</h3>
+    <table><tbody>{% for a in c.att %}<tr><td><span class="pill {{ 'in' if a.event_type == 'in' else 'out' }}">{{ 'Arrived' if a.event_type == 'in' else 'Left' }}</span></td><td>{{ a.scanned_at|d('D d M, h:i A') }}</td></tr>{% else %}<tr><td class="muted">No scans yet.</td></tr>{% endfor %}</tbody></table></section>
+
+  <section class="view" id="fee-{{ sid }}"><h3>Fees</h3>
+    <p>Charged {{ fee.charged|money }} · Paid {{ fee.paid|money }} · <strong>Balance {{ fee.balance|money }}</strong></p>
+    {% if fee.charged and fee.charged > 0 %}<div class="bar" role="img" aria-label="Share of fees paid"><i style="width:{{ (fee.paid|float / fee.charged|float * 100)|round }}%"></i></div>{% endif %}
+    <table><tbody>{% for i in c.inv %}<tr><td>{{ i.title }}</td><td>{{ i.amount|money }}</td><td class="muted">{{ ('due ' ~ i.due_date) if i.due_date else '' }}</td></tr>{% endfor %}
+      {% for y in c.pay %}<tr><td>Payment ({{ y.method }})</td><td>− {{ y.amount|money }}</td><td class="muted">{{ y.paid_at|d('d M Y') }}</td></tr>{% endfor %}
+      {% if not c.inv and not c.pay %}<tr><td class="muted">No fees recorded.</td></tr>{% endif %}</tbody></table></section>
+
+  <section class="view" id="res-{{ sid }}"><h3>Exam results</h3>
+    {% for x in c.exs %}<details{{ ' open' if loop.first else '' }}><summary><strong>{{ x.name }}</strong>{% if x.rk %} <small class="muted">· {{ x.rk.pct|round(1) }}% · grade {{ x.letter }} · rank {{ x.rk.rank }}</small>{% endif %}</summary>
+      <table><tbody>{% for m in x.marks %}<tr><td>{{ m.subject }}</td><td>{{ m.score if m.score is not none else '—' }} / {{ x.max }}</td><td>{% if m.score is not none and x.max %}<div class="bar"><i style="width:{{ (m.score|float / x.max|float * 100)|round }}%"></i></div>{% endif %}</td></tr>{% endfor %}</tbody></table></details>
+    {% else %}<p class="muted">No results published yet.</p>{% endfor %}</section>
+
+  <section class="view" id="tt-{{ sid }}"><h3>Timetable</h3>
+    {% for dl, rows in c.tt %}<div class="day" data-day="{{ dl }}"><h4>{{ dl }}</h4><table><tbody>{% for t in rows %}<tr><td>{{ (t.start_time|string)[:5] }}–{{ (t.end_time|string)[:5] }}</td><td>{{ t.subject }}</td><td class="muted">{{ (t.teacher ~ ' ' ~ t.room)|trim }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="muted">No timetable published for this class.</p>{% endfor %}</section>
+
+  <section class="view" id="lv-{{ sid }}"><h3>Request leave</h3>
+    <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="leave"><input type="hidden" name="student" value="{{ sid }}">
+      <div class="grid"><label>From<input type="date" name="from" value="{{ today }}" required></label><label>To<input type="date" name="to" value="{{ today }}" min="{{ today }}" required></label></div>
+      <label>Reason<input name="reason" maxlength="200" required></label><button>Send request</button></form>
+    {% if c.lv %}<table><tbody>{% for l in c.lv %}<tr><td>{{ l.from_date }} to {{ l.to_date }}</td><td><span class="pill {{ 'in' if l.status == 'approved' else ('out' if l.status == 'rejected' else '') }}">{{ l.status }}</span></td></tr>{% endfor %}</tbody></table>{% endif %}</section>
+
+  <section class="view" id="tch-{{ sid }}"><h3>Teachers</h3><table><tbody>{% for t in c.teachers %}<tr><td><strong>{{ t.full_name or t.name }}</strong><br><small class="muted">{{ t.subject or t.role or "Teacher" }}</small></td><td>{% if t.phone %}<a href="tel:{{ t.phone }}">{{ t.phone }}</a>{% else %}<span class="muted">?</span>{% endif %}</td><td>{% if t.email %}<a href="mailto:{{ t.email }}">{{ t.email }}</a>{% else %}<span class="muted">?</span>{% endif %}</td></tr>{% else %}<tr><td class="muted">No teacher contacts listed for this class.</td></tr>{% endfor %}</tbody></table></section>{% if c.rt %}<section class="view" id="bus-{{ sid }}"><h3>School bus</h3>
+    <p><strong>{{ c.rt.name }}</strong> · stop: {{ c.rt.stop or '—' }}<br><span class="muted">Vehicle {{ c.rt.vehicle }} · driver {{ c.rt.driver }} {{ c.rt.driver_phone }}</span></p>
+    {% if c.rt.driver_phone %}<p><a href="tel:{{ c.rt.driver_phone }}">Call driver {{ c.rt.driver_phone }}</a></p>{% endif %}</section>{% endif %}
+</div>
+{% else %}<p class="view">No active students are linked to this number. Contact the school office to check your phone number.</p>{% endfor %}
+
+{% if cards %}<nav class="tabs" aria-label="Sections">
+  <a data-v="home">Home</a><a data-v="att">Attendance</a><a data-v="fee">Fees</a><a data-v="res">Results</a><a data-v="tt">Timetable</a><a data-v="lv">Leave</a><a data-v="bus">Bus</a>
+</nav>{% endif %}
+</main>
+<script>
+(function(){
+  var kids=[].slice.call(document.querySelectorAll(".child"));
+  if(!kids.length) return;
+  function show(){
+    var h=location.hash.slice(1), i=h.indexOf("-");
+    var v=i>0?h.slice(0,i):"home", sid=i>0?h.slice(i+1):"";
+    var kid=kids.filter(function(k){return k.dataset.sid===sid})[0]||kids[0];
+    sid=kid.dataset.sid;
+    if(!document.getElementById(v+"-"+sid)) v="home";
+    kids.forEach(function(k){k.hidden=k!==kid});
+    kid.querySelectorAll(".view").forEach(function(s){s.hidden=s.id!==v+"-"+sid});
+    document.querySelectorAll(".tabs a, .desk-nav a").forEach(function(a){
+      a.href="#"+a.dataset.v+"-"+sid;
+      a.hidden=!document.getElementById(a.dataset.v+"-"+sid);
+      a.classList.toggle("on",a.dataset.v===v);
+    });
+    document.querySelectorAll(".kids a").forEach(function(a){
+      a.classList.toggle("on",a.dataset.kid===sid);
+      a.href="#"+v+"-"+a.dataset.kid;
+    });
+    scrollTo(0,0);
+  }
+  addEventListener("hashchange",show); show();
+  var today=new Date().toLocaleDateString("en-US",{weekday:"short"}).toLowerCase();
+  document.querySelectorAll(".day").forEach(function(d){
+    if(d.dataset.day.toLowerCase().indexOf(today)===0) d.classList.add("today");
+  });
+  document.querySelectorAll('input[name="from"]').forEach(function(f){
+    f.addEventListener("change",function(){
+      var t=f.form.elements["to"]; t.min=f.value;
+      if(t.value<f.value) t.value=f.value;
+    });
+  });
+})();
+</script>
+{% endif %}
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js")}</script>
+</body></html>

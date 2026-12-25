@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apply – {{ school }}</title><link rel="stylesheet" href="/assets/style.css">
+<style>
+.ap-head{background:#14213d;color:#fff;border-bottom:4px solid #f2b705;padding:28px 16px}
+.ap-head div,.ap{max-width:680px;margin:0 auto}
+.ap-head strong{color:#f2b705}.ap-head h1{margin:6px 0;font-size:1.8rem;line-height:1.2}.ap-head p{margin:0;color:#dbe3f5}
+.ap{padding:20px 14px 40px}
+.ap fieldset{border:1px solid var(--line);border-top:4px solid #14213d;border-radius:10px;background:var(--sf);margin:0 0 16px;padding:8px 16px 16px;min-width:0}
+.ap legend{font-weight:700;padding:0 6px}
+.ap label{display:block;margin-top:12px;font-weight:600;font-size:.92rem}
+.ap input,.ap select{display:block;width:100%;min-height:46px;margin-top:4px;font:inherit;font-weight:400}
+.ap input:focus,.ap select:focus{outline:3px solid #f2b705;outline-offset:1px}
+.ap input.touched:invalid{border-color:var(--out)}
+.ap .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.ap .hint{display:block;font-weight:400;font-size:.82rem;color:var(--mute);margin-top:3px}
+.ap .send{width:100%;min-height:50px;font-size:1.05rem}
+.ap .done{text-align:center;border-top:4px solid var(--in)}
+@media(max-width:560px){.ap .two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="ap-head"><div><strong>{{ school }}</strong><h1>Apply for admission</h1><p>Fill in the form below. The school will contact you by phone.</p></div></header>
+<main class="ap">
+{% if done %}<div class="card done" role="status"><h2>Thank you</h2><p>Your application was received. The school will contact you on the phone number you gave.</p></div>
+{% else %}{% if err %}<p class="flash err" role="alert">{{ err }}</p>{% endif %}
+{% set v = request.form %}
+<form method="post" id="apply">{{ csrf_field() }}
+  <fieldset><legend>About the child</legend>
+    <label>Child's full name<input name="child_name" required maxlength="120" autocomplete="off" value="{{ v.get('child_name','') }}"></label>
+    <div class="two">
+      <label>Gender<select name="gender"><option value="">–</option>{% for o in ['Female','Male'] %}<option{% if v.get('gender')==o %} selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+      <label>Birth date<input type="date" name="dob" value="{{ v.get('dob','') }}"></label>
+      <label>Class applying for<input name="grade" maxlength="30" list="gl" value="{{ v.get('grade','') }}"></label>
+      <label>Previous school<input name="prev_school" maxlength="120" value="{{ v.get('prev_school','') }}"></label>
+    </div><datalist id="gl">{% for g in grades %}<option value="{{ g }}">{% endfor %}</datalist>
+  </fieldset>
+  <fieldset><legend>Parent or guardian</legend>
+    <label>Parent or guardian name<input name="guardian_name" required maxlength="120" autocomplete="name" value="{{ v.get('guardian_name','') }}"></label>
+    <div class="two">
+      <label>Phone<input type="tel" name="phone" required maxlength="30" inputmode="tel" autocomplete="tel" value="{{ v.get('phone','') }}"><span class="hint">For example 0911 223344</span></label>
+      <label>Email (optional)<input type="email" name="email" maxlength="160" autocomplete="email" value="{{ v.get('email','') }}"></label>
+    </div>
+    <label>Address<input name="address" maxlength="200" autocomplete="street-address" value="{{ v.get('address','') }}"></label>
+  </fieldset>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p><button class="send">Send application</button></p>
+</form>
+<script>
+(function(){var f=document.getElementById('apply'),b=f.querySelector('.send');
+f.addEventListener('focusout',function(e){if(e.target.matches('input,select'))e.target.classList.add('touched')});
+f.addEventListener('invalid',function(e){e.target.classList.add('touched')},true);
+f.addEventListener('submit',function(){b.disabled=true;b.textContent='Sending…'});
+window.addEventListener('pageshow',function(){b.disabled=false;b.textContent='Send application'});})();
+</script>{% endif %}</main></body></html>

@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="create"><h2>New poll or survey</h2><div class="grid">
+  <label>Type<select name="kind"><option value="Poll">Poll (choose one option)</option><option value="Survey">Survey (written answer)</option></select></label><label>Question<input name="question" required maxlength="250"></label></div>
+  <label>Options for a poll (one per line, 2 to 12)<textarea name="options" rows="4"></textarea></label><p><button>Create</button></p></form>
+{% for p in lst %}
+<div class="card"><h2>{{ p.question }} <span class="pill">{{ p.kind }}</span> {% if p.status == 'Closed' %}<span class="pill out">closed</span>{% endif %}</h2>
+{% if p.kind == 'Poll' %}
+  {% if not p.done and p.status == 'Open' %}
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="vote"><input type="hidden" name="id" value="{{ p.id }}">
+  {% for o in p.opts %}<label class="inline"><input type="radio" name="option" value="{{ o.id }}" required> {{ o.label }}</label><br>{% endfor %}<p><button>Vote</button></p></form>
+  {% else %}<table><tbody>{% for o in p.opts %}<tr><td>{{ o.label }}</td><td><div style="background:#e2e8f0;width:160px"><div style="background:#14213d;height:10px;width:{{ o.pc }}%"></div></div></td><td>{{ o.n }} ({{ o.pc }}%)</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% else %}
+  {% if not p.done and p.status == 'Open' %}<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="vote"><input type="hidden" name="id" value="{{ p.id }}"><label>Your answer<textarea name="answer" rows="3" maxlength="1000" required></textarea></label><p><button>Send</button></p></form>
+  {% else %}<p class="muted">{{ p.total }} answer(s).</p>
+  {% for a in p.answers or [] %}<p>“{{ a.answer_text }}” <span class="muted">– {{ a.voter }}</span></p>{% endfor %}{% endif %}
+{% endif %}
+<p class="muted">{{ p.total }} response(s) · by {{ p.created_by }}</p>
+{% if is_admin or p.created_by == me %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="close"><input type="hidden" name="id" value="{{ p.id }}"><button class="ghost">{{ 'Close' if p.status == 'Open' else 'Reopen' }}</button></form>{% endif %}
+{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this and all its answers?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ p.id }}"><button class="ghost">Delete</button></form>{% endif %}</div>
+{% else %}<p class="muted">No polls or surveys yet.</p>{% endfor %}
+{% endblock %}

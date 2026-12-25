@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card">
+  <h2>{{ 'Edit batch' if edit else 'New batch' }}</h2>
+  {{ csrf_field() }}<input type="hidden" name="action" value="save"><input type="hidden" name="id" value="{{ edit.id if edit else 0 }}">
+  <div class="grid">
+    <label>Batch name<input name="name" required value="{{ edit.name if edit }}" placeholder="2026 intake, Grade 9 A"></label>
+    <label>Grade (optional filter)<input name="grade" value="{{ edit.grade if edit }}" list="gl"><datalist id="gl">{% for g in grades %}<option value="{{ g }}">{% endfor %}</datalist></label>
+    <label>Starts<input type="date" name="start_date" value="{{ edit.start_date if edit }}"></label>
+    <label>Ends<input type="date" name="end_date" value="{{ edit.end_date if edit }}"></label>
+  </div>
+  <label>Notes<input name="notes" value="{{ edit.notes if edit }}" maxlength="255"></label>
+  <p><button>{{ 'Save changes' if edit else 'Create batch' }}</button>
+  {% if edit %}<a class="btn ghost" href="/batches">Cancel</a>
+  <button name="action" value="delete" class="danger" onclick="return confirm('Remove this batch? Students keep their records.')">Delete batch</button>{% endif %}</p>
+</form>
+
+<div class="card wide">
+  <table><thead><tr><th>Batch</th><th>Grade</th><th>Students</th><th>Period</th><th></th></tr></thead><tbody>
+  {% for b in lst %}
+  <tr><td><a href="/batches?id={{ b.id }}">{{ b.name }}</a></td><td>{{ b.grade }}</td><td>{{ b.n }}</td>
+      <td>{{ b.start_date|d('M Y') }}{% if b.end_date %} – {{ b.end_date|d('M Y') }}{% endif %}</td>
+      <td><a class="btn ghost" href="/batches?id={{ b.id }}">Open</a></td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No batches yet. Create the first one above.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+
+{% if bid %}
+<div class="card wide">
+  <h2>Students in {{ edit.name }}</h2>
+  <form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="add"><input type="hidden" name="id" value="{{ bid }}">
+    <label>Add a whole grade<select name="add_grade"><option value="">Choose grade…</option>{% for g in grades %}<option value="{{ g }}">{{ g }}</option>{% endfor %}</select></label>
+    <button>Add grade</button>
+  </form>
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="add"><input type="hidden" name="id" value="{{ bid }}">
+    <p class="muted">Or tick individual students:</p>
+    <div class="grid">
+    {% for s in pool[:60] %}
+      <label class="inline"><input type="checkbox" name="add[{{ s.id }}]" value="1"> {{ s.full_name }} <span class="muted">{{ s.grade }} · {{ s.code }}</span></label>
+    {% endfor %}
+    </div>
+    <p><button>Add selected</button></p>
+  </form>
+  <table><thead><tr><th>Student</th><th>Grade</th><th>Added</th><th></th></tr></thead><tbody>
+  {% for s in members %}
+  <tr><td>{{ s.full_name }} <code>{{ s.code }}</code></td><td>{{ s.grade }}</td><td>{{ s.added_at|d('d M Y') }}</td>
+      <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="remove">
+        <input type="hidden" name="id" value="{{ bid }}"><input type="hidden" name="batch" value="{{ bid }}"><input type="hidden" name="student" value="{{ s.id }}">
+        <button class="ghost">Remove</button></form></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No students in this batch yet.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endif %}
+{% endblock %}

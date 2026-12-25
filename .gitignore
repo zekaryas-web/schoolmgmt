@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+storage/*.json
+storage/*.lock
+storage/*.log
+storage/.schema_v*
+storage/secret.key
+storage/portal.key
+storage/snaps/
+storage/docs/
+uploads/*
+!uploads/.gitkeep

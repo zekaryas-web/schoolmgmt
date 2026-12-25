@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}{% block content %}
+<p class="noprint">{% for k, l in tabs %}<a class="btn{{ '' if k == typ else ' ghost' }}" href="?type={{ k }}">{{ l }}</a> {% endfor %}</p>
+<div class="card wide">
+  <form method="get" class="row noprint"><input type="hidden" name="type" value="{{ typ }}">
+    {% if typ == 'summary' %}<label>From <input type="date" name="from" value="{{ frm }}"></label><label>To <input type="date" name="to" value="{{ to }}"></label>
+    {% else %}<label>Date <input type="date" name="date" value="{{ date }}"></label>{% endif %}
+    <label>Late after <input type="time" name="late" value="{{ late }}"></label>
+    {% if typ != 'grades' %}<label>Class <select name="grade"><option value="">All</option>{% for gr in grades %}<option{{ ' selected' if gr == grade }}>{{ gr }}</option>{% endfor %}</select></label>{% endif %}
+    {% if typ == 'summary' %}<label>Sort <select name="sort"><option value="name">Class and name</option><option value="late"{{ ' selected' if sort == 'late' }}>Most late first</option></select></label>{% endif %}
+    <button>Show</button> <button name="csv" value="1">Export for Excel</button> <button type="button" class="ghost" onclick="window.print()">Print</button>
+  </form>
+  <p>{{ summary }}</p>
+  <table><thead><tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+  {% for row in rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ head|length }}" class="muted">Nothing to show.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}
