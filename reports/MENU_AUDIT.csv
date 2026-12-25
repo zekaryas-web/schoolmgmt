@@ -1,0 +1,659 @@
+main_menu,submenu,page,result
+Dashboard,Executive Dashboard,kpi.php,OK
+Dashboard,Academic Dashboard,insights.php,OK
+Dashboard,Finance Dashboard,accounts.php,OK
+Dashboard,HR Dashboard,faculty.php,OK
+Dashboard,Campus Dashboard,rooms.php,OK
+Dashboard,Student Dashboard,student.php,OK
+Dashboard,Parent Dashboard,parent.php,no sidebar
+Dashboard,Teacher Dashboard,teach.php,OK
+Dashboard,Notifications,notifications.php,OK
+Dashboard,My Tasks,approvals.php,OK
+Dashboard,Quick Access,index.php,OK
+Admissions & Enrollment,Admission Dashboard,insights.php,OK
+Admissions & Enrollment,Online Applications,apply.php,no sidebar
+Admissions & Enrollment,New Applications,admissions.php,OK
+Admissions & Enrollment,Application Review,admissions.php,OK
+Admissions & Enrollment,Applicant Verification,admissions.php,OK
+Admissions & Enrollment,Entrance Examinations,exams.php,OK
+Admissions & Enrollment,Interviews,appointments.php,OK
+Admissions & Enrollment,Admission Approvals,approvals.php,OK
+Admissions & Enrollment,Admission Offers,admissions.php,OK
+Admissions & Enrollment,Enrollment,admissions.php,OK
+Admissions & Enrollment,Re-Enrollment,admissions.php,OK
+Admissions & Enrollment,Waiting List,admissions.php,OK
+Admissions & Enrollment,Admission Reports,reports.php,OK
+Student Management,Student Dashboard,insights.php,OK
+Student Management,Student Registration,students.php,OK
+Student Management,Student Directory,students.php,OK
+Student Management,Student Profiles,student.php,OK
+Student Management,Student Documents,documents.php,OK
+Student Management,Student ID Cards,cards.php,OK
+Student Management,Student Categories,students.php,OK
+Student Management,Student Transfers,students.php,OK
+Student Management,Student Promotion,students.php,OK
+Student Management,Student Withdrawals,students.php,OK
+Student Management,Student Disciplinary Records,discipline.php,OK
+Student Management,Student Health Records,student.php,OK
+Student Management,Student Guardians,students.php,OK
+Student Management,Student History,student.php,OK
+Student Management,Alumni Records,campaigns.php,OK
+Academic Management,Academic Dashboard,insights.php,OK
+Academic Management,Academic Years,settings.php,OK
+Academic Management,Semesters / Terms,settings.php,OK
+Academic Management,Faculties,faculty.php,OK
+Academic Management,Schools,settings.php,OK
+Academic Management,Departments,faculty.php,OK
+Academic Management,Programs,courses.php,OK
+Academic Management,Courses,courses.php,OK
+Academic Management,Subjects,courses.php,OK
+Academic Management,Classes,batches.php,OK
+Academic Management,Sections,batches.php,OK
+Academic Management,Class Assignments,batches.php,OK
+Academic Management,Course Registration,courses.php,OK
+Academic Management,Curriculum Management,courses.php,OK
+Academic Management,Credit Management,courses.php,OK
+Academic Management,Academic Calendar,events.php,OK
+Academic Management,Academic Regulations,documents.php,OK
+Academic Management,Academic Reports,reports.php,OK
+Timetable & Scheduling,Timetable Dashboard,timetable.php,OK
+Timetable & Scheduling,Class Timetables,timetable.php,OK
+Timetable & Scheduling,Teacher Timetables,timetable.php,OK
+Timetable & Scheduling,Student Timetables,timetable.php,OK
+Timetable & Scheduling,Examination Timetables,exams.php,OK
+Timetable & Scheduling,Room Scheduling,rooms.php,OK
+Timetable & Scheduling,Laboratory Scheduling,rooms.php,OK
+Timetable & Scheduling,Timetable Generator,timetable.php,OK
+Timetable & Scheduling,Conflict Management,timetable.php,OK
+Timetable & Scheduling,Substitution Management,timetable.php,OK
+Timetable & Scheduling,Scheduling Reports,reports.php,OK
+Attendance Management,Attendance Dashboard,insights.php,OK
+Attendance Management,Student Attendance,attendance.php,OK
+Attendance Management,Staff Attendance,timesheets.php,OK
+Attendance Management,Teacher Attendance,timesheets.php,OK
+Attendance Management,Biometric Attendance,devices.php,OK
+Attendance Management,Face Recognition Attendance,face.php,OK
+Attendance Management,QR Code Attendance,gate.php,OK
+Attendance Management,Manual Attendance,attendance.php,OK
+Attendance Management,Attendance Corrections,attendance.php,OK
+Attendance Management,Absence Management,attendance.php,OK
+Attendance Management,Late Arrivals,attendance.php,OK
+Attendance Management,Attendance Alerts,notifications.php,OK
+Attendance Management,Attendance Reports,reports.php,OK
+Examination & Assessment,Examination Dashboard,exams.php,OK
+Examination & Assessment,Examination Types,exams.php,OK
+Examination & Assessment,Examination Scheduling,exams.php,OK
+Examination & Assessment,Examination Registration,exams.php,OK
+Examination & Assessment,Question Bank,questionbank.php,OK
+Examination & Assessment,Question Paper Management,omr.php,OK
+Examination & Assessment,Online Examinations,online_exam.php,OK
+Examination & Assessment,Examination Rooms,rooms.php,OK
+Examination & Assessment,Invigilation Management,exams.php,OK
+Examination & Assessment,Mark Entry,exams.php,OK
+Examination & Assessment,Grading System,exams.php,OK
+Examination & Assessment,Grade Moderation,exams.php,OK
+Examination & Assessment,Result Processing,exams.php,OK
+Examination & Assessment,Result Approval,approvals.php,OK
+Examination & Assessment,Result Publication,reportcard.php,OK
+Examination & Assessment,Re-Examinations,exams.php,OK
+Examination & Assessment,Grade Appeals,helpdesk.php,OK
+Examination & Assessment,GPA / CGPA,transcripts.php,OK
+Examination & Assessment,Transcripts,transcripts.php,OK
+Examination & Assessment,Certificates,esign.php,OK
+Examination & Assessment,Examination Reports,reports.php,OK
+Learning Management System,LMS Dashboard,teach.php,OK
+Learning Management System,Courses,courses.php,OK
+Learning Management System,Course Materials,lessons.php,OK
+Learning Management System,Learning Resources,lessons.php,OK
+Learning Management System,Lessons,lessons.php,OK
+Learning Management System,Assignments,assignments.php,OK
+Learning Management System,Assignment Submission,assignments.php,OK
+Learning Management System,Assignment Annotation,annotate.php,OK
+Learning Management System,Quizzes,quizzes.php,OK
+Learning Management System,Online Classes,onlineclass.php,OK
+Learning Management System,Course Discussions,forum.php,OK
+Learning Management System,Student Progress,insights.php,OK
+Learning Management System,Moodle Integration,moodle.php,OK
+Learning Management System,Learning Analytics,analytics.php,OK
+Library Management,Library Dashboard,library.php,OK
+Library Management,Book Categories,library.php,OK
+Library Management,Book Catalog,library.php,OK
+Library Management,Book Registration,library.php,OK
+Library Management,Authors,library.php,OK
+Library Management,Publishers,library.php,OK
+Library Management,Book Copies,library.php,OK
+Library Management,Book Issues,library.php,OK
+Library Management,Book Returns,library.php,OK
+Library Management,Renewals,library.php,OK
+Library Management,Reservations,library.php,OK
+Library Management,Overdue Books,library.php,OK
+Library Management,Fines & Penalties,fees.php,OK
+Library Management,Digital Library,ebooks.php,OK
+Library Management,E-Books,ebooks.php,OK
+Library Management,Library Members,library.php,OK
+Library Management,Library Inventory,inventory.php,OK
+Library Management,Library Reports,reports.php,OK
+Finance & Student Fees,Finance Dashboard,accounts.php,OK
+Finance & Student Fees,Fee Structures,fees.php,OK
+Finance & Student Fees,Fee Categories,fees.php,OK
+Finance & Student Fees,Student Fee Assignments,fees.php,OK
+Finance & Student Fees,Fee Invoices,fees.php,OK
+Finance & Student Fees,Student Payments,fees.php,OK
+Finance & Student Fees,Payment Receipts,receipt.php,OK
+Finance & Student Fees,Outstanding Balances,fees.php,OK
+Finance & Student Fees,Installment Plans,fees.php,OK
+Finance & Student Fees,Scholarships,scholarships.php,OK
+Finance & Student Fees,Discounts,fees.php,OK
+Finance & Student Fees,Penalties,fees.php,OK
+Finance & Student Fees,Refunds,fees.php,OK
+Finance & Student Fees,Payment Verification,fees.php,OK
+Finance & Student Fees,Online Payments,parent.php,no sidebar
+Finance & Student Fees,Parent Payments,parent.php,no sidebar
+Finance & Student Fees,Fee Collection Reports,reports.php,OK
+Accounting Management,Accounting Dashboard,accounts.php,OK
+Accounting Management,Chart of Accounts,coa.php,OK
+Accounting Management,General Ledger,trialbalance.php,OK
+Accounting Management,Journal Entries,journal.php,OK
+Accounting Management,Accounts Receivable,accounts.php,OK
+Accounting Management,Accounts Payable,purchasing.php,OK
+Accounting Management,Cash Management,accounts.php,OK
+Accounting Management,Bank Accounts,accounts.php,OK
+Accounting Management,Bank Reconciliation,accounts.php,OK
+Accounting Management,Income,trialbalance.php,OK
+Accounting Management,Expenses,expenses.php,OK
+Accounting Management,Budgets,budgets.php,OK
+Accounting Management,Cost Centers,accounts.php,OK
+Accounting Management,Financial Periods,accounts.php,OK
+Accounting Management,Period Closing,accounts.php,OK
+Accounting Management,Trial Balance,trialbalance.php,OK
+Accounting Management,Balance Sheet,trialbalance.php,OK
+Accounting Management,Profit & Loss,trialbalance.php,OK
+Accounting Management,Cash Flow Statement,accounts.php,OK
+Accounting Management,Financial Audit,security.php,OK
+Accounting Management,Accounting Reports,reports.php,OK
+Payroll & Human Resources,HR Dashboard,faculty.php,OK
+Payroll & Human Resources,Employee Registration,faculty.php,OK
+Payroll & Human Resources,Employee Directory,faculty.php,OK
+Payroll & Human Resources,Employee Profiles,faculty.php,OK
+Payroll & Human Resources,Departments,faculty.php,OK
+Payroll & Human Resources,Positions,faculty.php,OK
+Payroll & Human Resources,Employment Contracts,faculty.php,OK
+Payroll & Human Resources,Recruitment,recruitment.php,OK
+Payroll & Human Resources,Job Vacancies,recruitment.php,OK
+Payroll & Human Resources,Applications,recruitment.php,OK
+Payroll & Human Resources,Interviews,recruitment.php,OK
+Payroll & Human Resources,Employee Attendance,timesheets.php,OK
+Payroll & Human Resources,Leave Management,leave.php,OK
+Payroll & Human Resources,Leave Approvals,approvals.php,OK
+Payroll & Human Resources,Payroll,payroll.php,OK
+Payroll & Human Resources,Salary Structures,payroll.php,OK
+Payroll & Human Resources,Allowances,payroll.php,OK
+Payroll & Human Resources,Deductions,payroll.php,OK
+Payroll & Human Resources,Tax Management,payroll.php,OK
+Payroll & Human Resources,Payslips,payroll.php,OK
+Payroll & Human Resources,Staff Appraisals,appraisals.php,OK
+Payroll & Human Resources,Training & Development,faculty.php,OK
+Payroll & Human Resources,Employee Disciplinary Records,discipline.php,OK
+Payroll & Human Resources,Employee Documents,documents.php,OK
+Payroll & Human Resources,Staff Exit Management,faculty.php,OK
+Payroll & Human Resources,HR Reports,reports.php,OK
+Procurement & Purchasing,Procurement Dashboard,purchasing.php,OK
+Procurement & Purchasing,Purchase Requests,procurement.php,OK
+Procurement & Purchasing,Request Approvals,procurement.php,OK
+Procurement & Purchasing,Suppliers,procurement.php,OK
+Procurement & Purchasing,Supplier Registration,purchasing.php,OK
+Procurement & Purchasing,Request for Quotations,purchasing.php,OK
+Procurement & Purchasing,Quotations,purchasing.php,OK
+Procurement & Purchasing,Tender Management,purchasing.php,OK
+Procurement & Purchasing,Purchase Orders,procurement.php,OK
+Procurement & Purchasing,Goods Received,procurement.php,OK
+Procurement & Purchasing,Supplier Invoices,purchasing.php,OK
+Procurement & Purchasing,Purchase Returns,purchasing.php,OK
+Procurement & Purchasing,Contract Management,documents.php,OK
+Procurement & Purchasing,Procurement Approvals,procurement.php,OK
+Procurement & Purchasing,Procurement Reports,procurement.php,OK
+Inventory & Stock Management,Inventory Dashboard,inventory.php,OK
+Inventory & Stock Management,Item Categories,inventory.php,OK
+Inventory & Stock Management,Items & Products,inventory.php,OK
+Inventory & Stock Management,Warehouses,inventory.php,OK
+Inventory & Stock Management,Stock Registration,inventory.php,OK
+Inventory & Stock Management,Stock In,inventory.php,OK
+Inventory & Stock Management,Stock Out,inventory.php,OK
+Inventory & Stock Management,Stock Transfers,inventory.php,OK
+Inventory & Stock Management,Stock Adjustments,inventory.php,OK
+Inventory & Stock Management,Stock Reservations,inventory.php,OK
+Inventory & Stock Management,Reorder Management,inventory.php,OK
+Inventory & Stock Management,Stock Alerts,notifications.php,OK
+Inventory & Stock Management,Stock Audits,inventory.php,OK
+Inventory & Stock Management,Stock Valuation,inventory.php,OK
+Inventory & Stock Management,Inventory Reports,reports.php,OK
+Asset Management,Asset Dashboard,assets.php,OK
+Asset Management,Asset Registration,assets.php,OK
+Asset Management,Asset Categories,assets.php,OK
+Asset Management,Asset Allocation,assets.php,OK
+Asset Management,Asset Requests,assets.php,OK
+Asset Management,Asset Approvals,approvals.php,OK
+Asset Management,Asset Transfers,assets.php,OK
+Asset Management,Asset Maintenance,assets.php,OK
+Asset Management,Asset Depreciation,assets.php,OK
+Asset Management,Asset Disposal,assets.php,OK
+Asset Management,Asset Verification,assets.php,OK
+Asset Management,Asset History,assets.php,OK
+Asset Management,Asset Reports,reports.php,OK
+Transport Management,Transport Dashboard,transport.php,OK
+Transport Management,Vehicles,fleet.php,OK
+Transport Management,Drivers,fleet.php,OK
+Transport Management,Transport Staff,fleet.php,OK
+Transport Management,Routes,transport.php,OK
+Transport Management,Bus Stops,transport.php,OK
+Transport Management,Student Assignments,transport.php,OK
+Transport Management,Transport Fees,fees.php,OK
+Transport Management,Vehicle Maintenance,fleet.php,OK
+Transport Management,Fuel Management,fleet.php,OK
+Transport Management,GPS Tracking,fleet.php,OK
+Transport Management,Transport Requests,approvals.php,OK
+Transport Management,Transport Notifications,notifications.php,OK
+Transport Management,Transport Reports,reports.php,OK
+Hostel & Accommodation,Hostel Dashboard,hostel.php,OK
+Hostel & Accommodation,Hostels,hostel.php,OK
+Hostel & Accommodation,Buildings,facilities.php,OK
+Hostel & Accommodation,Floors,facilities.php,OK
+Hostel & Accommodation,Rooms,rooms.php,OK
+Hostel & Accommodation,Beds,accommodation.php,OK
+Hostel & Accommodation,Room Allocation,accommodation.php,OK
+Hostel & Accommodation,Student Accommodation,accommodation.php,OK
+Hostel & Accommodation,Hostel Applications,accommodation.php,OK
+Hostel & Accommodation,Check-In,accommodation.php,OK
+Hostel & Accommodation,Check-Out,accommodation.php,OK
+Hostel & Accommodation,Hostel Fees,fees.php,OK
+Hostel & Accommodation,Hostel Maintenance,facilities.php,OK
+Hostel & Accommodation,Hostel Complaints,helpdesk.php,OK
+Hostel & Accommodation,Visitor Records,visitors.php,OK
+Hostel & Accommodation,Hostel Reports,reports.php,OK
+Campus & Facility Management,Campus Dashboard,rooms.php,OK
+Campus & Facility Management,Campuses,settings.php,OK
+Campus & Facility Management,Buildings,facilities.php,OK
+Campus & Facility Management,Classrooms,rooms.php,OK
+Campus & Facility Management,Laboratories,rooms.php,OK
+Campus & Facility Management,Offices,rooms.php,OK
+Campus & Facility Management,Facilities,facilities.php,OK
+Campus & Facility Management,Room Bookings,rooms.php,OK
+Campus & Facility Management,Maintenance Requests,facilities.php,OK
+Campus & Facility Management,Maintenance Scheduling,facilities.php,OK
+Campus & Facility Management,Work Orders,facilities.php,OK
+Campus & Facility Management,Utilities,expenses.php,OK
+Campus & Facility Management,Energy Management,facilities.php,OK
+Campus & Facility Management,Cleaning Management,facilities.php,OK
+Campus & Facility Management,Safety Management,facilities.php,OK
+Campus & Facility Management,Facility Reports,reports.php,OK
+Canteen & Point of Sale,Canteen Dashboard,canteen.php,OK
+Canteen & Point of Sale,Food Categories,canteen.php,OK
+Canteen & Point of Sale,Menu Management,canteen.php,OK
+Canteen & Point of Sale,Products,shop.php,OK
+Canteen & Point of Sale,POS Terminal,canteen.php,OK
+Canteen & Point of Sale,Sales,sales.php,OK
+Canteen & Point of Sale,Orders,canteen.php,OK
+Canteen & Point of Sale,Student Meal Accounts,meal_accounts.php,OK
+Canteen & Point of Sale,Meal Plans,meal_accounts.php,OK
+Canteen & Point of Sale,Payments,meal_accounts.php,OK
+Canteen & Point of Sale,Kitchen Inventory,inventory.php,OK
+Canteen & Point of Sale,Suppliers,purchasing.php,OK
+Canteen & Point of Sale,Stock Management,inventory.php,OK
+Canteen & Point of Sale,Daily Sales,sales.php,OK
+Canteen & Point of Sale,Canteen Reports,reports.php,OK
+School Accounting & Commercial Services,Commercial Dashboard,sales.php,OK
+School Accounting & Commercial Services,E-Commerce,store.php,OK
+School Accounting & Commercial Services,Online Store,webstore.php,not highlighted in sidebar
+School Accounting & Commercial Services,Product Catalog,store.php,OK
+School Accounting & Commercial Services,Shopping Cart,webstore.php,not highlighted in sidebar
+School Accounting & Commercial Services,Customer Management,shop.php,OK
+School Accounting & Commercial Services,Sales Orders,store.php,OK
+School Accounting & Commercial Services,Invoices,sales.php,OK
+School Accounting & Commercial Services,Payment Processing,store.php,OK
+School Accounting & Commercial Services,Returns & Refunds,store.php,OK
+School Accounting & Commercial Services,Discounts & Promotions,store.php,OK
+School Accounting & Commercial Services,Sales Reports,store.php,OK
+Parent Management,Parent Dashboard,parent.php,no sidebar
+Parent Management,Parent Registration,users.php,OK
+Parent Management,Parent Directory,users.php,OK
+Parent Management,Parent Profiles,users.php,OK
+Parent Management,Parent-Student Linking,students.php,OK
+Parent Management,Parent Portal,portal.php,no sidebar
+Parent Management,Student Progress,reportcard.php,OK
+Parent Management,Attendance Monitoring,attendance.php,OK
+Parent Management,Fee Monitoring,fees.php,OK
+Parent Management,Payment History,receipt.php,OK
+Parent Management,Parent Messages,notifications.php,OK
+Parent Management,Parent Meetings,appointments.php,OK
+Parent Management,Parent Complaints,helpdesk.php,OK
+Parent Management,Parent Notifications,notifications.php,OK
+Communication & Notifications,Communication Dashboard,notifications.php,OK
+Communication & Notifications,Announcements,notices.php,OK
+Communication & Notifications,Notice Board,notices.php,OK
+Communication & Notifications,Internal Messaging,notifications.php,OK
+Communication & Notifications,Email Management,outbox.php,OK
+Communication & Notifications,SMS Management,outbox.php,OK
+Communication & Notifications,WhatsApp Integration,whatsapp.php,OK
+Communication & Notifications,Push Notifications,notifications.php,OK
+Communication & Notifications,Bulk Messaging,campaigns.php,OK
+Communication & Notifications,Email Marketing,campaigns.php,OK
+Communication & Notifications,Communication Templates,notices.php,OK
+Communication & Notifications,Notification Rules,settings.php,OK
+Communication & Notifications,Delivery Reports,outbox.php,OK
+Events & Activities,Events Dashboard,events.php,OK
+Events & Activities,Event Calendar,events.php,OK
+Events & Activities,Event Registration,events.php,OK
+Events & Activities,Academic Events,events.php,OK
+Events & Activities,Student Activities,events.php,OK
+Events & Activities,Sports Activities,events.php,OK
+Events & Activities,Competitions,events.php,OK
+Events & Activities,Meetings,appointments.php,OK
+Events & Activities,Workshops,events.php,OK
+Events & Activities,Seminars,events.php,OK
+Events & Activities,Convocation,convocation.php,OK
+Events & Activities,Event Attendance,events.php,OK
+Events & Activities,Event Reports,reports.php,OK
+Documents & Records Management,Document Dashboard,documents.php,OK
+Documents & Records Management,Document Repository,documents.php,OK
+Documents & Records Management,Document Categories,documents.php,OK
+Documents & Records Management,Document Uploads,documents.php,OK
+Documents & Records Management,Document Verification,esign.php,OK
+Documents & Records Management,Document Approvals,approvals.php,OK
+Documents & Records Management,Digital Signatures,esign.php,OK
+Documents & Records Management,Document Templates,documents.php,OK
+Documents & Records Management,Certificates,esign.php,OK
+Documents & Records Management,Student Records,student.php,OK
+Documents & Records Management,Employee Records,faculty.php,OK
+Documents & Records Management,Thesis Documents,thesis.php,OK
+Documents & Records Management,Document Archives,documents.php,OK
+Documents & Records Management,Document Retention,documents.php,OK
+Documents & Records Management,Document Reports,reports.php,OK
+Research & Thesis Management,Research Dashboard,thesis.php,OK
+Research & Thesis Management,Research Projects,thesis.php,OK
+Research & Thesis Management,Thesis Registration,thesis.php,OK
+Research & Thesis Management,Research Proposals,thesis.php,OK
+Research & Thesis Management,Supervisors,faculty.php,OK
+Research & Thesis Management,Research Topics,thesis.php,OK
+Research & Thesis Management,Thesis Submission,thesis.php,OK
+Research & Thesis Management,Thesis Review,thesis.php,OK
+Research & Thesis Management,Plagiarism Review,thesis.php,OK
+Research & Thesis Management,Defense Scheduling,appointments.php,OK
+Research & Thesis Management,Examination Committees,faculty.php,OK
+Research & Thesis Management,Research Publications,blog.php,no sidebar
+Research & Thesis Management,Research Approvals,approvals.php,OK
+Research & Thesis Management,Research Reports,reports.php,OK
+Student Services & Support,Student Services Dashboard,helpdesk.php,OK
+Student Services & Support,Helpdesk,helpdesk.php,OK
+Student Services & Support,Support Tickets,ticket_board.php,OK
+Student Services & Support,Student Counseling,appointments.php,OK
+Student Services & Support,Appointments,appointments.php,OK
+Student Services & Support,Grievances,ticket_board.php,OK
+Student Services & Support,Complaints,ticket_board.php,OK
+Student Services & Support,Disciplinary Cases,discipline.php,OK
+Student Services & Support,Student Welfare,scholarships.php,OK
+Student Services & Support,Career Guidance,placement.php,OK
+Student Services & Support,Placement Services,placement.php,OK
+Student Services & Support,Internship Management,placement.php,OK
+Student Services & Support,Surveys,polls.php,OK
+Student Services & Support,Polls,polls.php,OK
+Student Services & Support,Community Forums,forum.php,OK
+Alumni Management,Alumni Dashboard,campaigns.php,OK
+Alumni Management,Alumni Registration,campaigns.php,OK
+Alumni Management,Alumni Directory,campaigns.php,OK
+Alumni Management,Alumni Profiles,campaigns.php,OK
+Alumni Management,Alumni Events,events.php,OK
+Alumni Management,Alumni Communication,campaigns.php,OK
+Alumni Management,Alumni Contributions,sales.php,OK
+Alumni Management,Alumni Donations,sales.php,OK
+Alumni Management,Alumni Networking,social.php,OK
+Alumni Management,Alumni Reports,reports.php,OK
+Recruitment & Placement,Recruitment Dashboard,placement.php,OK
+Recruitment & Placement,Job Opportunities,placement.php,OK
+Recruitment & Placement,Employer Management,placement.php,OK
+Recruitment & Placement,Student Applications,placement.php,OK
+Recruitment & Placement,Graduate Profiles,placement.php,OK
+Recruitment & Placement,Internship Opportunities,placement.php,OK
+Recruitment & Placement,Placement Applications,placement.php,OK
+Recruitment & Placement,Interview Scheduling,appointments.php,OK
+Recruitment & Placement,Employer Feedback,placement.php,OK
+Recruitment & Placement,Placement Tracking,placement.php,OK
+Recruitment & Placement,Employment Reports,reports.php,OK
+Digital Portals,Student Portal,portal.php,no sidebar
+Digital Portals,Parent Portal,parent.php,no sidebar
+Digital Portals,Teacher Portal,teach.php,OK
+Digital Portals,Employee Portal,teach.php,OK
+Digital Portals,Applicant Portal,apply.php,no sidebar
+Digital Portals,Alumni Portal,social.php,OK
+Digital Portals,Supplier Portal,purchasing.php,OK
+Digital Portals,Partner Portal,purchasing.php,OK
+Digital Portals,Management Portal,kpi.php,OK
+Digital Portals,Self-Service Portal,portal.php,no sidebar
+Digital Portals,Portal Access Management,portal_admin.php,OK
+Mobile Application & Digital Services,Mobile Dashboard,settings.php,OK
+Mobile Application & Digital Services,Mobile Users,users.php,OK
+Mobile Application & Digital Services,Mobile App Settings,settings.php,OK
+Mobile Application & Digital Services,Device Management,devices.php,OK
+Mobile Application & Digital Services,Push Notification Settings,settings.php,OK
+Mobile Application & Digital Services,Mobile Attendance,attendance.php,OK
+Mobile Application & Digital Services,Mobile Payments,parent.php,no sidebar
+Mobile Application & Digital Services,Mobile Learning,teach.php,OK
+Mobile Application & Digital Services,Mobile Documents,documents.php,OK
+Mobile Application & Digital Services,Mobile Service Requests,helpdesk.php,OK
+Mobile Application & Digital Services,Offline Synchronization,devices.php,OK
+Mobile Application & Digital Services,Mobile Analytics,analytics.php,OK
+Integrations & API Management,Integration Dashboard,integrations.php,OK
+Integrations & API Management,API Management,integrations.php,OK
+Integrations & API Management,API Credentials,security.php,OK
+Integrations & API Management,API Documentation,integrations.php,OK
+Integrations & API Management,Webhooks,integrations.php,OK
+Integrations & API Management,Moodle Integration,moodle.php,OK
+Integrations & API Management,BigBlueButton,integrations.php,OK
+Integrations & API Management,Zoom,integrations.php,OK
+Integrations & API Management,Google Meet,integrations.php,OK
+Integrations & API Management,Microsoft Teams,integrations.php,OK
+Integrations & API Management,WhatsApp Business,whatsapp.php,OK
+Integrations & API Management,Email Integration,campaigns.php,OK
+Integrations & API Management,SMS Gateway,notifications.php,OK
+Integrations & API Management,Payment Gateway,sales.php,OK
+Integrations & API Management,Bank Integration,accounts.php,OK
+Integrations & API Management,Social Media Integration,social.php,OK
+Integrations & API Management,Third-Party Applications,integrations.php,OK
+Integrations & API Management,Integration Logs,integrations.php,OK
+Integrations & API Management,Integration Monitoring,integrations.php,OK
+Workflow & Approval Management,Workflow Dashboard,approvals.php,OK
+Workflow & Approval Management,Workflow Designer,approvals.php,OK
+Workflow & Approval Management,Workflow Templates,approvals.php,OK
+Workflow & Approval Management,Approval Rules,approvals.php,OK
+Workflow & Approval Management,Approval Requests,approvals.php,OK
+Workflow & Approval Management,Pending Approvals,approvals.php,OK
+Workflow & Approval Management,Delegated Approvals,approvals.php,OK
+Workflow & Approval Management,Workflow Tasks,approvals.php,OK
+Workflow & Approval Management,Escalations,approvals.php,OK
+Workflow & Approval Management,Service Level Agreements,settings.php,OK
+Workflow & Approval Management,Workflow History,approvals.php,OK
+Workflow & Approval Management,Workflow Reports,reports.php,OK
+Artificial Intelligence,AI Dashboard,ai_intel.php,OK
+Artificial Intelligence,AI Assistant,assistant.php,OK
+Artificial Intelligence,AI Chatbot,assistant.php,OK
+Artificial Intelligence,Academic AI,ai_intel.php,OK
+Artificial Intelligence,Student Performance Prediction,ai_intel.php,OK
+Artificial Intelligence,Examination Question Generation,questionbank.php,OK
+Artificial Intelligence,Assignment Assistance,assistant.php,OK
+Artificial Intelligence,Financial Intelligence,ai_intel.php,OK
+Artificial Intelligence,HR Intelligence,ai_intel.php,OK
+Artificial Intelligence,Timetable Optimization,timetable.php,OK
+Artificial Intelligence,Predictive Analytics,ai_intel.php,OK
+Artificial Intelligence,Document Intelligence,ai_intel.php,OK
+Artificial Intelligence,OCR Processing,ai_intel.php,OK
+Artificial Intelligence,AI Recommendations,ai_intel.php,OK
+Artificial Intelligence,AI Model Management,assistant.php,OK
+Artificial Intelligence,AI Usage & Cost Monitoring,assistant.php,OK
+Reports & Analytics,Reports Dashboard,reports.php,OK
+Reports & Analytics,Academic Reports,reports.php,OK
+Reports & Analytics,Student Reports,reports.php,OK
+Reports & Analytics,Admission Reports,reports.php,OK
+Reports & Analytics,Attendance Reports,reports.php,OK
+Reports & Analytics,Examination Reports,reports.php,OK
+Reports & Analytics,Finance Reports,reports.php,OK
+Reports & Analytics,Accounting Reports,reports.php,OK
+Reports & Analytics,Payroll Reports,reports.php,OK
+Reports & Analytics,HR Reports,reports.php,OK
+Reports & Analytics,Procurement Reports,procurement.php,OK
+Reports & Analytics,Inventory Reports,reports.php,OK
+Reports & Analytics,Asset Reports,reports.php,OK
+Reports & Analytics,Library Reports,reports.php,OK
+Reports & Analytics,Transport Reports,reports.php,OK
+Reports & Analytics,Hostel Reports,reports.php,OK
+Reports & Analytics,Canteen Reports,reports.php,OK
+Reports & Analytics,Parent Reports,reports.php,OK
+Reports & Analytics,Alumni Reports,reports.php,OK
+Reports & Analytics,Custom Report Builder,export_center.php,OK
+Reports & Analytics,Scheduled Reports,reports.php,OK
+Reports & Analytics,Export Center,export_center.php,OK
+Business Intelligence & Executive Management,Executive Command Center,kpi.php,OK
+Business Intelligence & Executive Management,Institutional KPIs,kpi.php,OK
+Business Intelligence & Executive Management,Academic Analytics,analytics.php,OK
+Business Intelligence & Executive Management,Financial Analytics,accounts.php,OK
+Business Intelligence & Executive Management,HR Analytics,faculty.php,OK
+Business Intelligence & Executive Management,Student Analytics,insights.php,OK
+Business Intelligence & Executive Management,Campus Comparison,rooms.php,OK
+Business Intelligence & Executive Management,Performance Scorecards,kpi.php,OK
+Business Intelligence & Executive Management,Predictive Analytics,ai_intel.php,OK
+Business Intelligence & Executive Management,Enrollment Forecasting,insights.php,OK
+Business Intelligence & Executive Management,Financial Forecasting,accounts.php,OK
+Business Intelligence & Executive Management,Resource Forecasting,inventory.php,OK
+Business Intelligence & Executive Management,Strategic Planning,kpi.php,OK
+Business Intelligence & Executive Management,What-If Simulation,kpi.php,OK
+Business Intelligence & Executive Management,Management Alerts,notifications.php,OK
+Data Governance & Management,Data Governance Dashboard,security.php,OK
+Data Governance & Management,Master Data Management,import.php,OK
+Data Governance & Management,Student Master Records,students.php,OK
+Data Governance & Management,Employee Master Records,faculty.php,OK
+Data Governance & Management,Parent Master Records,users.php,OK
+Data Governance & Management,Supplier Master Records,purchasing.php,OK
+Data Governance & Management,Data Quality Management,import.php,OK
+Data Governance & Management,Duplicate Detection,import.php,OK
+Data Governance & Management,Data Validation,import.php,OK
+Data Governance & Management,Data Dictionary,import.php,OK
+Data Governance & Management,Data Catalog,import.php,OK
+Data Governance & Management,Data Lineage,security.php,OK
+Data Governance & Management,Data Import,import.php,OK
+Data Governance & Management,Data Export,export_center.php,OK
+Data Governance & Management,Data Migration,import.php,OK
+Data Governance & Management,Data Retention,settings.php,OK
+Data Governance & Management,Data Archiving,settings.php,OK
+Cybersecurity & Access Control,Security Dashboard,security.php,OK
+Cybersecurity & Access Control,User Management,users.php,OK
+Cybersecurity & Access Control,Roles Management,roles.php,OK
+Cybersecurity & Access Control,Permissions Management,roles.php,OK
+Cybersecurity & Access Control,Menu Permissions,roles.php,OK
+Cybersecurity & Access Control,Submenu Permissions,roles.php,OK
+Cybersecurity & Access Control,Module Permissions,roles.php,OK
+Cybersecurity & Access Control,Record-Level Permissions,roles.php,OK
+Cybersecurity & Access Control,Campus-Level Permissions,roles.php,OK
+Cybersecurity & Access Control,Multi-Factor Authentication,security.php,OK
+Cybersecurity & Access Control,Single Sign-On,security.php,OK
+Cybersecurity & Access Control,Password Policies,security.php,OK
+Cybersecurity & Access Control,Login History,security.php,OK
+Cybersecurity & Access Control,Active Sessions,security.php,OK
+Cybersecurity & Access Control,Device Management,devices.php,OK
+Cybersecurity & Access Control,IP Restrictions,security.php,OK
+Cybersecurity & Access Control,Security Alerts,security.php,OK
+Cybersecurity & Access Control,Audit Logs,security.php,OK
+Cybersecurity & Access Control,Data Encryption,security.php,OK
+Cybersecurity & Access Control,API Security,security.php,OK
+Cybersecurity & Access Control,Security Incidents,security.php,OK
+Backup & Disaster Recovery,Backup Dashboard,settings.php,OK
+Backup & Disaster Recovery,Database Backups,settings.php,OK
+Backup & Disaster Recovery,File Backups,settings.php,OK
+Backup & Disaster Recovery,Automated Backups,settings.php,OK
+Backup & Disaster Recovery,Backup Schedules,settings.php,OK
+Backup & Disaster Recovery,Backup Encryption,settings.php,OK
+Backup & Disaster Recovery,Backup Verification,settings.php,OK
+Backup & Disaster Recovery,Restore Management,settings.php,OK
+Backup & Disaster Recovery,Disaster Recovery,settings.php,OK
+Backup & Disaster Recovery,Recovery Testing,settings.php,OK
+Backup & Disaster Recovery,High Availability,settings.php,OK
+Backup & Disaster Recovery,Replication Monitoring,settings.php,OK
+Backup & Disaster Recovery,System Health,settings.php,OK
+Backup & Disaster Recovery,Infrastructure Monitoring,settings.php,OK
+Backup & Disaster Recovery,Recovery Reports,reports.php,OK
+System Administration,System Dashboard,settings.php,OK
+System Administration,General Settings,settings.php,OK
+System Administration,Institution Profile,settings.php,OK
+System Administration,Campus Settings,settings.php,OK
+System Administration,Academic Settings,settings.php,OK
+System Administration,Financial Settings,settings.php,OK
+System Administration,HR Settings,settings.php,OK
+System Administration,Attendance Settings,settings.php,OK
+System Administration,Examination Settings,settings.php,OK
+System Administration,Notification Settings,settings.php,OK
+System Administration,Email Settings,settings.php,OK
+System Administration,SMS Settings,settings.php,OK
+System Administration,Payment Settings,settings.php,OK
+System Administration,Language Settings,settings.php,OK
+System Administration,Localization,settings.php,OK
+System Administration,Theme Settings,settings.php,OK
+System Administration,Menu Management,menu_map.php,OK
+System Administration,Submenu Management,menu_map.php,OK
+System Administration,Dashboard Configuration,settings.php,OK
+System Administration,Custom Fields,settings.php,OK
+System Administration,Numbering Settings,settings.php,OK
+System Administration,System Parameters,settings.php,OK
+User & Account Management,User Dashboard,users.php,OK
+User & Account Management,All Users,users.php,OK
+User & Account Management,Add User,users.php,OK
+User & Account Management,User Profiles,users.php,OK
+User & Account Management,User Groups,roles.php,OK
+User & Account Management,Role Assignment,roles.php,OK
+User & Account Management,Account Activation,users.php,OK
+User & Account Management,Account Suspension,users.php,OK
+User & Account Management,Password Management,security.php,OK
+User & Account Management,Password Expiration,security.php,OK
+User & Account Management,Account Recovery,security.php,OK
+User & Account Management,User Login History,security.php,OK
+User & Account Management,User Activity,security.php,OK
+User & Account Management,User Access Requests,users.php,OK
+Website & Content Management,Website Dashboard,blog.php,no sidebar
+Website & Content Management,Homepage Management,blog.php,no sidebar
+Website & Content Management,About Us,blog.php,no sidebar
+Website & Content Management,Academic Programs,courses.php,OK
+Website & Content Management,Departments,faculty.php,OK
+Website & Content Management,News,blog.php,no sidebar
+Website & Content Management,Blog,blog.php,no sidebar
+Website & Content Management,Events,events.php,OK
+Website & Content Management,Photo Gallery,social.php,OK
+Website & Content Management,Video Gallery,social.php,OK
+Website & Content Management,Publications,blog.php,no sidebar
+Website & Content Management,Downloads,documents.php,OK
+Website & Content Management,Website Pages,blog.php,no sidebar
+Website & Content Management,Website Menus,menu_map.php,OK
+Website & Content Management,SEO Settings,settings.php,OK
+Website & Content Management,Website Settings,settings.php,OK
+Help & Support,Help Center,helpdesk.php,OK
+Help & Support,User Documentation,helpdesk.php,OK
+Help & Support,Video Tutorials,helpdesk.php,OK
+Help & Support,Frequently Asked Questions,helpdesk.php,OK
+Help & Support,Support Tickets,ticket_board.php,OK
+Help & Support,Technical Support,helpdesk.php,OK
+Help & Support,System Announcements,notices.php,OK
+Help & Support,Contact Support,helpdesk.php,OK
+Help & Support,Feedback,polls.php,OK
+Audit & Compliance,Audit Dashboard,security.php,OK
+Audit & Compliance,System Audit Logs,security.php,OK
+Audit & Compliance,User Activity Logs,security.php,OK
+Audit & Compliance,Financial Audit,accounts.php,OK
+Audit & Compliance,Academic Audit,exams.php,OK
+Audit & Compliance,HR Audit,faculty.php,OK
+Audit & Compliance,Data Access Logs,security.php,OK
+Audit & Compliance,Permission Change History,security.php,OK
+Audit & Compliance,Compliance Monitoring,security.php,OK
+Audit & Compliance,Risk Register,security.php,OK
+Audit & Compliance,Incident Reports,security.php,OK
+Audit & Compliance,Audit Reports,reports.php,OK
+My Account,My Profile,sign.php,no sidebar
+My Account,Account Settings,sign.php,no sidebar
+My Account,Change Password,sign.php,no sidebar
+My Account,My Sessions,security.php,OK
+My Account,Help & Support,helpdesk.php,OK
+My Account,Logout,sign.php,no sidebar
