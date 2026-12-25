@@ -1,0 +1,13 @@
+[Unit]
+Description=School Gate
+After=network.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/school-gate
+Environment=SG_DB_PASS=change-me
+ExecStart=/opt/school-gate/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 wsgi:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
