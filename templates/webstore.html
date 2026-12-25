@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="grid">
+<div class="card wide"><h2>School store</h2>
+<p class="muted">Buy uniforms, books and supplies. Pick what you need, then check out — you pay at the school office when collecting. Prices already include any promotion.</p>
+<table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ (p.price * (100 - p.discount_pct) / 100)|round(2)|money }}{% if p.discount_pct %} <span class="pill ok">-{{ p.discount_pct }}%</span>{% endif %}</td><td>{{ p.stock }}</td>
+  <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="add"><input type="hidden" name="id" value="{{ p.id }}"><button>Add to cart</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">Nothing on sale right now.</td></tr>{% endfor %}</tbody></table></div>
+
+<div class="card"><h2>Your cart</h2>
+{% if items %}
+<table><tbody>
+{% for it in items %}<tr><td>{{ it.p.name }} ({{ it.line|money }})</td>
+  <td><input type="hidden" form="cartrow-{{ loop.index }}" name="id" value="{{ it.p.id }}"><input form="cartrow-{{ loop.index }}" type="number" name="qty" min="0" max="99" value="{{ it.qty }}" style="width:4em">
+  <button class="ghost" form="cartrow-{{ loop.index }}" name="action" value="qty" formmethod="post">Update</button></td></tr>{% endfor %}
+<tr><th>Total</th><th>{{ total|money }}</th></tr>
+</tbody></table>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="checkout">
+  <label>Your name<input name="buyer" required maxlength="120"></label>
+  <label>Phone or email<input name="contact" maxlength="120"></label>
+  <label>Student ID (optional)<input name="student_code" maxlength="40" placeholder="STU-1001"></label>
+  <label>Note<input name="note" maxlength="200"></label>
+  <p><button>Place order — {{ total|money }}</button></p>
+</form>
+{% else %}<p class="muted">Your cart is empty. Add items from the list.</p>{% endif %}
+</div>
+</div>
+{% endblock %}

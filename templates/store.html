@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="stats">
+<div><b>{{ paid_m|money }}</b><span>paid this month</span></div>
+<div><b class="{{ 'bad' if open_n else '' }}">{{ open_n }}</b><span>orders waiting for payment</span></div>
+<div><b>{{ products|length }}</b><span>products</span></div></div>
+
+<div class="card wide"><h2>Web orders</h2>
+<p class="muted">Orders placed on the public store page (<a href="/webstore" target="_blank">/webstore</a>). Marking Paid records the payment; Delivered reduces stock; Refund records a money-back.</p>
+<table><thead><tr><th>#</th><th>Buyer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+{% for o in orders %}<tr><td><b>{{ o.id }}</b></td><td>{{ o.buyer }}{% if o.student_code %} <code>{{ o.student_code }}</code>{% endif %}<br><span class="muted">{{ o.contact }} · {{ o.created_at|d }}</span></td>
+  <td>{% for it in items.get(o.id, []) %}{{ it.qty }} × {{ it.name }} ({{ it.unit_price|money }})<br>{% endfor %}{% if o.note %}<span class="muted">{{ o.note }}</span>{% endif %}</td>
+  <td>{{ o.total|money }}</td>
+  <td><span class="pill {{ 'ok' if o.status in ('Paid','Delivered') else ('out' if o.status in ('Refunded','Cancelled') else '') }}">{{ o.status }}</span>{% if o.paid_method %} <span class="muted">{{ o.paid_method }}</span>{% endif %}</td>
+  <td>
+    {% if is_admin %}
+    {% if o.status == 'New' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="paid"><input type="hidden" name="id" value="{{ o.id }}"><select name="method"><option>cash</option><option>bank</option><option>mobile</option><option>other</option></select><button>Mark paid</button></form>
+      <form method="post" class="inline" onsubmit="return confirm('Cancel this order?')">{{ csrf_field() }}<input type="hidden" name="action" value="cancel"><input type="hidden" name="id" value="{{ o.id }}"><button class="ghost">Cancel</button></form>{% endif %}
+    {% if o.status == 'Paid' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="delivered"><input type="hidden" name="id" value="{{ o.id }}"><button>Deliver (deduct stock)</button></form>{% endif %}
+    {% if o.status in ('Paid','Delivered') %}<form method="post" class="inline" onsubmit="return confirm('Mark this order refunded?')">{{ csrf_field() }}<input type="hidden" name="action" value="refund"><input type="hidden" name="id" value="{{ o.id }}"><button class="ghost">Refund</button></form>{% endif %}
+    {% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="6" class="muted">No web orders yet.</td></tr>{% endfor %}</tbody></table></div>
+
+<div class="card wide"><h2>Products &amp; promotions</h2>
+<table><thead><tr><th>Product</th><th>Price</th><th>Discount %</th><th>Web price</th><th>Stock</th><th>On store</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.price|money }}</td>
+  {% if is_admin %}<td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="discount"><input type="hidden" name="id" value="{{ p.id }}"><input type="number" name="discount_pct" min="0" max="100" step="1" value="{{ p.discount_pct }}" style="width:4.5em"><button class="ghost">Save</button></form></td>
+  <td>{{ (p.price * (100 - p.discount_pct) / 100)|round(2)|money }}</td>
+  <td>{{ p.stock }}</td>
+  <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ p.id }}"><button class="ghost">{{ 'Hide' if p.active else 'Show' }}</button></form></td>
+  {% else %}<td>{{ p.discount_pct }}%</td><td>{{ (p.price * (100 - p.discount_pct) / 100)|round(2)|money }}</td><td>{{ p.stock }}</td><td>{{ 'Yes' if p.active else 'No' }}</td>{% endif %}
+  </tr>
+{% else %}<tr><td colspan="7" class="muted">Add products on the Shop page; they appear here and in the web store.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

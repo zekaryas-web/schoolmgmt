@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="stats">
+<div><b>{{ open_n }}</b><span>open tickets</span></div>
+<div><b class="{{ 'bad' if overdue_n else '' }}">{{ overdue_n }}</b><span>past SLA — escalate</span></div>
+<div><b>{{ sla.High }}h / {{ sla.Normal }}h / {{ sla.Low }}h</b><span>reply limits: high / normal / low</span></div></div>
+
+<div class="card wide"><h2>Helpdesk queue</h2>
+<p class="muted">Log new tickets on the Helpdesk page; reply there too (the first reply time feeds this board). Set the priority when the queue grows.</p>
+<table><thead><tr><th>#</th><th>Type</th><th>Subject / from</th><th>Priority</th><th>Status</th><th>Age / due</th><th></th></tr></thead><tbody>
+{% for t in rows %}<tr><td>{{ t.id }}</td><td>{{ t.kind }}</td><td>{{ t.subject }}<br><span class="muted">{{ t.from_name }} {{ t.contact }}</span></td>
+  <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="priority"><input type="hidden" name="id" value="{{ t.id }}"><select name="priority"><option {% if t.priority=='High' %}selected{% endif %}>High</option><option {% if t.priority=='Normal' %}selected{% endif %}>Normal</option><option {% if t.priority=='Low' %}selected{% endif %}>Low</option></select><button class="ghost">Set</button></form></td>
+  <td><span class="pill {{ 'ok' if t.status=='Closed' else ('out' if t.status=='Open' else '') }}">{{ t.status }}</span>{% if t.answered %} <span class="muted">answered</span>{% endif %}</td>
+  <td>{{ t.age_h }}h{% if t.due_at %}<br><span class="muted">due {{ t.due_at[5:16] }}</span>{% endif %} {% if t.overdue %}<span class="pill out">overdue</span>{% endif %}</td>
+  <td>
+    {% if t.status == 'Open' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="progress"><input type="hidden" name="id" value="{{ t.id }}"><button class="ghost">Start</button></form>{% endif %}
+    {% if t.status != 'Closed' %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="resolve"><input type="hidden" name="id" value="{{ t.id }}"><button>Resolve</button></form>
+    {% else %}<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="reopen"><input type="hidden" name="id" value="{{ t.id }}"><button class="ghost">Reopen</button></form>{% endif %}
+  </td></tr>
+{% else %}<tr><td colspan="7" class="muted">No tickets.</td></tr>{% endfor %}</tbody></table>
+<p><a class="ghost" href="/ticket_board?csv=1">Download CSV</a></p></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}{% block content %}
+{% if not c %}<div class="card">No classes yet. Ask an admin to add them under Users.</div>{% else %}
+<div class="card wide">{% for m in mine %}<a href="/teach?c={{ loop.index0 }}">{% if loop.index0 == i %}<b>{{ m.grade }} {{ m.subject }}</b>{% else %}{{ m.grade }} {{ m.subject }}{% endif %}</a> &nbsp; {% endfor %}
+<p>Exams: {% for x in exams %}<a href="/teach?c={{ i }}&exam={{ x.id }}">{{ x.name }}</a> &nbsp; {% endfor %}</p></div>
+<div class="card wide"><h2>Students{% if exam %}: {{ exam.name }} (out of {{ exam.max_score }}){% endif %}</h2><form method="post">{{ csrf_field() }}<input type="hidden" name="c" value="{{ i }}">{% if exam %}<input type="hidden" name="exam" value="{{ exam.id }}">{% endif %}<table><tr><th>ID</th><th>Name</th><th>Today</th>{% if exam %}<th>Mark</th>{% endif %}</tr>
+{% for s in studs %}<tr><td>{{ s.code }}</td><td>{{ s.full_name }}</td><td>{{ 'Scanned' if s.here else 'No scan' }}</td>{% if exam %}<td><input type="number" step="0.01" min="0" max="{{ exam.max_score }}" name="m[{{ s.id }}]" value="{{ s.score if s.score is not none else '' }}"></td>{% endif %}</tr>{% endfor %}</table>{% if exam %}<button name="action" value="marks">Save marks</button>{% endif %}</form></div>
+<div class="card wide"><h2>New assignment</h2><form method="post">{{ csrf_field() }}<input type="hidden" name="c" value="{{ i }}"><input name="title" placeholder="Title" required> <input type="date" name="due"> <input name="details" placeholder="Instructions"> <button name="action" value="assign">Post</button></form>
+<h2>Timetable and live classes</h2>{% for t in tts %}<p>{{ t.d }} {{ t.start_time }} {{ t.room }}</p>{% endfor %}
+{% for o in live %}<p><a href="{{ o.url }}" target="_blank" rel="noopener">{{ o.title }}</a></p>{% endfor %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><form method="post">{{ csrf_field() }}<input name="code" placeholder="Student ID" required> <select name="room">{% for r in rooms %}<option value="{{ r.id }}">{{ r.room }} ({{ r.used }}/{{ r.capacity }})</option>{% endfor %}</select> <button>Assign</button></form>
+<form method="post">{{ csrf_field() }}<table>{% for a in allocs %}<tr><td>{{ a.room }}</td><td>{{ a.code }} {{ a.full_name }}</td><td><button name="remove" value="{{ a.id }}">Remove</button></td></tr>{% endfor %}</table></form></div>
+{% endblock %}

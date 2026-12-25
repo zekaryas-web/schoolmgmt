@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+{{ top | safe }}
+<p class="muted">The back office of the student e-commerce. Students buy on the portal (<code>/portal</code>, sign-in with student ID + PIN); each order reserves stock immediately. Mark orders Paid when the money arrives and Delivered when handed over.</p>
+
+<div class="grid2">
+<div class="card"><h2>Products</h2>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="save_product">
+<div class="grid"><label>Product name<input name="name" required maxlength="120"></label>
+<label>Price<input type="number" step="0.01" min="0" name="price" required></label>
+<label>Stock<input type="number" min="0" name="stock" value="0" required></label></div>
+<p><button>Add product</button></p></form>
+{% if products %}<table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Restock</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ money(p.price) }}</td>
+<td{% if p.stock == 0 %} class="bad"{% endif %}>{{ p.stock }}</td>
+<td><form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="restock"><input type="hidden" name="id" value="{{ p.id }}">
+<input type="number" name="delta" value="10" style="width:5em" min="-10000" max="10000"><button class="ghost">Add</button></form></td>
+<td>{% if is_admin %}<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="delete_product"><input type="hidden" name="id" value="{{ p.id }}"><button class="ghost danger">Remove</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No products yet.</p>{% endif %}</div>
+
+<div class="card"><h2>Orders</h2>
+{% if orders %}<table><thead><tr><th>#</th><th>Student</th><th>Product</th><th>Qty</th><th>Amount</th><th>Placed</th><th>Status</th><th></th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.full_name or o.code or '?' }}</td><td>{{ o.product or '?' }}</td><td>{{ o.qty }}</td><td>{{ money(o.amount) }}</td><td>{{ o.created_at }}</td><td>{{ o.status }}</td>
+<td><form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="order_status"><input type="hidden" name="id" value="{{ o.id }}">
+<select name="status">{% for s in ['New', 'Paid', 'Delivered', 'Cancelled'] %}<option{{ ' selected' if o.status == s }}>{{ s }}</option>{% endfor %}</select>
+<button class="ghost">Set</button></form></td></tr>{% endfor %}
+</tbody></table>{% else %}<p class="muted">No orders yet.</p>{% endif %}</div>
+</div>
+{% endblock %}

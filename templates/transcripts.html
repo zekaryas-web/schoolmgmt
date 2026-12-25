@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="get" class="card row noprint"><label>Student ID or name<input name="q" value="{{ q }}" required></label><button>Find</button></form>
+{% if cands|length > 1 %}<div class="card noprint"><h2>Choose a student</h2>{% for c in cands %}<p><a href="?id={{ c.id }}">{{ c.full_name }}</a> <code>{{ c.code }}</code> {{ c.grade }}</p>{% endfor %}</div>{% endif %}
+{% if q and not cands %}<p class="muted">No student found.</p>{% endif %}
+{% if stu %}
+<p class="noprint"><button onclick="window.print()">Print</button></p>
+<div class="card report"><h2>{{ school }}</h2><p class="muted">Academic transcript</p><p><strong>{{ stu.full_name }}</strong> ({{ stu.code }}) · {{ stu.grade }} · {{ today|d('d M Y') }}</p>
+{% for x in blocks %}
+  <h3>{{ x.name }}{% if x.date %} · {{ x.date }}{% endif %}</h3>
+  <table><thead><tr><th>Subject</th><th>Mark</th><th>Out of</th><th>%</th><th>Grade</th></tr></thead><tbody>
+  {% for r in x.lines %}<tr><td>{{ r.subject }}</td><td>{{ r.score }}</td><td>{{ r.max }}</td><td>{{ r.pct }}</td><td>{{ r.letter }}</td></tr>{% endfor %}
+  <tr><th>Average</th><th colspan="2"></th><th>{{ x.pct }}</th><th>{{ x.letter }}</th></tr></tbody></table>
+{% else %}<p class="muted">No exam marks recorded for this student yet.</p>{% endfor %}
+{% if overall %}<p><strong>Overall average: {{ overall[0] }}% ({{ overall[1] }})</strong></p>{% endif %}
+  <p class="muted">Grading: A 90+, B 80+, C 70+, D 60+, E 50+, F below 50.</p>
+  <p style="margin-top:36px">Registrar signature: ____________________ &nbsp; Stamp:</p></div>
+{% endif %}
+{% endblock %}

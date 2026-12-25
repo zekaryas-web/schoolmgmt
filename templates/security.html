@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card"><h2>Two-factor sign-in (2FA)</h2>
+{% if twofa_on %}
+  <p class="flash">Your account is protected. At every sign-in you are asked for a 6-digit code from your authenticator app.</p>
+  <form method="post" onsubmit="return confirm('Turn off two-factor sign-in for your account?')">{{ csrf_field() }}<input type="hidden" name="action" value="2fa_disable"><button class="danger">Turn off 2FA</button></form>
+{% elif setup_secret %}
+  <p class="muted">1. Open Google Authenticator / Authy / Microsoft Authenticator and add an account with this secret:</p>
+  <p><code style="font-size:1.2rem;letter-spacing:2px">{{ setup_secret }}</code>
+     <br><a href="{{ otpauth }}">Add to authenticator app (opens the otpauth:// link)</a></p>
+  <p class="muted">2. Enter the current 6-digit code to confirm and switch 2FA on:</p>
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="2fa_confirm">
+  <label>6-digit code<input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code"></label><button>Confirm and enable 2FA</button></form>
+{% else %}
+  <p class="muted">Adds a second step at sign-in: a code from an authenticator app (Google Authenticator, Authy, …). Works even if your password leaks.</p>
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="2fa_start"><button>Set up 2FA</button></form>
+{% endif %}
+</div>
+<div class="card"><h2>Backup</h2>
+  <p class="muted">Downloads the database. Also copy the uploads and storage folders. Keep backups private.</p>
+  <form method="post">{{ csrf_field() }}<button>Download backup</button></form></div>
+<div class="card wide"><h2>Recent sign-ins</h2>
+<table><thead><tr><th>Time</th><th>Username</th><th>Address</th><th>Result</th><th>Device</th></tr></thead><tbody>
+{% for r in logins %}<tr><td>{{ r.at|d('d M, h:i A') }}</td><td>{{ r.username }}</td><td>{{ r.ip }}</td>
+<td><span class="pill {{ 'in' if r.ok else 'out' }}">{{ 'OK' if r.ok else 'failed' }}</span></td><td class="muted">{{ r.ua|cut(60) }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No sign-ins recorded yet.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="card wide"><h2>Activity log</h2><table><thead><tr><th>Time</th><th>User</th><th>Address</th><th>Action</th></tr></thead><tbody>
+{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

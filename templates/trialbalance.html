@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Trial balance</h2>
+<p class="muted">Posted journal lines only. {{ 'Debits and credits balance.' if balanced else '<b>Out of balance — check for manual database edits.</b>' }}</p>
+<table><thead><tr><th>Code</th><th>Account</th><th>Type</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+{% for a in accts %}<tr><td><code>{{ a.code }}</code></td><td>{{ a.name }}</td><td>{{ a.acct_type }}</td><td>{{ a.dr|money if a.dr else '' }}</td><td>{{ a.cr|money if a.cr else '' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nothing posted yet. Post journal entries to see the trial balance.</td></tr>{% endfor %}
+<tr><th colspan="3">Totals</th><th>{{ td|money }}</th><th>{{ tc|money }}</th></tr></tbody></table>
+<p><a class="ghost" href="/trialbalance?csv=1">Download CSV</a></p></div>
+
+<div class="grid">
+<div class="card"><h2>Income statement (profit &amp; loss)</h2>
+  <table><tbody>
+  <tr><td>Total income</td><td>{{ income|money }}</td></tr>
+  <tr><td>Total expenses</td><td>{{ expense|money }}</td></tr>
+  <tr><th>Net profit</th><th>{{ profit|money }}{% if profit < 0 %} <span class="pill out">loss</span>{% endif %}</th></tr>
+  </tbody></table></div>
+<div class="card"><h2>Balance sheet summary</h2>
+  <table><tbody>
+  <tr><td>Assets</td><td>{{ assets|money }}</td></tr>
+  <tr><td>Liabilities</td><td>{{ liab|money }}</td></tr>
+  <tr><td>Equity (capital)</td><td>{{ equity|money }}</td></tr>
+  <tr><td>Retained profit</td><td>{{ profit|money }}</td></tr>
+  <tr><th>Liabilities + equity + profit</th><th>{{ (liab + equity + profit)|money }}</th></tr>
+  </tbody></table>
+  <p class="muted">Assets should equal that total. Differences mean unposted entries or accounts of the wrong type.</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign – {{ school }}</title><link rel="stylesheet" href="/assets/style.css?v=26.1"></head><body>
+<header class="top"><strong>{{ school }}</strong></header><main class="narrow">
+{% if not r %}<h1>Link not found</h1><p>This signing link is not valid.</p>
+{% elif done or r.status == 'Signed' %}<h1>{{ r.title }}</h1><div class="card"><h2>Signed</h2><p>Thank you. Your signature was saved.</p></div>
+{% elif r.status != 'Pending' %}<h1>{{ r.title }}</h1><p>This request is no longer open.</p>
+{% else %}<h1>{{ r.title }}</h1>{% if err %}<p class="flash err">{{ err }}</p>{% endif %}
+<div class="card"><p>{{ r.body|nl2br }}</p></div>
+<form method="post" class="card" id="f">{{ csrf_field() }}<label>Your full name ({{ r.signer_name }})<input name="typed_name" required maxlength="120" value="{{ request.form.get('typed_name', '') }}"></label>
+  <p>Draw your signature:</p><canvas id="c" width="500" height="160" style="border:1px solid #94a3b8;background:#fff;max-width:100%;touch-action:none"></canvas><input type="hidden" name="signature" id="s">
+  <p><button type="button" class="ghost" id="clr">Clear</button></p><label class="inline"><input type="checkbox" name="agree" value="1"> I have read the text above and agree to sign it electronically.</label><p><button>Sign</button></p></form>
+<script>(function(){var c=document.getElementById("c"),x=c.getContext("2d"),d=false,any=false;x.lineWidth=2.2;x.lineCap="round";x.strokeStyle="#111";
+function p(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.addEventListener("pointerdown",function(e){d=true;any=true;var a=p(e);x.beginPath();x.moveTo(a[0],a[1]);c.setPointerCapture(e.pointerId)});
+c.addEventListener("pointermove",function(e){if(!d)return;var a=p(e);x.lineTo(a[0],a[1]);x.stroke()});
+c.addEventListener("pointerup",function(){d=false});
+document.getElementById("clr").onclick=function(){x.clearRect(0,0,c.width,c.height);any=false};
+document.getElementById("f").addEventListener("submit",function(){document.getElementById("s").value=any?c.toDataURL("image/png"):""})})();</script>
+{% endif %}</main></body></html>

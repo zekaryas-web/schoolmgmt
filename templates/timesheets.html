@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card"><h2>Your time</h2>
+  <p>{% if opened %}You clocked in at <b>{{ opened|d('h:i A, d M') }}</b>.{% else %}You are not clocked in.{% endif %}</p>
+  <form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="{{ 'out' if opened else 'in' }}"><button>{{ 'Clock out' if opened else 'Clock in' }}</button></form></div>
+<form method="get" class="card row"><label>Month<input type="month" name="month" value="{{ month }}"></label>
+  {% if is_admin %}<label>Staff<select name="user"><option value="">Everyone</option>{% for n in names %}<option{{ ' selected' if who == n }}>{{ n }}</option>{% endfor %}</select></label>{% endif %}
+  <button>Show</button> <a class="btn ghost" href="?month={{ month }}&user={{ who|urlencode }}&export=1">Export CSV</a></form>
+{% if tot %}<div class="card"><h2>Hours in {{ month_label }}</h2><table><tbody>{% for u, s in tot.items() %}<tr><td>{{ u }}</td><td>{{ s }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+<div class="card wide"><table><thead><tr><th>Staff</th><th>In</th><th>Out</th><th>Time</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.username }}</td><td>{{ r.clock_in }}</td><td>{% if r.clock_out %}{{ r.clock_out }}{% else %}<span class="pill in">on duty</span>{% endif %}</td><td>{{ r.dur }}</td>
+  <td>{% if is_admin %}<form method="post" class="inline" onsubmit="return confirm('Remove this entry?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost">Remove</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No entries this month.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

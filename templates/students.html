@@ -1,0 +1,94 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" enctype="multipart/form-data" class="card">
+  <h2>{{ 'Edit student' if edit else 'Add student' }}</h2>
+  {{ csrf_field() }}<input type="hidden" name="action" value="save"><input type="hidden" name="id" value="{{ edit.id if edit else 0 }}">
+  <div class="grid">
+    <label>Full name<input name="full_name" required value="{{ edit.full_name if edit }}"></label>
+    <label>Grade or class<input name="grade" value="{{ edit.grade if edit }}"></label>
+    <label>Student ID (printed as QR; leave empty to create one)<input id="codeField" name="code" value="{{ edit.code if edit }}"><button type="button" id="nfcFill" class="ghost" hidden style="margin-top:6px">Tap NFC card to fill ID</button></label>
+    <label>Photo (JPG, PNG or WebP, up to 2 MB)<input type="file" name="photo" accept="image/*"></label>
+  </div>
+  {% for n in [1, 2] %}{% set i = n - 1 %}{% set g = gs[i] if gs|length > i else {} %}
+  <fieldset><legend>Family contact {{ n }}{{ ' (optional)' if n == 2 }}</legend><div class="grid">
+    <label>Name<input name="g{{ n }}_name" value="{{ g.name or '' }}"></label>
+    <label>Phone (for SMS)<input name="g{{ n }}_phone" value="{{ g.phone or '' }}" placeholder="0911 000 000"></label>
+    <label>Email<input type="email" name="g{{ n }}_email" value="{{ g.email or '' }}"></label>
+    <label>Send alerts by<select name="g{{ n }}_channel">{% for k, l in [('sms','SMS'),('email','Email'),('both','SMS and email')] %}
+      <option value="{{ k }}"{{ ' selected' if (g.channel or 'sms') == k }}>{{ l }}</option>{% endfor %}</select></label>
+  </div></fieldset>
+  {% endfor %}
+  <fieldset><legend>Face ID (optional)</legend>
+    <label class="inline"><input type="checkbox" name="face_consent" id="consent" value="1"> The parent or guardian has given written consent</label>
+    <input type="hidden" name="face_samples" id="samples">
+    <video id="faceCam" playsinline muted hidden></video>
+    <p><button type="button" id="faceBtn" class="ghost">Capture face</button> <span id="faceMsg" role="status"></span></p>
+  </fieldset>
+  <p><button id="saveBtn">Save student</button> {% if edit %}<a class="btn ghost" href="/students">Cancel</a>{% endif %}</p>
+</form>
+<div class="card wide"><form method="get" class="row"><input name="q" value="{{ q }}" placeholder="Search name or ID">
+<select name="grade" aria-label="Filter by grade"><option value="">All grades</option>{% for g in grades %}<option value="{{ g }}"{{ ' selected' if g == grade }}>{{ g }}</option>{% endfor %}</select>
+<button>Search</button> <a class="btn ghost" href="/import">Import CSV</a> <button name="export" value="1" class="ghost">Export CSV</button>
+<span class="muted">{{ total }} student(s)</span></form>
+<table><thead><tr><th>Student</th><th>Grade</th><th>Contacts</th><th>Status</th><th></th></tr></thead><tbody>
+{% for s in lst %}
+<tr><td>{% if s.photo %}<img class="av" src="/uploads/{{ s.photo }}" alt="">{% else %}<span class="av">{{ s.full_name|initial }}</span>{% endif %}
+  {{ s.full_name }} <code>{{ s.code }}</code></td>
+<td>{{ s.grade }}</td><td>{{ s.gc }}</td>
+<td>{% if not s.active %}<span class="pill out">Inactive</span>{% elif s.is_inside %}<span class="pill in">Inside</span>{% else %}<span class="pill">Outside</span>{% endif %}</td>
+<td><a class="btn ghost" href="/student?id={{ s.id }}">Profile</a> <a class="btn ghost" href="/students?id={{ s.id }}">Edit</a>
+<form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ s.id }}"><button class="ghost">{{ 'Deactivate' if s.active else 'Reactivate' }}</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No students found.</td></tr>{% endfor %}
+</tbody></table>
+{% if pages > 1 %}<nav class="pager" aria-label="Pages">
+{% if pg > 1 %}<a class="btn ghost" href="/students?q={{ q }}&grade={{ grade }}&page={{ pg - 1 }}">‹ Prev</a>{% endif %}
+<span class="muted">Page {{ pg }} of {{ pages }}</span>
+{% if pg < pages %}<a class="btn ghost" href="/students?q={{ q }}&grade={{ grade }}&page={{ pg + 1 }}">Next ›</a>{% endif %}
+</nav>{% endif %}</div>
+<script>
+(function(){
+  var f=document.getElementById('codeField'), b=document.getElementById('nfcFill'); if(!f||!b) return;
+  var nat=!!(window.AndroidNfc&&AndroidNfc.available());
+  if(!nat&&!('NDEFReader' in window)) return;
+  b.hidden=false;
+  b.onclick=async function(){
+    if(nat){
+      if(!AndroidNfc.enabled()){alert('Turn on NFC in Android settings.');return;}
+      window.onNativeNfc=function(c){f.value=String(c).toUpperCase();AndroidNfc.stop();b.textContent='Tap NFC card to fill ID';};
+      AndroidNfc.start(); b.textContent='Waiting for a card...'; return;
+    }
+    try{
+      var r=new NDEFReader(); await r.scan(); b.textContent='Waiting for a card...';
+      r.onreading=function(e){
+        var c='';
+        for(var i=0;i<e.message.records.length;i++){var x=e.message.records[i];if(x.recordType==='text'){c=new TextDecoder(x.encoding||'utf-8').decode(x.data).trim();break;}}
+        if(!c)c=e.serialNumber.replace(/:/g,'');
+        f.value=c.toUpperCase(); b.textContent='Tap NFC card to fill ID';
+      };
+    }catch(err){alert('NFC is off or blocked.');}
+  };
+})();
+</script>
+<script src="/assets/face.js"></script>
+<script>
+document.getElementById('faceBtn').onclick = async function(){
+  const $ = id => document.getElementById(id), say = t => $('faceMsg').textContent = t, cam = $('faceCam');
+  if (!$('consent').checked) return say('Tick the consent box first.');
+  this.disabled = $('saveBtn').disabled = true; $('samples').value = '';
+  const samples = [];
+  try {
+    say('Loading face recognition…'); await loadFace();
+    cam.srcObject = await navigator.mediaDevices.getUserMedia({video:true}); cam.hidden = false; await cam.play();
+    for (let i = 0; i < 40 && samples.length < 3; i++) {
+      await new Promise(r => setTimeout(r, 700));
+      const f = await readFaces(cam);
+      if (f.length === 1) samples.push(Array.from(f[0].descriptor));
+      say(f.length > 1 ? 'Only one person, please.' : 'Look at the camera. ' + samples.length + ' of 3');
+    }
+    if (samples.length === 3) { $('samples').value = JSON.stringify(samples); say('Face captured. Now press Save student.'); }
+    else say('No clear face found. Try better light.');
+  } catch (e) { say('Camera or face files did not load. Use HTTPS or localhost and check the internet.'); }
+  if (cam.srcObject) cam.srcObject.getTracks().forEach(t => t.stop());
+  cam.hidden = true; this.disabled = $('saveBtn').disabled = false;
+};
+</script>
+{% endblock %}

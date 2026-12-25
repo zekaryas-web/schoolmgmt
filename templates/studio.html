@@ -1,0 +1,6 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="card wide"><h2>Your forms</h2>{% for f in forms %}<p><a href="/studio?id={{ f.id }}">{{ f.title }}</a></p>{% endfor %}
+<form method="post">{{ csrf_field() }}<input name="title" placeholder="New form name" required> <input name="fields" placeholder="Fields, separated by commas" required> <button name="action" value="create">Create</button></form></div>
+{% if form %}<div class="card wide"><h2>{{ form.title }}</h2><form method="post">{{ csrf_field() }}<input type="hidden" name="id" value="{{ fid }}">{% for n in fields %}<p><label>{{ n }}<br><input name="f[{{ loop.index0 }}]"></label></p>{% endfor %}<button>Save record</button></form>
+<p><a href="/studio?id={{ fid }}&csv=1">Export CSV</a></p><table><tr>{% for n in fields %}<th>{{ n }}</th>{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

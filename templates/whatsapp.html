@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="get" class="card"><div class="grid"><label>Class<select name="grade"><option value="">All</option>{% for g in grades %}<option{{ ' selected' if g == gr }}>{{ g }}</option>{% endfor %}</select></label>
+  <label>Student name or ID<input name="q" value="{{ q }}"></label></div>
+  <label>Message ({guardian} and {student} are filled in)<textarea name="msg" rows="3" maxlength="500">{{ msg }}</textarea></label><p><button>Show contacts</button></p>
+  <p class="muted">Each button opens WhatsApp (phone or web) with the message ready; you press Send yourself. Messages are not sent automatically by the system.</p></form>
+<div class="card wide"><table><thead><tr><th>Student</th><th>Class</th><th>Guardian</th><th>Phone</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.full_name }} <code>{{ r.code }}</code></td><td>{{ r.grade }}</td><td>{{ r.name }}</td><td>{{ r.phone }}</td>
+  <td>{% if r.link %}<a class="btn" target="_blank" rel="noopener" href="{{ r.link }}">Open WhatsApp</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No contacts found.</td></tr>{% endfor %}</tbody></table></div>
+{% if wa_on %}
+<div class="card"><h2>Send directly (WhatsApp Cloud API)</h2>
+<form method="post" class="row">{{ csrf_field() }}
+  <label>Phone number<input name="phone" placeholder="0911 000 000" required></label>
+  <label>Message<textarea name="text" rows="2" maxlength="4096" required></textarea></label>
+  <button>Send via WhatsApp Business</button></form>
+<p class="muted">Free-form messages only reach numbers that messaged the school number in the last 24 hours (WhatsApp rule). Template messages need template approval in Meta Business — send the template name to your developer to extend this.</p></div>
+{% else %}
+<div class="card"><p class="muted">To send messages directly from this page (no phone needed), configure the WhatsApp Business Cloud API on the <a href="/integrations">Integrations</a> page. Until then, use the click-to-chat buttons above.</p></div>
+{% endif %}
+{% endblock %}

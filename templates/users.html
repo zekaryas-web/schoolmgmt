@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="post" class="card row">{{ csrf_field() }}
+<label>Username<input name="username" required></label><label>Password (8+ characters)<input type="password" name="password" required></label>
+<label>Role<select name="role">{% for slug, label in roles.items() %}<option value="{{ slug }}">{{ label }}</option>{% endfor %}</select></label><button>Add user</button></form>
+<form method="post" class="card row">{{ csrf_field() }}<input type="hidden" name="action" value="classes"><label>Teacher username<input name="teacher" required></label><label>Classes taught<input name="classes" placeholder="Grade 7:Math, Grade 8:Physics"></label><button>Save classes</button></form>
+<div class="card"><table><thead><tr><th>Username</th><th>Role</th><th>Reset email</th><th>2FA</th><th>Created</th><th colspan="4"></th></tr></thead><tbody>
+{% for u in users %}<tr>
+<td><strong>{{ u.username }}</strong></td><td>{{ u.role }}</td>
+<td>{{ contacts.get(u.username, '') or '—' }}</td>
+<td>{% if u.username in tfa %}<span class="pill in">on</span>{% else %}<span class="pill">off</span>{% endif %}</td>
+<td>{{ u.created_at }}</td>
+<td><details><summary class="ghost btn">Manage</summary><div>
+  <form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="setpass"><input type="hidden" name="target" value="{{ u.username }}">
+    <label>New password<input type="password" name="password" required minlength="8"></label><button>Set password</button></form>
+  <form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="setemail"><input type="hidden" name="target" value="{{ u.username }}">
+    <label>Email for password resets<input name="email" type="email" value="{{ contacts.get(u.username, '') }}"></label><button>Save email</button></form>
+  {% if u.username in tfa %}<form method="post" class="row" onsubmit="return confirm('Turn off 2FA for {{ u.username }}?')">{{ csrf_field() }}<input type="hidden" name="action" value="2fa_off"><input type="hidden" name="target" value="{{ u.username }}"><button class="danger">Turn off 2FA</button></form>{% endif %}
+</div></details></td>
+<td>{% if u.id != user.id %}<form method="post" class="inline" onsubmit="return confirm('Delete this user?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ u.id }}"><button class="danger">Delete</button></form>{% endif %}</td>
+</tr>
+{% endfor %}</tbody></table>
+<p class="muted">Setting a password here signs the person out of pending reset links. "Reset email" is the address the <a href="/forgot">forgot-password</a> page sends the link to.</p>
+</div>
+{% endblock %}

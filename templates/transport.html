@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}{% block content %}
+<div class="grid">
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="route"><h2>Add a bus route</h2>
+  <label>Route name<input name="name" required maxlength="60" placeholder="Bole – Megenagna"></label>
+  <label>Vehicle (plate number)<input name="vehicle" maxlength="40"></label>
+  <label>Driver<input name="driver" maxlength="80"></label>
+  <label>Driver phone<input name="driver_phone" type="tel"></label>
+  <label>Fee per student ({{ currency }})<input name="fee" inputmode="decimal" value="0"></label><button>Add route</button></form>
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="assign"><h2>Put a student on a route</h2>
+  <label>Student<select name="student" required>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.code }})</option>{% endfor %}</select></label>
+  <label>Route<select name="route" required>{% for r in routes %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+  <label>Pick-up stop<input name="stop" maxlength="80"></label>
+  <label class="inline"><input type="checkbox" name="bill" value="1"> Add the route fee to the student’s account</label>
+  <p><button>Assign</button></p></form>
+</div>
+{% for r in routes %}<div class="card wide"><h2>{{ r.name }} <small class="muted">· {{ r.riders }} students</small></h2>
+  <p class="muted">{{ r.vehicle or 'No vehicle' }} · driver {{ r.driver or '—' }} {{ r.driver_phone }} · fee {{ r.fee|money }}</p>
+  <table><tbody>{% for x in riders.get(r.id, []) %}<tr><td><a href="/student?id={{ x.id }}">{{ x.full_name }}</a> <span class="muted">{{ x.grade }}</span></td><td>{{ x.stop or '—' }}</td>
+    <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="unassign"><input type="hidden" name="student" value="{{ x.id }}"><button class="ghost">Remove</button></form></td></tr>
+  {% else %}<tr><td class="muted">No students on this route.</td></tr>{% endfor %}</tbody></table>
+  <form method="post" class="inline" onsubmit="return confirm('Remove this route?')">{{ csrf_field() }}<input type="hidden" name="action" value="delete_route"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost">Remove route</button></form></div>
+{% else %}<p class="muted">No routes yet.</p>{% endfor %}
+{% endblock %}

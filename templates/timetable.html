@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}{% block content %}
+<form method="get" class="row noprint"><label>Class<select name="grade" onchange="this.form.submit()">{% for g in grades %}<option{{ ' selected' if g == grade }}>{{ g }}</option>{% endfor %}</select></label>
+  <button class="ghost">Show</button> <button type="button" class="ghost" onclick="window.print()">Print</button></form>
+<div class="card wide"><h2>{{ grade or 'No class yet' }}</h2>
+<table class="tt"><thead><tr>{% for n, l in show.items() %}<th>{{ l }}</th>{% endfor %}</tr></thead><tbody><tr>
+{% for n, l in show.items() %}<td>{% for r in by.get(n, []) %}
+  <div class="slot"><strong>{{ r.start_time[:5] }}–{{ r.end_time[:5] }}</strong><br>{{ r.subject }}<br><small class="muted">{{ (r.teacher ~ (' · ' ~ r.room if r.room else ''))|trim }}</small>
+  <form method="post" class="inline noprint">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="grade" value="{{ grade }}"><input type="hidden" name="id" value="{{ r.id }}"><button class="ghost" aria-label="Remove this lesson">✕</button></form></div>
+{% else %}<span class="muted">—</span>{% endfor %}</td>{% endfor %}</tr></tbody></table></div>
+<form method="post" class="card noprint">{{ csrf_field() }}<h2>Add a lesson</h2>
+  <div class="grid">
+    <label>Class<input name="new_grade" list="gl" value="{{ grade }}" placeholder="Grade 5"><datalist id="gl">{% for g in grades %}<option value="{{ g }}">{% endfor %}</datalist></label>
+    <label>Day<select name="day">{% for n, l in days.items() %}<option value="{{ n }}">{{ l }}</option>{% endfor %}</select></label>
+    <label>Start<input type="time" name="start" required></label><label>End<input type="time" name="end" required></label>
+    <label>Subject<input name="subject" maxlength="60" required></label><label>Teacher<input name="teacher" maxlength="80"></label><label>Room<input name="room" maxlength="30"></label>
+  </div><input type="hidden" name="grade" value="{{ grade }}"><button>Add lesson</button></form>
+{% if by %}<form method="post" class="noprint" onsubmit="return confirm('Remove every lesson of this class?')">{{ csrf_field() }}<input type="hidden" name="action" value="clear"><input type="hidden" name="grade" value="{{ grade }}"><button class="danger">Clear this timetable</button></form>{% endif %}
+{% if suggest is defined and suggest %}
+<div class="card noprint"><h2>Free slots for {{ grade }} (class + its teachers)</h2>
+<p class="muted">Computed from the current timetable — each slot is free for the class and every teacher who teaches it. Use a slot to avoid clashes.</p>
+<table><tr><th>Day</th><th>Start</th><th>End</th></tr>
+{% for s in suggest %}<tr><td>{{ s.day }}</td><td>{{ s.start }}</td><td>{{ s.end }}</td></tr>{% endfor %}</table></div>
+{% endif %}
+<p class="noprint"><a class="ghost" href="/timetable?grade={{ grade | urlencode }}&amp;suggest=1">Suggest free slots</a></p>
+{% endblock %}

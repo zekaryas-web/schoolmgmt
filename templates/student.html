@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}{% block content %}
+<p class="noprint"><a class="btn ghost" href="/students">← All students</a> <a class="btn ghost" href="/students?id={{ sid }}">Edit name, contacts, photo</a></p>
+<div class="card">
+  <p>{% if s.photo %}<img class="av" src="/uploads/{{ s.photo }}" alt="">{% else %}<span class="av">{{ s.full_name|initial }}</span>{% endif %}
+  <strong>{{ s.full_name }}</strong> <code>{{ s.code }}</code> · {{ s.grade or 'No grade' }} ·
+  {% if not s.active %}<span class="pill out">Inactive</span>{% elif s.is_inside %}<span class="pill in">Inside school</span>{% else %}<span class="pill">Outside</span>{% endif %}</p>
+  <div class="stats">
+    <div><b>{{ ((days / opened * 100)|round|int) if opened else 0 }}%</b><span>attendance, last 30 days ({{ days }} of {{ opened }} school days)</span></div>
+    {% if user.role == 'admin' %}<div><b class="{{ 'bad' if fee.balance > 0 else '' }}">{{ fee.balance|money }}</b><span>fee balance</span></div>{% endif %}
+    <div><b>{{ exams|length }}</b><span>exams with marks</span></div>
+  </div>
+</div>
+
+<form method="post" class="card">{{ csrf_field() }}<input type="hidden" name="action" value="profile"><input type="hidden" name="id" value="{{ sid }}">
+  <h2>Personal details</h2>
+  <div class="grid">
+    <label>Gender<select name="gender">{% for k, l in [('', 'Not set'), ('male', 'Male'), ('female', 'Female')] %}<option value="{{ k }}"{{ ' selected' if (pf.gender or '') == k }}>{{ l }}</option>{% endfor %}</select></label>
+    <label>Date of birth<input type="date" name="dob" value="{{ pf.dob or '' }}"></label>
+    <label>Admission date<input type="date" name="admitted" value="{{ pf.admitted or '' }}"></label>
+    <label>Home address<input name="address" maxlength="200" value="{{ pf.address or '' }}"></label>
+    <label>Medical notes (allergies, conditions)<input name="medical" maxlength="255" value="{{ pf.medical or '' }}"></label>
+  </div>
+  <button>Save details</button>
+</form>
+
+<div class="card wide"><h2>Biometric and card credentials</h2>
+  <p class="muted">Fingerprint readers, RFID tags and NFC cards send their own number. Register that number here and a scan records this student. Face ID is registered on the Faces page.</p>
+  <table><thead><tr><th>Type</th><th>Number</th><th></th></tr></thead><tbody>
+  {% for c in creds %}<tr><td>{{ c.kind }}</td><td><code>{{ c.value }}</code></td>
+    <td><form method="post" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="cred_del"><input type="hidden" name="id" value="{{ sid }}"><input type="hidden" name="cid" value="{{ c.id }}"><button class="ghost">Remove</button></form></td></tr>
+  {% else %}<tr><td colspan="3" class="muted">None yet. The printed ID <code>{{ s.code }}</code> always works.</td></tr>{% endfor %}</tbody></table>
+  <form method="post" class="row">{{ csrf_field() }}<input type="hidden" name="action" value="cred_add"><input type="hidden" name="id" value="{{ sid }}">
+    <label>Type<select name="kind"><option value="fingerprint">Fingerprint</option><option value="rfid">RFID tag</option><option value="nfc">NFC card</option><option value="other">Other</option></select></label>
+    <label>Number or user ID<input name="value" required maxlength="60"></label><button>Add</button></form>
+</div>
+
+<div class="grid">
+<div class="card"><h2>Family contacts</h2>
+  {% for g in guard %}<p><strong>{{ g.name or 'Contact' }}</strong><br><span class="muted">{{ g.phone }} {{ g.email }} · alerts by {{ g.channel }}</span></p>
+  {% else %}<p class="muted">No contacts saved.</p>{% endfor %}</div>
+<div class="card"><h2>Transport</h2>
+  {% if route %}<p><strong>{{ route.name }}</strong> · stop: {{ route.stop or '—' }}<br><span class="muted">{{ route.vehicle }} · driver {{ route.driver }} {{ route.driver_phone }}</span></p>
+  {% else %}<p class="muted">Not on a school bus route.</p>{% endif %}</div>
+</div>
+
+<div class="card wide"><h2>Latest scans</h2><table><tbody>
+  {% for a in att %}<tr><td>{{ a.scanned_at|d('D d M Y, h:i A') }}</td><td><span class="pill {{ a.event_type }}">{{ 'Entered' if a.event_type == 'in' else 'Left' }}</span></td><td class="muted">{{ a.device }}</td></tr>
+  {% else %}<tr><td class="muted">No scans yet.</td></tr>{% endfor %}</tbody></table></div>
+
+<div class="card wide"><h2>Exam results</h2><table><thead><tr><th>Exam</th><th>Total</th><th>Average</th><th>Grade</th><th></th></tr></thead><tbody>
+  {% for x in exams %}
+  <tr><td>{{ x.name }}</td><td>{{ '%g'|format(x.total|round(2)) }}</td><td>{{ x.pct|round(1) }}%</td><td>{{ x.letter }}</td>
+  <td><a class="btn ghost" href="/reportcard?exam={{ x.id }}&amp;student={{ sid }}">Report card</a></td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No marks entered yet.</td></tr>{% endfor %}</tbody></table></div>
+
+{% if leaves %}<div class="card wide"><h2>Recent leave</h2><table><tbody>
+  {% for l in leaves %}<tr><td>{{ l.from_date }} to {{ l.to_date }}</td><td>{{ l.reason }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}
