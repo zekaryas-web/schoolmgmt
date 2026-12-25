@@ -1,0 +1,1906 @@
+{
+ "assignments": {
+  "title": "Assignments",
+  "label": "Assignments",
+  "menu": "Academics",
+  "feature": "Assignments",
+  "table": "assignments",
+  "order": "due_date IS NULL, due_date ASC, id DESC",
+  "add": "Post an assignment",
+  "fields": {
+   "title": {
+    "label": "Title",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "subject": {
+    "label": "Subject",
+    "type": "text",
+    "max": 60
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "due_date": {
+    "label": "Due date",
+    "type": "date"
+   },
+   "details": {
+    "label": "Instructions",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "title",
+   "subject",
+   "grade",
+   "due_date",
+   "details",
+   "created_by"
+  ],
+  "features": [
+   "Assignments"
+  ]
+ },
+ "events": {
+  "title": "Events calendar",
+  "label": "Events",
+  "menu": "Communication",
+  "feature": "Events",
+  "table": "events",
+  "order": "event_date ASC, id DESC",
+  "add": "Add an event",
+  "fields": {
+   "title": {
+    "label": "Event",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "event_date": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "event_time": {
+    "label": "Time",
+    "type": "time"
+   },
+   "place": {
+    "label": "Place",
+    "type": "text",
+    "max": 100
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "details": {
+    "label": "Details",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "event_date",
+   "event_time",
+   "title",
+   "place",
+   "grade",
+   "details"
+  ],
+  "features": [
+   "Events"
+  ]
+ },
+ "appointments": {
+  "title": "Appointments",
+  "label": "Appointments",
+  "menu": "People",
+  "feature": "Appointments",
+  "table": "appointments",
+  "order": "appt_date DESC, appt_time ASC",
+  "add": "Book an appointment",
+  "fields": {
+   "appt_date": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "appt_time": {
+    "label": "Time",
+    "type": "time"
+   },
+   "student_name": {
+    "label": "Student",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "visitor": {
+    "label": "Parent or visitor",
+    "type": "text",
+    "max": 120
+   },
+   "phone": {
+    "label": "Phone",
+    "type": "text",
+    "max": 30
+   },
+   "with_whom": {
+    "label": "Meeting with",
+    "type": "text",
+    "max": 100
+   },
+   "purpose": {
+    "label": "Purpose",
+    "type": "text"
+   }
+  },
+  "cols": [
+   "appt_date",
+   "appt_time",
+   "student_name",
+   "visitor",
+   "phone",
+   "with_whom",
+   "purpose"
+  ],
+  "status": [
+   "Booked",
+   "Done",
+   "Cancelled"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM appointments WHERE status='Booked' AND appt_date=CURDATE()",
+  "features": [
+   "Appointments"
+  ]
+ },
+ "helpdesk": {
+  "title": "Helpdesk and grievances",
+  "label": "Helpdesk",
+  "menu": "Communication",
+  "feature": "Helpdesk",
+  "features": [
+   "Helpdesk",
+   "Grievances"
+  ],
+  "table": "tickets",
+  "order": "FIELD(status,'Open','In progress','Closed'), id DESC",
+  "add": "Log a request or grievance",
+  "fields": {
+   "kind": {
+    "label": "Type",
+    "type": "select",
+    "opts": [
+     "Helpdesk",
+     "Grievance"
+    ]
+   },
+   "subject": {
+    "label": "Subject",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "from_name": {
+    "label": "From",
+    "type": "text",
+    "max": 120
+   },
+   "contact": {
+    "label": "Phone or email",
+    "type": "text",
+    "max": 80
+   },
+   "details": {
+    "label": "Details",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "id",
+   "kind",
+   "subject",
+   "from_name",
+   "contact",
+   "details",
+   "created_at"
+  ],
+  "status": [
+   "Open",
+   "In progress",
+   "Closed"
+  ],
+  "status_col": "status",
+  "note_col": "reply",
+  "badge": "SELECT COUNT(*) FROM tickets WHERE status<>'Closed'"
+ },
+ "expenses": {
+  "title": "Expenses and accounting",
+  "label": "Expenses",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "Expenses",
+  "features": [
+   "Expenses",
+   "Financial Management"
+  ],
+  "partly": [
+   "Accounting",
+   "School Accounting"
+  ],
+  "table": "expenses",
+  "order": "spent_on DESC, id DESC",
+  "add": "Record an expense",
+  "fields": {
+   "spent_on": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "category": {
+    "label": "Category",
+    "type": "select",
+    "opts": [
+     "Salaries",
+     "Utilities",
+     "Supplies",
+     "Maintenance",
+     "Transport",
+     "Food",
+     "Other"
+    ]
+   },
+   "description": {
+    "label": "What for",
+    "type": "text",
+    "req": 1
+   },
+   "amount": {
+    "label": "Amount",
+    "type": "number",
+    "money": 1,
+    "req": 1
+   },
+   "paid_to": {
+    "label": "Paid to",
+    "type": "text",
+    "max": 100
+   }
+  },
+  "cols": [
+   "spent_on",
+   "category",
+   "description",
+   "amount",
+   "paid_to",
+   "created_by"
+  ],
+  "top": "__closure__"
+ },
+ "inventory": {
+  "title": "Inventory and asset requests",
+  "label": "Inventory",
+  "menu": "Finance & Services",
+  "feature": "Inventory",
+  "table": "inventory_items",
+  "order": "item ASC",
+  "add": "Add a stock item",
+  "adjust": "qty",
+  "fields": {
+   "item": {
+    "label": "Item",
+    "type": "text",
+    "req": 1,
+    "max": 100
+   },
+   "category": {
+    "label": "Category",
+    "type": "text",
+    "max": 40
+   },
+   "qty": {
+    "label": "In stock",
+    "type": "number",
+    "def": "0"
+   },
+   "min_qty": {
+    "label": "Warn when below",
+    "type": "number",
+    "def": "0"
+   },
+   "location": {
+    "label": "Location",
+    "type": "text",
+    "max": 60
+   }
+  },
+  "cols": [
+   "item",
+   "category",
+   "qty",
+   "min_qty",
+   "location"
+  ],
+  "flag": "__closure__",
+  "badge": "SELECT COUNT(*) FROM inventory_items WHERE min_qty>0 AND qty<=min_qty",
+  "features": [
+   "Inventory"
+  ]
+ },
+ "assets": {
+  "title": "Asset requests",
+  "label": "Asset requests",
+  "menu": "Finance & Services",
+  "feature": "Asset Requests",
+  "table": "asset_requests",
+  "order": "FIELD(status,'Pending','Approved','Rejected'), id DESC",
+  "add": "Request an item",
+  "fields": {
+   "item": {
+    "label": "Item needed",
+    "type": "text",
+    "req": 1,
+    "max": 100
+   },
+   "qty": {
+    "label": "How many",
+    "type": "number",
+    "def": "1"
+   },
+   "reason": {
+    "label": "Reason",
+    "type": "text"
+   }
+  },
+  "cols": [
+   "item",
+   "qty",
+   "reason",
+   "created_by",
+   "created_at"
+  ],
+  "status": [
+   "Pending",
+   "Approved",
+   "Rejected"
+  ],
+  "status_col": "status",
+  "status_admin": 1,
+  "badge": "SELECT COUNT(*) FROM asset_requests WHERE status='Pending'",
+  "features": [
+   "Asset Requests"
+  ]
+ },
+ "faculty": {
+  "title": "Faculty management",
+  "label": "Faculty",
+  "menu": "Staff & HR",
+  "feature": "Faculty Management",
+  "table": "faculty",
+  "order": "full_name ASC",
+  "add": "Add a teacher",
+  "fields": {
+   "full_name": {
+    "label": "Full name",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "subject": {
+    "label": "Subject",
+    "type": "text",
+    "max": 80
+   },
+   "qualification": {
+    "label": "Qualification",
+    "type": "text",
+    "max": 100
+   },
+   "phone": {
+    "label": "Phone",
+    "type": "text",
+    "max": 30
+   },
+   "email": {
+    "label": "Email",
+    "type": "text",
+    "max": 160
+   },
+   "hired_on": {
+    "label": "Hired on",
+    "type": "date"
+   }
+  },
+  "cols": [
+   "full_name",
+   "subject",
+   "qualification",
+   "phone",
+   "email",
+   "hired_on"
+  ],
+  "status": [
+   "Active",
+   "On leave",
+   "Left"
+  ],
+  "status_col": "status",
+  "features": [
+   "Faculty Management"
+  ]
+ },
+ "appraisals": {
+  "title": "Staff appraisals",
+  "label": "Appraisals",
+  "menu": "Staff & HR",
+  "admin": 1,
+  "feature": "Staff Appraisals",
+  "table": "appraisals",
+  "order": "id DESC",
+  "add": "Record an appraisal",
+  "fields": {
+   "staff_name": {
+    "label": "Staff member",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "period": {
+    "label": "Period (for example 2026 term 1)",
+    "type": "text",
+    "max": 40
+   },
+   "rating": {
+    "label": "Rating",
+    "type": "select",
+    "opts": [
+     "Meets",
+     "Exceeds",
+     "Outstanding",
+     "Needs improvement"
+    ]
+   },
+   "strengths": {
+    "label": "Strengths",
+    "type": "text",
+    "max": 250
+   },
+   "improve": {
+    "label": "To improve",
+    "type": "text",
+    "max": 250
+   }
+  },
+  "cols": [
+   "staff_name",
+   "period",
+   "rating",
+   "strengths",
+   "improve",
+   "created_by"
+  ],
+  "features": [
+   "Staff Appraisals"
+  ]
+ },
+ "recruitment": {
+  "title": "Recruitment",
+  "label": "Recruitment",
+  "menu": "Staff & HR",
+  "admin": 1,
+  "feature": "Recruitment",
+  "table": "candidates",
+  "order": "FIELD(status,'Applied','Interview','Offered','Hired','Rejected'), id DESC",
+  "add": "Add a candidate",
+  "fields": {
+   "full_name": {
+    "label": "Full name",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "position": {
+    "label": "Position",
+    "type": "text",
+    "max": 100
+   },
+   "phone": {
+    "label": "Phone",
+    "type": "text",
+    "max": 30
+   },
+   "email": {
+    "label": "Email",
+    "type": "text",
+    "max": 160
+   },
+   "notes": {
+    "label": "Notes",
+    "type": "text",
+    "max": 250
+   }
+  },
+  "cols": [
+   "full_name",
+   "position",
+   "phone",
+   "email",
+   "notes"
+  ],
+  "status": [
+   "Applied",
+   "Interview",
+   "Offered",
+   "Hired",
+   "Rejected"
+  ],
+  "status_col": "status",
+  "features": [
+   "Recruitment"
+  ]
+ },
+ "payroll": {
+  "title": "Payroll",
+  "label": "Payroll",
+  "menu": "Staff & HR",
+  "admin": 1,
+  "feature": "Payroll",
+  "table": "payroll",
+  "order": "pay_month DESC, staff_name ASC",
+  "add": "Add a pay record",
+  "fields": {
+   "staff_name": {
+    "label": "Staff member",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "pay_month": {
+    "label": "Month",
+    "type": "select",
+    "opts": "__closure__"
+   },
+   "basic": {
+    "label": "Basic pay",
+    "type": "number",
+    "money": 1,
+    "req": 1
+   },
+   "allowances": {
+    "label": "Allowances",
+    "type": "number",
+    "money": 1,
+    "def": "0"
+   },
+   "deductions": {
+    "label": "Deductions",
+    "type": "number",
+    "money": 1,
+    "def": "0"
+   }
+  },
+  "cols": [
+   "pay_month",
+   "staff_name",
+   "basic",
+   "allowances",
+   "deductions"
+  ],
+  "calc": {
+   "Net pay": "__closure__"
+  },
+  "status": [
+   "Unpaid",
+   "Paid"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM payroll WHERE status='Unpaid' AND pay_month=DATE_FORMAT(CURDATE(),'%Y-%m')",
+  "features": [
+   "Payroll"
+  ]
+ },
+ "approvals": {
+  "title": "Approval workflow",
+  "label": "Approvals",
+  "menu": "Staff & HR",
+  "feature": "Approval Workflows",
+  "table": "approvals",
+  "order": "FIELD(status,'Pending','Approved','Rejected'), id DESC",
+  "add": "Submit a request for approval",
+  "fields": {
+   "kind": {
+    "label": "Type",
+    "type": "select",
+    "opts": [
+     "Purchase",
+     "Leave",
+     "Event",
+     "Other"
+    ]
+   },
+   "title": {
+    "label": "Request",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "details": {
+    "label": "Details",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "kind",
+   "title",
+   "details",
+   "created_by",
+   "created_at"
+  ],
+  "status": [
+   "Pending",
+   "Approved",
+   "Rejected"
+  ],
+  "status_col": "status",
+  "status_admin": 1,
+  "note_col": "decision_note",
+  "badge": "SELECT COUNT(*) FROM approvals WHERE status='Pending'",
+  "features": [
+   "Approval Workflows"
+  ]
+ },
+ "courses": {
+  "title": "Course management",
+  "label": "Courses",
+  "menu": "Academics",
+  "feature": "Course Management",
+  "table": "courses",
+  "order": "grade ASC, title ASC",
+  "add": "Add a course",
+  "fields": {
+   "title": {
+    "label": "Course",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "code": {
+    "label": "Code",
+    "type": "text",
+    "max": 30
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "teacher": {
+    "label": "Teacher",
+    "type": "text",
+    "max": 120
+   },
+   "hours_per_week": {
+    "label": "Hours per week",
+    "type": "number",
+    "def": "0"
+   },
+   "syllabus": {
+    "label": "Syllabus",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "code",
+   "title",
+   "grade",
+   "teacher",
+   "hours_per_week",
+   "syllabus"
+  ],
+  "features": [
+   "Course Management"
+  ]
+ },
+ "thesis": {
+  "title": "Thesis and project tracking",
+  "label": "Thesis",
+  "menu": "Academics",
+  "feature": "Thesis Management",
+  "table": "theses",
+  "order": "due_date IS NULL, due_date ASC",
+  "add": "Add a thesis or project",
+  "fields": {
+   "student_name": {
+    "label": "Student",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "title": {
+    "label": "Title",
+    "type": "text",
+    "req": 1,
+    "max": 200
+   },
+   "supervisor": {
+    "label": "Supervisor",
+    "type": "text",
+    "max": 120
+   },
+   "due_date": {
+    "label": "Due date",
+    "type": "date"
+   }
+  },
+  "cols": [
+   "student_name",
+   "title",
+   "supervisor",
+   "due_date"
+  ],
+  "status": [
+   "Proposal",
+   "Research",
+   "Draft",
+   "Submitted",
+   "Approved"
+  ],
+  "status_col": "status",
+  "features": [
+   "Thesis Management"
+  ]
+ },
+ "convocation": {
+  "title": "Convocation and graduates",
+  "label": "Convocation",
+  "menu": "Academics",
+  "feature": "Convocation",
+  "table": "graduates",
+  "order": "grad_year DESC, student_name ASC",
+  "add": "Add a graduate",
+  "fields": {
+   "student_name": {
+    "label": "Student",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "grad_year": {
+    "label": "Year",
+    "type": "text",
+    "max": 4
+   },
+   "programme": {
+    "label": "Programme or class",
+    "type": "text",
+    "max": 100
+   },
+   "honours": {
+    "label": "Honours",
+    "type": "text",
+    "max": 60
+   }
+  },
+  "cols": [
+   "grad_year",
+   "student_name",
+   "programme",
+   "honours"
+  ],
+  "status": [
+   "Eligible",
+   "Invited",
+   "Graduated"
+  ],
+  "status_col": "status",
+  "features": [
+   "Convocation"
+  ]
+ },
+ "placement": {
+  "title": "Placement",
+  "label": "Placement",
+  "menu": "Academics",
+  "feature": "Placement",
+  "table": "placements",
+  "order": "id DESC",
+  "add": "Add a placement",
+  "fields": {
+   "student_name": {
+    "label": "Student",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "company": {
+    "label": "Company or school",
+    "type": "text",
+    "max": 120
+   },
+   "role_title": {
+    "label": "Role",
+    "type": "text",
+    "max": 100
+   },
+   "start_date": {
+    "label": "Start date",
+    "type": "date"
+   }
+  },
+  "cols": [
+   "student_name",
+   "company",
+   "role_title",
+   "start_date"
+  ],
+  "status": [
+   "Applied",
+   "Interview",
+   "Placed",
+   "Declined"
+  ],
+  "status_col": "status",
+  "features": [
+   "Placement"
+  ]
+ },
+ "facilities": {
+  "title": "Classrooms and facilities",
+  "label": "Facilities",
+  "menu": "Campus",
+  "feature": "Classrooms and Facilities",
+  "table": "facilities",
+  "order": "kind ASC, name ASC",
+  "add": "Add a room or facility",
+  "fields": {
+   "name": {
+    "label": "Name",
+    "type": "text",
+    "req": 1,
+    "max": 100
+   },
+   "kind": {
+    "label": "Type",
+    "type": "select",
+    "opts": [
+     "Classroom",
+     "Laboratory",
+     "Library",
+     "Hall",
+     "Sports",
+     "Office",
+     "Other"
+    ]
+   },
+   "capacity": {
+    "label": "Capacity",
+    "type": "number",
+    "def": "0"
+   },
+   "location": {
+    "label": "Block or floor",
+    "type": "text",
+    "max": 80
+   },
+   "notes": {
+    "label": "Notes",
+    "type": "text"
+   }
+  },
+  "cols": [
+   "name",
+   "kind",
+   "capacity",
+   "location",
+   "notes"
+  ],
+  "status": [
+   "Available",
+   "In use",
+   "Maintenance"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM facilities WHERE status='Maintenance'"
+ },
+ "hostel": {
+  "title": "Campus and hostel",
+  "label": "Hostel",
+  "menu": "Campus",
+  "feature": "Campus and Hostel",
+  "features": [],
+  "partly": [
+   "Campus and Hostel"
+  ],
+  "table": "hostel_rooms",
+  "order": "block ASC, room ASC",
+  "add": "Add a hostel room",
+  "fields": {
+   "room": {
+    "label": "Room",
+    "type": "text",
+    "req": 1,
+    "max": 30
+   },
+   "block": {
+    "label": "Block",
+    "type": "text",
+    "max": 40
+   },
+   "capacity": {
+    "label": "Beds",
+    "type": "number",
+    "def": "0"
+   },
+   "occupants": {
+    "label": "Occupants (names)",
+    "type": "text",
+    "max": 250
+   },
+   "fee": {
+    "label": "Fee",
+    "type": "number",
+    "money": 1,
+    "def": "0"
+   }
+  },
+  "cols": [
+   "block",
+   "room",
+   "capacity",
+   "occupants",
+   "fee"
+  ]
+ },
+ "canteen": {
+  "title": "Canteen menu and orders",
+  "label": "Canteen",
+  "menu": "Campus",
+  "feature": "Canteen",
+  "bespoke": 1
+ },
+ "purchasing": {
+  "title": "Purchasing",
+  "label": "Purchasing",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "Purchasing",
+  "table": "purchases",
+  "order": "FIELD(status,'Requested','Ordered','Received'), id DESC",
+  "add": "Add a purchase order",
+  "fields": {
+   "supplier": {
+    "label": "Supplier",
+    "type": "text",
+    "req": 1,
+    "max": 100
+   },
+   "item": {
+    "label": "Item",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "qty": {
+    "label": "Quantity",
+    "type": "number",
+    "def": "1"
+   },
+   "amount": {
+    "label": "Total cost",
+    "type": "number",
+    "money": 1
+   },
+   "ordered_on": {
+    "label": "Order date",
+    "type": "date",
+    "today": 1
+   }
+  },
+  "cols": [
+   "ordered_on",
+   "supplier",
+   "item",
+   "qty",
+   "amount"
+  ],
+  "status": [
+   "Requested",
+   "Ordered",
+   "Received"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM purchases WHERE status='Requested'",
+  "features": [
+   "Purchasing"
+  ]
+ },
+ "leads": {
+  "title": "CRM and enrollment marketing",
+  "label": "Leads (CRM)",
+  "menu": "People",
+  "feature": "CRM",
+  "features": [
+   "CRM"
+  ],
+  "partly": [
+   "Enrollment Marketing"
+  ],
+  "table": "leads",
+  "order": "FIELD(status,'New','Contacted','Visited','Enrolled','Lost'), id DESC",
+  "add": "Add an enquiry",
+  "fields": {
+   "full_name": {
+    "label": "Name",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "phone": {
+    "label": "Phone",
+    "type": "text",
+    "max": 30
+   },
+   "source": {
+    "label": "Heard about us from",
+    "type": "select",
+    "opts": [
+     "Walk-in",
+     "Phone",
+     "Facebook",
+     "Telegram",
+     "Referral",
+     "Flyer",
+     "Other"
+    ]
+   },
+   "interest": {
+    "label": "Interested in",
+    "type": "text",
+    "max": 100
+   },
+   "notes": {
+    "label": "Notes",
+    "type": "text",
+    "max": 250
+   }
+  },
+  "cols": [
+   "full_name",
+   "phone",
+   "source",
+   "interest",
+   "notes"
+  ],
+  "status": [
+   "New",
+   "Contacted",
+   "Visited",
+   "Enrolled",
+   "Lost"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM leads WHERE status='New'"
+ },
+ "posts": {
+  "title": "News and blog",
+  "label": "News and blog",
+  "menu": "Communication",
+  "feature": "News Portal",
+  "features": [
+   "News Portal",
+   "Blog"
+  ],
+  "table": "posts",
+  "order": "id DESC",
+  "add": "Write a post",
+  "fields": {
+   "kind": {
+    "label": "Type",
+    "type": "select",
+    "opts": [
+     "News",
+     "Blog"
+    ]
+   },
+   "title": {
+    "label": "Title",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "body": {
+    "label": "Text",
+    "type": "textarea"
+   },
+   "published": {
+    "label": "Show on the public page",
+    "type": "select",
+    "opts": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "cols": [
+   "kind",
+   "title",
+   "published",
+   "created_by",
+   "created_at"
+  ],
+  "top": "__closure__"
+ },
+ "lessons": {
+  "title": "Learning management: lessons",
+  "label": "Lessons (LMS)",
+  "menu": "Academics",
+  "feature": "Learning Management",
+  "table": "lessons",
+  "order": "course ASC, id DESC",
+  "add": "Add a lesson",
+  "fields": {
+   "title": {
+    "label": "Lesson title",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "course": {
+    "label": "Course or subject",
+    "type": "text",
+    "max": 120
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "video_url": {
+    "label": "Video or file link (optional)",
+    "type": "text",
+    "max": 250
+   },
+   "content": {
+    "label": "Lesson notes",
+    "type": "textarea"
+   }
+  },
+  "cols": [
+   "course",
+   "title",
+   "grade",
+   "video_url",
+   "content",
+   "created_by"
+  ],
+  "status": [
+   "Draft",
+   "Published"
+  ],
+  "status_col": "status",
+  "features": [
+   "Learning Management"
+  ]
+ },
+ "ebooks": {
+  "title": "Digital library",
+  "label": "Digital library",
+  "menu": "Academics",
+  "feature": "Digital Library",
+  "table": "ebooks",
+  "order": "title ASC",
+  "add": "Add an e-book or resource",
+  "fields": {
+   "title": {
+    "label": "Title",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "author": {
+    "label": "Author",
+    "type": "text",
+    "max": 100
+   },
+   "category": {
+    "label": "Category",
+    "type": "text",
+    "max": 60
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "url": {
+    "label": "Link to the file or website",
+    "type": "text",
+    "req": 1,
+    "max": 250
+   }
+  },
+  "cols": [
+   "title",
+   "author",
+   "category",
+   "grade",
+   "url",
+   "created_by"
+  ],
+  "features": [
+   "Digital Library"
+  ]
+ },
+ "onlineclass": {
+  "title": "Online classes and meeting links",
+  "label": "Online classes",
+  "menu": "Academics",
+  "feature": "Live Classroom",
+  "features": [],
+  "partly": [
+   "Live Classroom",
+   "Zoom",
+   "Google Meet",
+   "Microsoft Teams",
+   "BigBlueButton"
+  ],
+  "table": "online_classes",
+  "order": "class_date DESC, class_time ASC",
+  "add": "Schedule an online class",
+  "fields": {
+   "title": {
+    "label": "Class",
+    "type": "text",
+    "req": 1,
+    "max": 150
+   },
+   "platform": {
+    "label": "Platform",
+    "type": "select",
+    "opts": [
+     "Zoom",
+     "Google Meet",
+     "Microsoft Teams",
+     "BigBlueButton",
+     "Other"
+    ]
+   },
+   "meeting_url": {
+    "label": "Meeting link",
+    "type": "text",
+    "req": 1,
+    "max": 250
+   },
+   "class_date": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "class_time": {
+    "label": "Time",
+    "type": "time"
+   },
+   "grade": {
+    "label": "Class",
+    "type": "select",
+    "opts": "grades"
+   },
+   "teacher": {
+    "label": "Teacher",
+    "type": "text",
+    "max": 120
+   }
+  },
+  "cols": [
+   "class_date",
+   "class_time",
+   "title",
+   "platform",
+   "meeting_url",
+   "grade",
+   "teacher"
+  ],
+  "status": [
+   "Scheduled",
+   "Done",
+   "Cancelled"
+  ],
+  "status_col": "status",
+  "top": "__closure__"
+ },
+ "sales": {
+  "title": "Sales",
+  "label": "Sales",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "Sales",
+  "table": "sales",
+  "order": "sold_on DESC, id DESC",
+  "add": "Record a sale (uniforms, books, shop)",
+  "fields": {
+   "sold_on": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "item": {
+    "label": "Item",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "qty": {
+    "label": "Quantity",
+    "type": "number",
+    "def": "1"
+   },
+   "amount": {
+    "label": "Total amount",
+    "type": "number",
+    "money": 1,
+    "req": 1
+   },
+   "buyer": {
+    "label": "Buyer",
+    "type": "text",
+    "max": 120
+   }
+  },
+  "cols": [
+   "sold_on",
+   "item",
+   "qty",
+   "amount",
+   "buyer",
+   "created_by"
+  ],
+  "status": [
+   "Paid",
+   "Unpaid"
+  ],
+  "status_col": "status",
+  "badge": "SELECT COUNT(*) FROM sales WHERE status='Unpaid'",
+  "top": "__closure__",
+  "features": [
+   "Sales"
+  ]
+ },
+ "social": {
+  "title": "Social media planner",
+  "label": "Social media",
+  "menu": "Communication",
+  "feature": "Social Media",
+  "features": [],
+  "partly": [
+   "Social Media"
+  ],
+  "table": "social_posts",
+  "order": "post_date DESC, id DESC",
+  "add": "Plan a post",
+  "fields": {
+   "platform": {
+    "label": "Platform",
+    "type": "select",
+    "opts": [
+     "Facebook",
+     "Telegram",
+     "Instagram",
+     "TikTok",
+     "YouTube",
+     "X",
+     "Other"
+    ]
+   },
+   "post_date": {
+    "label": "Post on",
+    "type": "date",
+    "today": 1
+   },
+   "caption": {
+    "label": "Caption",
+    "type": "textarea"
+   },
+   "link": {
+    "label": "Link (after posting)",
+    "type": "text",
+    "max": 250
+   }
+  },
+  "cols": [
+   "post_date",
+   "platform",
+   "caption",
+   "link",
+   "created_by"
+  ],
+  "status": [
+   "Planned",
+   "Posted",
+   "Dropped"
+  ],
+  "status_col": "status",
+  "top": "__closure__"
+ },
+ "timesheets": {
+  "title": "Staff timesheets",
+  "label": "Timesheets",
+  "menu": "Attendance",
+  "feature": "Staff Timesheets",
+  "bespoke": 1,
+  "features": [
+   "Staff Timesheets"
+  ]
+ },
+ "library": {
+  "title": "Library",
+  "label": "Library",
+  "menu": "Academics",
+  "feature": "Library",
+  "features": [
+   "Library"
+  ],
+  "bespoke": 1,
+  "badge": "SELECT COUNT(*) FROM book_loans WHERE returned_on IS NULL AND due_on<CURDATE()"
+ },
+ "admissions": {
+  "title": "Admissions and online applications",
+  "label": "Admissions",
+  "menu": "People",
+  "admin": 1,
+  "feature": "Admissions",
+  "features": [
+   "Admissions",
+   "Online Applications"
+  ],
+  "bespoke": 1,
+  "badge": "SELECT COUNT(*) FROM applications WHERE status='New'"
+ },
+ "documents": {
+  "title": "Documents",
+  "label": "Documents",
+  "menu": "Communication",
+  "feature": "Documents",
+  "bespoke": 1,
+  "features": [
+   "Documents"
+  ]
+ },
+ "transcripts": {
+  "title": "Transcripts",
+  "label": "Transcripts",
+  "menu": "Academics",
+  "feature": "Transcripts",
+  "bespoke": 1,
+  "features": [
+   "Transcripts"
+  ]
+ },
+ "kpi": {
+  "title": "KPI dashboard",
+  "label": "KPI dashboard",
+  "menu": "Attendance",
+  "feature": "KPI Dashboard",
+  "bespoke": 1,
+  "features": [
+   "KPI Dashboard"
+  ]
+ },
+ "forum": {
+  "title": "Community forum and course discussions",
+  "label": "Forums",
+  "menu": "Communication",
+  "feature": "Community Forums",
+  "features": [
+   "Community Forums",
+   "Course Discussions"
+  ],
+  "bespoke": 1
+ },
+ "polls": {
+  "title": "Polls and surveys",
+  "label": "Polls and surveys",
+  "menu": "Communication",
+  "feature": "Polls",
+  "features": [
+   "Polls",
+   "Surveys"
+  ],
+  "bespoke": 1
+ },
+ "quizzes": {
+  "title": "Quizzes and assessment",
+  "label": "Quizzes",
+  "menu": "Academics",
+  "feature": "Quizzes and Assessment",
+  "bespoke": 1,
+  "features": [
+   "Quizzes and Assessment"
+  ]
+ },
+ "esign": {
+  "title": "E-signature",
+  "label": "E-signature",
+  "menu": "Communication",
+  "feature": "E-Signature",
+  "bespoke": 1,
+  "badge": "SELECT COUNT(*) FROM esign_requests WHERE status='Pending'",
+  "features": [
+   "E-Signature"
+  ]
+ },
+ "campaigns": {
+  "title": "Email marketing and campaigns",
+  "label": "Email campaigns",
+  "menu": "Communication",
+  "admin": 1,
+  "feature": "Email Marketing",
+  "features": [
+   "Email Marketing",
+   "Email Integration"
+  ],
+  "bespoke": 1
+ },
+ "whatsapp": {
+  "title": "WhatsApp message links",
+  "label": "WhatsApp",
+  "menu": "Communication",
+  "feature": "WhatsApp",
+  "features": [],
+  "partly": [
+   "WhatsApp"
+  ],
+  "bespoke": 1
+ },
+ "online_exam": {
+  "title": "Online exams",
+  "label": "Online exams",
+  "menu": "Academics",
+  "feature": "",
+  "features": [],
+  "bespoke": 1
+ },
+ "teach": {
+  "title": "My classes",
+  "label": "My classes",
+  "menu": "Academics",
+  "feature": "",
+  "features": [],
+  "bespoke": 1
+ },
+ "portal_admin": {
+  "title": "Student portal, shop and live classes",
+  "label": "Student portal",
+  "menu": "Academics",
+  "feature": "Live Classroom",
+  "partly": [
+   "Exam Anti-Cheating",
+   "E-Commerce"
+  ],
+  "bespoke": 1
+ },
+ "studio": {
+  "title": "No-code studio",
+  "label": "No-code studio",
+  "menu": "Academics",
+  "admin": 1,
+  "feature": "No-Code Studio",
+  "bespoke": 1,
+  "features": [
+   "No-Code Studio"
+  ]
+ },
+ "annotate": {
+  "title": "Assignment annotation",
+  "label": "Mark on work",
+  "menu": "Academics",
+  "feature": "Assignment Annotation",
+  "bespoke": 1,
+  "features": [
+   "Assignment Annotation"
+  ]
+ },
+ "accounts": {
+  "title": "Income and expense statement",
+  "label": "Accounts",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "School Accounting",
+  "bespoke": 1
+ },
+ "rooms": {
+  "title": "Hostel room allocation",
+  "label": "Room allocation",
+  "menu": "Campus",
+  "feature": "Campus and Hostel",
+  "bespoke": 1,
+  "features": [
+   "Classrooms and Facilities"
+  ]
+ },
+ "omr": {
+  "title": "OMR sheets",
+  "label": "OMR sheets",
+  "menu": "Academics",
+  "feature": "",
+  "features": [
+   "OMR Scanning"
+  ],
+  "partly": [
+   "OMR Scanning"
+  ],
+  "bespoke": 1
+ },
+ "moodle": {
+  "title": "Moodle export",
+  "label": "Moodle export",
+  "menu": "Integrations",
+  "feature": "",
+  "features": [
+   "Moodle"
+  ],
+  "partly": [
+   "Moodle"
+  ],
+  "bespoke": 1,
+  "admin": 1
+ },
+ "integrations": {
+  "title": "Integrations",
+  "label": "Integrations",
+  "menu": "Integrations",
+  "admin": 1,
+  "feature": "Integrations",
+  "bespoke": 1
+ },
+ "liveclass": {
+  "title": "Live class builder",
+  "label": "Live class",
+  "menu": "Integrations",
+  "feature": "Live classes",
+  "bespoke": 1
+ },
+ "shop": {
+  "title": "Shop (e-commerce)",
+  "label": "Shop",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "E-Commerce",
+  "bespoke": 1
+ },
+ "discipline": {
+  "title": "Student behaviour and discipline",
+  "label": "Discipline",
+  "menu": "People",
+  "feature": "Discipline",
+  "table": "discipline",
+  "order": "incident_date DESC, id DESC",
+  "add": "Record an incident",
+  "fields": {
+   "student_id": {
+    "label": "Student",
+    "type": "student",
+    "req": 1
+   },
+   "incident_date": {
+    "label": "Date",
+    "type": "date",
+    "req": 1,
+    "today": 1
+   },
+   "incident": {
+    "label": "What happened",
+    "type": "text",
+    "req": 1,
+    "max": 200
+   },
+   "action": {
+    "label": "Action taken",
+    "type": "text",
+    "max": 200
+   },
+   "points": {
+    "label": "Points",
+    "type": "number",
+    "def": 0
+   }
+  },
+  "cols": [
+   "incident_date",
+   "student_id",
+   "incident",
+   "action",
+   "points"
+  ]
+ },
+ "scholarships": {
+  "title": "Scholarships and discounts",
+  "label": "Scholarships",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "Scholarships",
+  "table": "scholarships",
+  "order": "id DESC",
+  "add": "Award a scholarship",
+  "fields": {
+   "student_id": {
+    "label": "Student",
+    "type": "student",
+    "req": 1
+   },
+   "name": {
+    "label": "Scholarship",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "amount": {
+    "label": "Amount per term",
+    "type": "number",
+    "money": 1,
+    "req": 1
+   },
+   "period": {
+    "label": "Period",
+    "type": "text",
+    "max": 20
+   },
+   "status": {
+    "label": "Status",
+    "type": "select",
+    "opts": [
+     "Active",
+     "Paused",
+     "Ended"
+    ]
+   }
+  },
+  "cols": [
+   "student_id",
+   "name",
+   "amount",
+   "period",
+   "status"
+  ],
+  "status": [
+   "Active",
+   "Paused",
+   "Ended"
+  ],
+  "status_col": "status"
+ },
+ "visitors": {
+  "title": "Visitor log",
+  "label": "Visitors",
+  "menu": "Campus",
+  "feature": "Visitors",
+  "table": "visitors",
+  "order": "time_in DESC, id DESC",
+  "add": "Sign a visitor in",
+  "fields": {
+   "name": {
+    "label": "Visitor",
+    "type": "text",
+    "req": 1,
+    "max": 120
+   },
+   "phone": {
+    "label": "Phone",
+    "type": "text",
+    "max": 40
+   },
+   "visiting": {
+    "label": "Visiting (person/office)",
+    "type": "text",
+    "max": 120
+   },
+   "purpose": {
+    "label": "Purpose",
+    "type": "text",
+    "max": 200
+   },
+   "time_in": {
+    "label": "Time in",
+    "type": "time"
+   },
+   "time_out": {
+    "label": "Time out",
+    "type": "time"
+   }
+  },
+  "cols": [
+   "time_in",
+   "time_out",
+   "name",
+   "visiting",
+   "purpose"
+  ]
+ },
+ "budgets": {
+  "title": "Budget planning",
+  "label": "Budgets",
+  "menu": "Finance & Services",
+  "admin": 1,
+  "feature": "Budgets",
+  "table": "budgets",
+  "order": "period DESC, category ASC",
+  "add": "Set a monthly budget",
+  "top": "__closure__",
+  "fields": {
+   "period": {
+    "label": "Month",
+    "type": "text",
+    "req": 1,
+    "max": 7
+   },
+   "category": {
+    "label": "Category",
+    "type": "text",
+    "req": 1,
+    "max": 80
+   },
+   "amount": {
+    "label": "Budget",
+    "type": "number",
+    "money": 1,
+    "req": 1
+   },
+   "note": {
+    "label": "Note",
+    "type": "text",
+    "max": 200
+   }
+  },
+  "cols": [
+   "period",
+   "category",
+   "amount",
+   "note"
+  ]
+ },
+ "questionbank": {
+  "title": "Question bank",
+  "label": "Question bank",
+  "menu": "Academics",
+  "feature": "Examinations",
+  "bespoke": 1
+ },
+ "insights": {
+  "title": "Early warning",
+  "label": "Early warning",
+  "menu": "Academics",
+  "feature": "Insights",
+  "bespoke": 1
+ },
+ "analytics": {
+  "title": "Analytics",
+  "label": "Analytics",
+  "menu": "Academics",
+  "feature": "Analytics",
+  "bespoke": 1
+ },
+ "assistant": {
+  "title": "AI assistant",
+  "label": "AI assistant",
+  "menu": "Integrations",
+  "feature": "AI",
+  "bespoke": 1
+ },
+ "ai_intel": {
+  "title": "AI intelligence",
+  "label": "AI intelligence",
+  "menu": "Integrations",
+  "feature": "AI",
+  "bespoke": 1
+ }
+}
