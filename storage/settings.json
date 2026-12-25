@@ -1,0 +1,34 @@
+{
+  "ai": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "api_key": "AQ.Ab8RN6KMt-AgpqZO-8xoWndIBQ2KzBhctaFh7JhPWXT1-75xnA",
+    "model": "gemini-3.5-flash-lite",
+    "daily_limit": "20",
+    "extra_instructions": ""
+  },
+  "email": {
+    "mode": "smtp",
+    "from": "zekyos25@gmail.com",
+    "from_name": "School Gate",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_secure": "tls",
+    "smtp_user": "zekyos25@gmail.com",
+    "smtp_pass": "jycqrcsbjqbqrurh"
+  },
+  "sms": {
+    "provider": "afromessage",
+    "afromessage_sender": "",
+    "afromessage_identifier": "",
+    "at_username": "",
+    "at_sender": "",
+    "twilio_sid": "",
+    "twilio_from": "",
+    "afromessage_token": "eyJhbGciOiJIUzI1NiJ9.eyJpZGVudGlmaWVyIjoiQjI1dklYbFdxTUtLRnFtWHd6eDhpdlNnbjNiRmtGSkUiLCJleHAiOjE5NTUxOTA0NzcsImlhdCI6MTc5NzQyNDA3NywianRpIjoiZTBjNTk4YjYtYTg5Mi00YWQzLWI0NGEtYjRiMWFjN2IzMWI0In0.U43aDTN5rWGfVQwmMsLDArYv5Zf9mmHGVjf0R6lNZ7I"
+  },
+  "device_key": "7a895a213ef37029936e13352f5c89beb4062be6b4df94bf",
+  "reports": {
+    "emails": "zekyos25@gmail.com",
+    "enabled": true
+  }
+}

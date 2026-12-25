@@ -1,0 +1,250 @@
+2026-12-22 07:15:35	admin	127.0.0.1	signed in
+2026-12-22 07:18:26	admin	127.0.0.1	portal.php login
+2026-12-22 07:21:55	admin	127.0.0.1	signed in
+2026-12-22 07:50:10	admin	127.0.0.1	admissions.php reject #1
+2026-12-22 07:50:15	admin	127.0.0.1	admissions.php enroll #2
+2026-12-22 07:51:11	admin	127.0.0.1	parent.php send
+2026-12-22 07:51:23	admin	127.0.0.1	parent.php verify
+2026-12-22 07:53:35	admin	127.0.0.1	questionbank.php save
+2026-12-22 07:53:35	admin	127.0.0.1	question bank: save
+2026-12-22 07:53:45	admin	127.0.0.1	questionbank.php import_quiz #1
+2026-12-22 07:55:01	admin	127.0.0.1	assistant.php send
+2026-12-22 07:55:49	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 07:57:51	admin	127.0.0.1	omr.php create
+2026-12-22 07:57:59	admin	127.0.0.1	omr.php create
+2026-12-22 07:58:21	admin	127.0.0.1	omr.php create
+2026-12-22 08:02:01	admin	127.0.0.1	rooms.php submit
+2026-12-22 08:02:59	hrm	127.0.0.1	failed sign-in
+2026-12-22 08:03:07	hrm	127.0.0.1	signed in
+2026-12-22 08:03:31	admin	127.0.0.1	signed in
+2026-12-22 11:34:58	admin	127.0.0.1	roles.php save
+2026-12-22 11:35:07	hrm	127.0.0.1	failed sign-in
+2026-12-22 11:35:14	hrm	127.0.0.1	signed in
+2026-12-22 08:37:12	admin	127.0.0.1	signed in
+2026-12-22 08:40:10	admin	127.0.0.1	signed in
+2026-12-22 08:41:15	hrm	127.0.0.1	signed in
+2026-12-22 08:41:31	admin	127.0.0.1	signed in
+2026-12-22 08:42:44	admin	127.0.0.1	online_exam.php create
+2026-12-22 08:43:05	admin	127.0.0.1	online_exam.php create
+2026-12-22 08:44:13	admin	127.0.0.1	settings.php rollover
+2026-12-22 08:44:14	admin	127.0.0.1	school-year rollover: 3 grades moved, 0 graduated
+2026-12-22 11:53:58	admin	127.0.0.1	roles.php save
+2026-12-22 11:54:07	hrm	127.0.0.1	signed in
+2026-12-22 13:06:36	admin	127.0.0.1	signed in
+2026-12-22 13:09:09	admin	127.0.0.1	roles.php save
+2026-12-22 13:09:22	admin	127.0.0.1	signed in
+2026-12-22 13:09:33	hrm	127.0.0.1	signed in
+2026-12-22 13:10:13	admin	127.0.0.1	signed in
+2026-12-22 13:10:55	admin	127.0.0.1	roles.php add
+2026-12-22 13:11:17	admin	127.0.0.1	roles.php save
+2026-12-22 13:11:43	admin	127.0.0.1	users.php submit
+2026-12-22 13:11:58	dir	127.0.0.1	signed in
+2026-12-22 13:17:16	admin	127.0.0.1	signed in
+2026-12-22 13:17:34	dir	127.0.0.1	failed sign-in
+2026-12-22 13:17:41	dir	127.0.0.1	signed in
+2026-12-22 13:18:09	admin	127.0.0.1	signed in
+2026-12-22 13:20:21	admin	127.0.0.1	users.php delete #8
+2026-12-22 13:20:36	admin	127.0.0.1	users.php submit
+2026-12-22 13:25:30	admin	127.0.0.1	users.php submit
+2026-12-22 13:26:00	lib	127.0.0.1	signed in
+2026-12-22 13:26:08	lib	127.0.0.1	timesheets.php in
+2026-12-22 13:26:12	lib	127.0.0.1	timesheets.php out
+2026-12-22 13:26:13	lib	127.0.0.1	timesheets.php in
+2026-12-22 13:27:23	admin	127.0.0.1	signed in
+2026-12-22 13:30:55	admin	127.0.0.1	assistant.php open #1
+2026-12-22 13:30:55	admin	127.0.0.1	assistant.php open #1
+2026-12-22 13:31:42	admin	127.0.0.1	portal.php login
+2026-12-22 13:41:42	admin	127.0.0.1	failed sign-in
+2026-12-22 13:41:46	admin	127.0.0.1	failed sign-in
+2026-12-22 13:41:50	admin	127.0.0.1	failed sign-in
+2026-12-22 13:41:55	admin	127.0.0.1	failed sign-in
+2026-12-22 13:42:03	admin	127.0.0.1	failed sign-in
+2026-12-22 13:54:34	hrm	127.0.0.1	signed in
+2026-12-22 13:54:51	lib	127.0.0.1	signed in
+2026-12-22 14:11:19	admin	127.0.0.1	signed in
+2026-12-22 14:16:27	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:16:34	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:16:37	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:16:49	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:17:12	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:17:15	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:18:02	admin	127.0.0.1	assistant.php send
+2026-12-22 14:18:23	admin	127.0.0.1	assistant.php send
+2026-12-22 14:18:30	admin	127.0.0.1	assistant.php open #1
+2026-12-22 14:18:31	admin	127.0.0.1	assistant.php open #1
+2026-12-22 14:18:44	admin	127.0.0.1	assistant.php open #1
+2026-12-22 14:18:56	admin	127.0.0.1	assistant.php send
+2026-12-22 14:20:26	admin	127.0.0.1	assistant.php send
+2026-12-22 14:22:11	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:24:42	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:25:21	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:25:25	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:32:03	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:32:14	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:33:32	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:33:37	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:34:31	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:34:34	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:34:48	admin	127.0.0.1	assistant.php send
+2026-12-22 14:35:14	admin	127.0.0.1	assistant.php send
+2026-12-22 14:35:20	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:36:37	admin	127.0.0.1	assistant.php send
+2026-12-22 14:39:53	admin	127.0.0.1	assistant.php delete #5
+2026-12-22 14:39:55	admin	127.0.0.1	assistant.php delete #6
+2026-12-22 14:39:57	admin	127.0.0.1	assistant.php delete #1
+2026-12-22 14:40:00	admin	127.0.0.1	assistant.php delete #2
+2026-12-22 14:40:03	admin	127.0.0.1	assistant.php delete #3
+2026-12-22 14:40:05	admin	127.0.0.1	assistant.php delete #4
+2026-12-22 14:40:18	admin	127.0.0.1	assistant.php send
+2026-12-22 14:42:00	admin	127.0.0.1	assistant.php open #7
+2026-12-22 14:42:06	admin	127.0.0.1	assistant.php send
+2026-12-22 14:45:53	admin	127.0.0.1	assistant.php send
+2026-12-22 14:53:20	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:53:24	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:53:29	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:54:40	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:54:46	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:54:58	admin	127.0.0.1	assistant.php open #7
+2026-12-22 14:55:48	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:55:52	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:56:05	admin	127.0.0.1	assistant.php save_ai
+2026-12-22 14:56:07	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 14:56:16	admin	127.0.0.1	assistant.php open #7
+2026-12-22 15:03:20	admin	127.0.0.1	assistant.php test_ai
+2026-12-22 15:03:25	admin	127.0.0.1	assistant.php open #7
+2026-12-22 15:03:36	admin	127.0.0.1	assistant.php open #7
+2026-12-22 15:06:26	admin	127.0.0.1	assistant.php send
+2026-12-22 15:24:44	admin	127.0.0.1	signed in
+2026-12-22 15:25:24	admin	127.0.0.1	apply.php submit
+2026-12-22 15:25:34	admin	127.0.0.1	admissions.php delete #1
+2026-12-22 15:31:46	admin	127.0.0.1	settings.php send_digest_now
+2026-12-22 15:31:56	admin	127.0.0.1	settings.php rollover
+2026-12-22 15:31:56	admin	127.0.0.1	school-year rollover: 3 grades moved, 0 graduated
+2026-12-22 16:03:37	admin	127.0.0.1	assistant.php open #7
+2026-12-22 16:03:47	admin	127.0.0.1	assistant.php send
+2026-12-22 16:05:33	admin	127.0.0.1	assistant.php clear_usage
+2026-12-22 16:05:39	admin	127.0.0.1	assistant.php open #8
+2026-12-22 16:05:59	admin	127.0.0.1	assistant.php send
+2026-12-22 16:22:53	admin	127.0.0.1	settings.php save_email
+2026-12-22 16:24:23	admin	127.0.0.1	settings.php net_test
+2026-12-22 16:24:42	admin	127.0.0.1	settings.php email_test
+2026-12-22 16:25:11	admin	127.0.0.1	settings.php save_email
+2026-12-22 16:26:38	admin	127.0.0.1	settings.php save_sms
+2026-12-22 16:26:55	admin	127.0.0.1	settings.php save_general
+2026-12-22 16:27:42	admin	127.0.0.1	signed in
+2026-12-22 16:28:05	admin	127.0.0.1	settings.php save_general
+2026-12-22 16:28:12	admin	127.0.0.1	settings.php gen_key
+2026-12-22 16:28:26	admin	127.0.0.1	settings.php save_general
+2026-12-22 16:33:39	admin	127.0.0.1	settings.php upload_logo
+2026-12-22 16:34:08	admin	127.0.0.1	settings.php save_reports
+2026-12-22 16:36:20	admin	127.0.0.1	signed in
+2026-12-22 16:47:18	admin	127.0.0.1	signed in
+2026-12-22 16:51:05	admin	127.0.0.1	students.php save #1
+2026-12-22 17:16:42	admin	127.0.0.1	parent.php send
+2026-12-22 17:17:07	admin	127.0.0.1	parent.php verify
+2026-12-22 17:21:46	admin	127.0.0.1	portal.php login
+2026-12-22 17:37:56	admin	127.0.0.1	signed in
+2026-12-22 17:38:08	admin	127.0.0.1	portal.php login
+2026-12-22 17:42:36	admin	127.0.0.1	signed in
+2026-12-22 17:44:30	admin	127.0.0.1	parent.php send
+2026-12-22 17:44:46	admin	127.0.0.1	parent.php verify
+2026-12-22 17:55:38	admin	127.0.0.1	signed in
+2026-12-22 17:56:10	admin	127.0.0.1	courses.php submit
+2026-12-22 17:57:33	admin	127.0.0.1	exams.php create
+2026-12-22 18:05:29	admin	127.0.0.1	parent.php send
+2026-12-22 18:05:40	admin	127.0.0.1	parent.php verify
+2026-12-22 18:07:49	admin	127.0.0.1	signed in
+2026-12-22 18:08:13	admin	127.0.0.1	parent.php send
+2026-12-22 18:08:29	admin	127.0.0.1	parent.php send
+2026-12-22 18:08:32	admin	127.0.0.1	parent.php send
+2026-12-22 18:08:42	admin	127.0.0.1	parent.php send
+2026-12-22 18:08:58	admin	127.0.0.1	parent.php send
+2026-12-22 18:09:45	admin	127.0.0.1	parent.php verify
+2026-12-22 18:09:49	admin	127.0.0.1	parent.php send
+2026-12-22 18:22:43	admin	127.0.0.1	parent.php send
+2026-12-22 18:23:13	admin	127.0.0.1	parent.php verify
+2026-12-22 19:05:21	admin	127.0.0.1	signed in
+2026-12-22 19:15:48	admin	127.0.0.1	students.php save #3
+2026-12-22 19:16:42	admin	127.0.0.1	parent.php send
+2026-12-22 19:17:01	admin	127.0.0.1	parent.php verify
+2026-12-22 19:25:08	admoin	127.0.0.1	failed sign-in
+2026-12-22 19:25:13	admin	127.0.0.1	signed in
+2026-12-22 19:40:12	admin	127.0.0.1	signed in
+2026-12-22 19:51:43	admin	127.0.0.1	portal.php login
+2026-12-23 08:01:07	admin	127.0.0.1	signed in
+2026-12-23 08:35:30	admin	127.0.0.1	face registered STU-1001
+2026-12-23 08:36:58	admin	127.0.0.1	coa.php seed
+2026-12-23 08:36:58	admin	127.0.0.1	coa: seed
+2026-12-23 08:38:14	admin	127.0.0.1	budgets.php submit
+2026-12-23 08:39:14	admin	127.0.0.1	journal.php add
+2026-12-23 08:39:26	admin	127.0.0.1	journal.php add
+2026-12-23 08:39:54	admin	127.0.0.1	journal.php add
+2026-12-23 08:40:09	admin	127.0.0.1	journal.php add
+2026-12-23 08:40:32	admin	127.0.0.1	journal.php add
+2026-12-23 08:41:16	admin	127.0.0.1	expenses.php submit
+2026-12-23 08:42:11	admin	127.0.0.1	sales.php submit
+2026-12-23 08:42:55	admin	127.0.0.1	coa.php toggle #1
+2026-12-23 08:42:55	admin	127.0.0.1	coa: toggle
+2026-12-23 08:44:32	admin	127.0.0.1	journal.php add
+2026-12-23 08:45:09	admin	127.0.0.1	journal.php add
+2026-12-23 08:45:09	admin	127.0.0.1	journal: add
+2026-12-23 08:45:46	admin	127.0.0.1	coa.php add
+2026-12-23 08:45:55	admin	127.0.0.1	journal.php post #1
+2026-12-23 08:45:55	admin	127.0.0.1	journal: post
+2026-12-23 13:15:02	admin	127.0.0.1	assistant.php send
+2026-12-23 13:38:52	admin	127.0.0.1	portal.php login
+2026-12-23 14:25:47	admin	127.0.0.1	signed in
+2026-12-23 14:30:17	admin	127.0.0.1	security.php submit
+2026-12-23 14:43:03	admin	127.0.0.1	campaigns.php submit
+2026-12-23 14:43:04	admin	127.0.0.1	campaigns.php submit
+2026-12-23 16:23:44	admin	127.0.0.1	omr.php create
+2026-12-23 16:26:26	admin	127.0.0.1	omr.php create
+2026-12-23 16:27:31	admin	127.0.0.1	omr.php create
+2026-12-23 16:28:35	admin	127.0.0.1	omr.php score #1
+2026-12-23 16:28:59	admin	127.0.0.1	omr.php score #1
+2026-12-23 16:29:17	admin	127.0.0.1	omr.php score #1
+2026-12-23 16:29:53	admin	127.0.0.1	omr.php create
+2026-12-23 16:30:29	admin	127.0.0.1	omr.php create
+2026-12-23 16:30:45	admin	127.0.0.1	omr.php create
+2026-12-23 16:37:28	admin	127.0.0.1	assistant.php send
+2026-12-24 08:35:21	admin	127.0.0.1	signed in
+2026-12-24 09:33:17	admin	127.0.0.1	assignments.php submit
+2026-12-24 09:33:45	admin	127.0.0.1	quizzes.php create
+2026-12-24 09:34:21	admin	127.0.0.1	quizzes.php question
+2026-12-24 09:36:35	admin	127.0.0.1	quizzes.php question
+2026-12-24 09:36:46	admin	127.0.0.1	quizzes.php publish
+2026-12-24 09:37:20	admin	127.0.0.1	portal.php login
+2026-12-24 09:39:53	admin	127.0.0.1	signed in
+2026-12-24 09:55:46	admin	127.0.0.1	apply.php submit
+2026-12-24 09:56:10	admin	127.0.0.1	admissions.php enroll #3
+2026-12-24 09:57:16	admin	127.0.0.1	students.php save #3
+2026-12-24 10:54:04	admin	127.0.0.1	signed in
+2026-12-24 13:32:38	admin	127.0.0.1	students.php save #3
+2026-12-24 14:48:26	admin	127.0.0.1	batches.php save #0
+2026-12-24 14:48:37	admin	127.0.0.1	batches.php add #1
+2026-12-24 14:48:45	admin	127.0.0.1	batches.php save #1
+2026-12-24 14:48:55	admin	127.0.0.1	batches.php add #1
+2026-12-24 14:49:20	admin	127.0.0.1	batches.php add #1
+2026-12-24 14:49:42	admin	127.0.0.1	batches.php save #0
+2026-12-24 14:49:49	admin	127.0.0.1	batches.php add #2
+2026-12-24 14:49:59	admin	127.0.0.1	batches.php save #2
+2026-12-24 14:50:08	admin	127.0.0.1	batches.php add #2
+2026-12-24 14:51:29	admin	127.0.0.1	timetable.php submit
+2026-12-24 14:52:14	admin	127.0.0.1	batches.php save #0
+2026-12-24 14:52:20	admin	127.0.0.1	batches.php add #3
+2026-12-24 14:52:28	admin	127.0.0.1	batches.php save #3
+2026-12-24 14:54:27	admin	127.0.0.1	lessons.php submit
+2026-12-24 14:54:30	admin	127.0.0.1	lessons.php status #1
+2026-12-24 14:54:55	admin	127.0.0.1	onlineclass.php status #1
+2026-12-24 14:55:27	admin	127.0.0.1	forum.php thread
+2026-12-24 14:55:40	admin	127.0.0.1	forum.php reply #1
+2026-12-24 14:55:57	admin	127.0.0.1	forum.php reply #1
+2026-12-24 14:56:12	admin	127.0.0.1	forum.php lock #1
+2026-12-24 14:56:19	admin	127.0.0.1	forum.php lock #1
+2026-12-24 14:57:11	admin	127.0.0.1	thesis.php submit
+2026-12-24 14:57:35	admin	127.0.0.1	thesis.php status #1
+2026-12-24 14:57:40	admin	127.0.0.1	thesis.php status #1
+2026-12-24 14:57:43	admin	127.0.0.1	thesis.php status #1
+2026-12-25 07:41:18	admin	127.0.0.1	signed in
+2026-12-25 07:45:40	admin	127.0.0.1	signed in
+2026-12-25 11:24:37	admin	127.0.0.1	signed in
